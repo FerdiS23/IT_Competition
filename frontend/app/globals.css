@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #061a2e;
+  --color-navy-900: #0a2440;
+  --color-navy-800: #0e3256;
+  --color-navy-700: #154473;
+
+  --color-brand-50: #fff3ec;
+  --color-brand-100: #ffe2d1;
+  --color-brand-500: #f2601f;
+  --color-brand-600: #dc4f12;
+  --color-brand-700: #b83f0d;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: #0a2440;
+}
+
+/* Latar belakang utama: gradasi biru seperti referensi */
+.page-bg {
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(56, 152, 236, 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(34, 166, 214, 0.18), transparent 60%),
+    linear-gradient(165deg, #0a2440 0%, #0d375e 45%, #145a93 100%);
+}
+
+/* Animasi titik genangan di peta */
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Teks label pada peta dengan garis tepi putih agar mudah dibaca */
+.map-label {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-ring {
+    animation: none;
+    opacity: 0.35;
+  }
+}

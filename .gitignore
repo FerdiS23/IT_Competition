@@ -1,0 +1,17 @@
+# Frontend (Next.js)
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Backend (Laravel)
+vendor
+.env
+storage/*.key
+
+# Lain-lain
+*.log
+.DS_Store
+Thumbs.db
