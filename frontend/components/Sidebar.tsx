@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Tent,
   UserRound,
+  Waves,
 } from "lucide-react";
 import Logo from "./Logo";
 import { WILAYAH } from "@/lib/data";
@@ -26,56 +27,80 @@ export const MENU = [
 
 export default function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-white/5 bg-navy-950 px-4 py-6 lg:flex">
-      <div className="px-2">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-y-auto border-r border-white/10 bg-[#081F36] px-4 py-5 text-white lg:flex">
+      <div className="rounded-2xl px-2 py-2">
         <Logo />
       </div>
 
-      <nav className="mt-9 flex-1 space-y-1" aria-label="Menu utama">
+      <div className="mt-8 px-3">
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+          Menu utama
+        </p>
+      </div>
+
+      <nav className="mt-3 flex-1 space-y-1" aria-label="Menu utama">
         {MENU.map(({ label, href, icon: Icon, aktif }) => (
           <a
             key={label}
             href={href}
             aria-current={aktif ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition ${
+            className={`group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-200 ${
               aktif
-                ? "bg-white/10 text-white ring-1 ring-white/10"
-                : "text-slate-300 hover:bg-white/5 hover:text-white"
+                ? "bg-blue-500 text-white shadow-lg shadow-blue-950/30"
+                : "text-slate-300 hover:bg-white/10 hover:text-white"
             }`}
           >
-            <Icon className="h-[18px] w-[18px]" />
-            {label}
+            <Icon
+              className={`h-[18px] w-[18px] shrink-0 transition ${
+                aktif
+                  ? "text-white"
+                  : "text-slate-400 group-hover:text-sky-300"
+              }`}
+            />
+            <span className="flex-1">{label}</span>
+            {aktif && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
           </a>
         ))}
       </nav>
 
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-center">
-        <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-500">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400">
           <UserRound className="h-5 w-5" />
-        </span>
-        <p className="mt-3 text-sm font-semibold text-white">Petugas RT/RW & Tim Evakuasi</p>
-        <p className="mt-1 text-xs leading-relaxed text-slate-400">
-          Masuk untuk memverifikasi laporan, mengisi pos pantau, dan menangani evakuasi.
+        </div>
+
+        <p className="mt-3 text-sm font-bold text-white">
+          Area Petugas
         </p>
+
+        <p className="mt-1 text-xs leading-relaxed text-slate-400">
+          Akses khusus petugas RT/RW dan tim evakuasi untuk mengelola
+          laporan serta informasi kondisi wilayah.
+        </p>
+
         <a
           href="#masuk"
-          className="mt-4 block rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600"
+          className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange-950/20 transition hover:bg-orange-600"
         >
-          Masuk Petugas
+          <UserRound className="h-4 w-4" />
+          Masuk sebagai Petugas
         </a>
       </div>
 
-      <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 px-3 py-2.5">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-sky-500/15 text-sm font-bold text-sky-300">
-          K
+      <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-500/15 text-sky-300">
+          <Waves className="h-4 w-4" />
         </span>
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-sm font-semibold text-white">Kel. {WILAYAH.kelurahan}</span>
-          <span className="block truncate text-xs text-slate-400">
+
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-xs font-bold text-white">
+            Kel. {WILAYAH.kelurahan}
+          </span>
+          <span className="mt-1 block truncate text-[10px] text-slate-400">
             Kec. {WILAYAH.kecamatan}, {WILAYAH.kota}
           </span>
         </span>
-        <ChevronRight className="h-4 w-4 text-slate-500" />
+
+        <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
       </div>
     </aside>
   );
