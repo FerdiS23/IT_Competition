@@ -3,16 +3,52 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #061a2e;
-  --color-navy-900: #0a2440;
-  --color-navy-800: #0e3256;
+  --color-navy-950: #061A2E;
+  --color-navy-900: #0A2440;
+  --color-navy-800: #0E3256;
   --color-navy-700: #154473;
 
-  --color-brand-50: #fff3ec;
-  --color-brand-100: #ffe2d1;
-  --color-brand-500: #f2601f;
-  --color-brand-600: #dc4f12;
-  --color-brand-700: #b83f0d;
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-500: #1D6FD8;
+  --color-blue-600: #185DB8;
+  --color-blue-700: #164D96;
+
+  --color-brand-50: #FFF3EC;
+  --color-brand-100: #FFE2D1;
+  --color-brand-500: #F2601F;
+  --color-brand-600: #DC4F12;
+  --color-brand-700: #B83F0D;
+
+  --color-background: #F4F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F8FAFC;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+
+  --color-border: #E2E8F0;
+
+  --color-status-normal: #16A34A;
+  --color-status-normal-bg: #DCFCE7;
+
+  --color-status-alert: #EAB308;
+  --color-status-alert-bg: #FEF9C3;
+
+  --color-status-siaga: #F97316;
+  --color-status-siaga-bg: #FFEDD5;
+
+  --color-status-awas: #DC2626;
+  --color-status-awas-bg: #FEE2E2;
+}
+
+:root {
+  color-scheme: light;
+  --sidebar-width: 264px;
+  --header-height: 72px;
+  --background: #F4F7FB;
+  --foreground: #0F172A;
 }
 
 html {
@@ -21,18 +57,50 @@ html {
 }
 
 body {
-  background-color: #0a2440;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
 }
 
-/* Latar belakang utama: gradasi biru seperti referensi */
 .page-bg {
   background:
-    radial-gradient(1100px 560px at 88% -8%, rgba(56, 152, 236, 0.35), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(34, 166, 214, 0.18), transparent 60%),
-    linear-gradient(165deg, #0a2440 0%, #0d375e 45%, #145a93 100%);
+    radial-gradient(800px 420px at 100% 0%, rgba(29, 111, 216, 0.07), transparent 65%),
+    radial-gradient(700px 380px at 0% 50%, rgba(14, 165, 233, 0.035), transparent 65%),
+    #F4F7FB;
 }
 
-/* Animasi titik genangan di peta */
+.sidebar-bg {
+  background-color: #0A2440;
+  color: #FFFFFF;
+}
+
+.content-bg {
+  background-color: #F4F7FB;
+}
+
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
+}
+
+.emergency-button {
+  background-color: #F2601F;
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.emergency-button:hover {
+  background-color: #DC4F12;
+}
+
+.emergency-button:active {
+  transform: scale(0.98);
+}
+
 .pulse-ring {
   transform-box: fill-box;
   transform-origin: center;
@@ -44,24 +112,72 @@ body {
     transform: scale(0.6);
     opacity: 0.7;
   }
+
   100% {
     transform: scale(2.6);
     opacity: 0;
   }
 }
 
-/* Teks label pada peta dengan garis tepi putih agar mudah dibaca */
 .map-label {
   paint-order: stroke;
-  stroke: #ffffff;
+  stroke: #FFFFFF;
   stroke-width: 4px;
   stroke-linejoin: round;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #1D6FD8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .pulse-ring {
     animation: none;
     opacity: 0.35;
