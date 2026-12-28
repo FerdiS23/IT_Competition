@@ -1,45 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Check, ThumbsUp } from "@/components/ikon";
 import { api, ApiError } from "@/lib/api";
 import type { Genangan } from "@/lib/data";
-
-const KUNCI = "siagagenang_konfirmasi";
-
-function sudahDikirim(): number[] {
-  try {
-    return JSON.parse(localStorage.getItem(KUNCI) ?? "[]");
-  } catch {
-    return [];
-  }
-}
+import { baca, kodePerangkat, KUNCI, tulis, useSimpanan } from "@/lib/simpanan";
 
 // Warga lain membenarkan laporan genangan yang sudah diverifikasi.
-// Konfirmasi memperpanjang masa berlaku laporan; tiap HP hanya bisa sekali per laporan.
+// Konfirmasi memperpanjang masa berlaku laporan; tiap HP hanya bisa sekali per laporan (dijaga juga di server).
 export default function TombolKonfirmasi({ genangan }: { genangan: Genangan }) {
   const { id } = genangan;
   const [jumlah, setJumlah] = useState(genangan.konfirmasi);
-  const [sudah, setSudah] = useState(false);
+  const [dikirim] = useSimpanan<number[]>(KUNCI.konfirmasi);
   const [memuat, setMemuat] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
 
-  useEffect(() => setSudah(id !== null && sudahDikirim().includes(id)), [id]);
-
   if (id === null) return null;
+  const sudah = dikirim?.includes(id) ?? false;
 
   const kirim = async () => {
     setMemuat(true);
     setGalat(null);
     try {
-      const hasil = await api<{ jumlahKonfirmasi: number }>(`/laporan/${id}/konfirmasi`, { method: "POST" });
+      const hasil = await api<{ jumlahKonfirmasi: number }>(`/laporan/${id}/konfirmasi`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ perangkat: kodePerangkat() }),
+      });
       setJumlah(hasil.jumlahKonfirmasi);
-      setSudah(true);
-      try {
-        localStorage.setItem(KUNCI, JSON.stringify([...sudahDikirim(), id]));
-      } catch {
-        /* penyimpanan browser tidak tersedia */
-      }
+      tulis(KUNCI.konfirmasi, [...(baca<number[]>(KUNCI.konfirmasi) ?? []), id]);
     } catch (err) {
       setGalat(err instanceof ApiError ? err.message : "Konfirmasi gagal dikirim. Coba lagi.");
     } finally {

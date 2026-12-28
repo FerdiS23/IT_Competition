@@ -1,7 +1,7 @@
 # SiagaGenang
 
 **Pemberdayaan RT/RW melalui sistem siaga banjir berbasis web untuk peringatan dini dan evakuasi warga rentan.**
-Studi kasus: perumahan BTN Kodam III, Kelurahan Katimbang, Kecamatan Biringkanaya, Kota Makassar.
+Studi kasus: perumahan BTN Kodam III (Kelurahan Katimbang) dan Perumahan Buka Mata (Kelurahan Paccerakkang), Kecamatan Biringkanaya, Kota Makassar.
 
 > Siaga dari RT, selamat bersama.
 
@@ -25,6 +25,8 @@ Karya untuk IT Competition 2026, cabang Web Development, tema *Empowering Innova
 
 Katimbang kebanjiran berulang. Pada Januari 2026, 356 jiwa dari 97 keluarga mengungsi [1]. Sebulan kemudian, tim SAR melaporkan air di bagian dalam BTN Kodam III mencapai leher orang dewasa [2].
 
+Perumahan Buka Mata di sebelahnya, yang di berita ditulis Bukka Mata, terendam 25 sampai 45 cm di RT 03 sampai 05 RW 04 Paccerakkang pada 25 Februari 2026 [4].
+
 Air tidak datang serentak. Pada pagi yang sama, kedalaman air antarlorong Kotipa berbeda, dari 10 sampai 30 cm [3]. Ada lorong yang selalu kena duluan, tetapi urutan itu hanya ada di ingatan warga. Akibatnya:
 
 - warga di lorong berikutnya tidak tahu bahwa air sedang menuju mereka;
@@ -45,7 +47,7 @@ SiagaGenang mengubah pengalaman warga menjadi data yang bisa dipakai RT/RW.
 
 | Pengguna | Yang bisa dilakukan |
 |---|---|
-| Warga (tanpa login) | Cek kondisi jalan sendiri, bagikan peringatan ke WhatsApp, lapor genangan atau saluran tersumbat, konfirmasi laporan warga lain, minta jemput dan lacak statusnya, cari posko, baca panduan |
+| Warga (tanpa login) | Cek kondisi jalan sendiri, bagikan peringatan ke WhatsApp, lapor genangan atau saluran tersumbat, pantau hasil pemeriksaan laporannya, konfirmasi laporan warga lain, minta jemput dan lacak statusnya, cari posko, baca panduan. Bisa menyalakan notifikasi untuk jalannya, dan halaman tetap terbuka saat internet mati |
 | Ketua RT/RW | Verifikasi atau tolak laporan di wilayahnya, kelola dan cek warga rentan |
 | Tim evakuasi | Daftar penjemputan urut prioritas, ubah status, tentukan posko tujuan |
 | Pengelola posko | Perbarui jumlah pengungsi, kapasitas, dan kebutuhan |
@@ -213,6 +215,7 @@ Masuk lewat http://localhost:3000/admin. Password semua akun: `password`.
 | Admin kelurahan | admin@siagagenang.test |
 | Ketua RT 01 / RW 06 | rt01.rw06@siagagenang.test |
 | Ketua RW 06 | rw06@siagagenang.test |
+| Ketua RW 04 Paccerakkang (Buka Mata) | rw04.paccerakkang@siagagenang.test |
 | Tim evakuasi | tim@siagagenang.test |
 | Pengelola posko | posko.kelurahan@siagagenang.test |
 
@@ -224,8 +227,9 @@ Akun ini hanya untuk penilaian. Kode lacak contoh: `JMP-DEMO1`, `JMP-DEMO2`, `JM
 2. Pilih **Jl. Kotipa XIII** di "Bagaimana kondisi jalanku?". Peringatan bersiap muncul walaupun lorong itu belum tergenang.
 3. Buka **Lapor Genangan**, pilih Jl. Kotipa XII, air **sepinggang**, lampirkan foto, pilih RW 06 dan RT 01, lalu kirim.
 4. Di `/admin`, masuk sebagai Ketua RT 01 / RW 06 dan verifikasi laporan itu di **Laporan Warga**.
-5. Muat ulang beranda. Status naik menjadi **Awas**.
+5. Muat ulang beranda. Status naik menjadi **Awas**, dan di halaman Lapor Genangan bagian **Laporanku** berubah menjadi terverifikasi.
 6. Masuk sebagai admin kelurahan, buka **Zona Genang** untuk melihat usulan hasil analisis.
+7. Untuk mode tanpa internet, jalankan frontend dengan `npm run build` lalu `npm run start`, buka beranda, putuskan koneksi, dan muat ulang. Halaman tetap tampil dengan data terakhir.
 
 ## Pengujian
 
@@ -240,16 +244,19 @@ php artisan test
 ## Batasan dan pengembangan
 
 - **Data adalah simulasi.** Laporan, warga, kapasitas posko, dan riwayat banjir di dalam aplikasi bukan data nyata.
-- **Urutan lorong** selain Jl. Kotipa XIV masih sementara dan perlu dipastikan bersama Ketua RT/RW.
+- **Urutan lorong** selain Jl. Kotipa XIV masih sementara dan perlu dipastikan bersama Ketua RT/RW. Perumahan Buka Mata masih satu area, belum dirinci per lorong.
+- **Batas di peta** adalah garis luar yang ditentukan tim dan perkiraan, bukan batas resmi.
 - **Peringatan dimulai dari laporan pertama.** Sistem belum menerima data curah hujan atau tinggi sungai.
+- **Notifikasi warga** tampil selama situs masih terbuka di HP, termasuk di latar belakang. Bila situs ditutup, peringatan belum bisa terkirim.
 - **Notifikasi petugas** baru tampil di dalam aplikasi, belum dikirim ke WhatsApp atau SMS.
 
-Rencana berikutnya: data peringatan cuaca BMKG, notifikasi WhatsApp untuk petugas, mode hemat data saat sinyal lemah, dan penerapan ke kelurahan lain dengan mengganti data wilayah.
+Rencana berikutnya: data peringatan cuaca BMKG, notifikasi WhatsApp untuk petugas dan warga, dan penerapan ke kelurahan lain dengan mengganti data wilayah.
 
 ## Sumber dan lisensi
 
 1. [detikSulsel, 13 Januari 2026](https://www.detik.com/sulsel/makassar/d-8304481/kapan-berakhir-derita-korban-banjir-kronis-di-katimbang-makassar)
 2. [detikSulsel, 25 Februari 2026](https://www.detik.com/sulsel/makassar/d-8372089/100-warga-btn-kodam-iii-makassar-terpaksa-mengungsi-akibat-banjir)
 3. [KabarMakassar, 24 Februari 2026](https://www.kabarmakassar.com/news/banjir-di-katimbang-akses-jalan-ke-kodam-iii-tidak-bisa-dilalui)
+4. [Rakyat Sulsel, 25 Februari 2026](https://rakyatsulsel.fajar.co.id/2026/02/25/dua-kelurahan-di-biringkanaya-terdampak-banjir-parah-ratusan-warga-harus-mengungsi/)
 
 Peta dan garis jalan © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Komponen pihak ketiga: Laravel dan Next.js (MIT), Leaflet (BSD-2-Clause), React Leaflet (Hippocratic-2.1), Phosphor Icons (MIT), Plus Jakarta Sans (SIL OFL).

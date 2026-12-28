@@ -17,7 +17,16 @@ type Props = {
 
 // Pemilih jalan: tombol dengan placeholder yang membuka daftar jalan.
 // Di HP daftar muncul dari bawah layar, di laptop muncul tepat di bawah tombol.
-export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder = "Pilih jalanmu", judul = "Pilih jalanmu", catatanKaki, tergenang }: Props) {
+export default function PilihJalan({
+  id,
+  daftar,
+  terpilih,
+  onChange,
+  placeholder = "Pilih jalan atau perumahanmu",
+  judul = "Pilih jalan atau perumahanmu",
+  catatanKaki,
+  tergenang,
+}: Props) {
   const [buka, setBuka] = useState(false);
   const [cari, setCari] = useState("");
   const wadah = useRef<HTMLDivElement>(null);
@@ -26,9 +35,7 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
   const idDaftar = useId();
 
   const kata = cari.trim().toLowerCase();
-  const hasil = [...daftar]
-    .sort((a, b) => a.nama.localeCompare(b.nama, "id"))
-    .filter((a) => `${a.nama} ${a.rw ?? ""}`.toLowerCase().includes(kata));
+  const hasil = [...daftar].sort((a, b) => a.nama.localeCompare(b.nama, "id")).filter((a) => `${a.nama} ${a.rw ?? ""}`.toLowerCase().includes(kata));
 
   const tutup = () => {
     setBuka(false);
@@ -113,7 +120,7 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
           {terpilih ? (
             <>
               <span className="block truncate text-base font-bold text-slate-900">{terpilih.nama}</span>
-              {terpilih.rw && <span className="block text-xs text-slate-500">{terpilih.rw}</span>}
+              {terpilih.rw && <span className="block text-sm text-slate-600">{terpilih.rw}</span>}
             </>
           ) : (
             <span className="block truncate text-base text-slate-500">{daftar.length ? placeholder : "Daftar jalan belum tersedia"}</span>
@@ -131,7 +138,12 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
           >
             <div className="flex items-center justify-between px-4 pb-2 pt-4 sm:hidden">
               <p className="text-base font-bold text-slate-900">{judul}</p>
-              <button type="button" onClick={tutup} aria-label="Tutup" className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 hover:bg-slate-100">
+              <button
+                type="button"
+                onClick={tutup}
+                aria-label="Tutup"
+                className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 hover:bg-slate-100"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -143,8 +155,8 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
                 <input
                   value={cari}
                   onChange={(e) => setCari(e.target.value)}
-                  placeholder="Cari nama jalan"
-                  aria-label="Cari nama jalan"
+                  placeholder="Cari jalan atau perumahan"
+                  aria-label="Cari jalan atau perumahan"
                   className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-base outline-none placeholder:text-slate-500 focus:border-blue-500 sm:text-sm"
                 />
               </div>
@@ -163,8 +175,8 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
                     className={`flex min-h-[52px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left outline-none transition hover:bg-slate-50 focus-visible:bg-blue-50 ${dipilih ? "bg-blue-50" : ""}`}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-semibold text-slate-900">{a.nama}</span>
-                      <span className="block text-xs text-slate-500">
+                      <span className="block truncate text-[0.9375rem] font-semibold text-slate-900">{a.nama}</span>
+                      <span className="block text-sm text-slate-600">
                         {a.rw}
                         {tergenang?.has(a.nama) && <span className="font-bold text-red-700">{a.rw ? " · " : ""}Sedang tergenang</span>}
                       </span>
@@ -174,11 +186,13 @@ export default function PilihJalan({ id, daftar, terpilih, onChange, placeholder
                   </button>
                 );
               })}
-              {hasil.length === 0 && <p className="px-3 py-6 text-center text-sm text-slate-500">Tidak ada jalan bernama &ldquo;{cari}&rdquo;.</p>}
+              {hasil.length === 0 && (
+                <p className="px-3 py-6 text-center text-sm text-slate-500">Tidak ada jalan atau perumahan bernama &ldquo;{cari}&rdquo;.</p>
+              )}
             </div>
 
             {(catatanKaki || terpilih) && (
-              <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-2.5 text-xs text-slate-600">
+              <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-2.5 text-sm text-slate-600">
                 <span>{catatanKaki}</span>
                 {terpilih && (
                   <button type="button" onClick={() => pilih(null)} className="shrink-0 rounded-md px-2 py-1.5 font-semibold text-blue-700 hover:bg-blue-50">

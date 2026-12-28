@@ -8,9 +8,9 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "SiagaGenang · Siaga Banjir Kelurahan Katimbang",
+  title: "SiagaGenang · Siaga Banjir Kodam III dan Buka Mata",
   description:
-    "Cek apakah jalanmu tergenang, cari posko pengungsian, dan minta jemput evakuasi saat banjir di Kelurahan Katimbang, Makassar.",
+    "Cek apakah jalanmu tergenang, cari posko pengungsian, dan minta jemput evakuasi saat banjir di BTN Kodam III dan Perumahan Buka Mata, Makassar.",
 };
 
 export const viewport: Viewport = {

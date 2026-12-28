@@ -8,6 +8,9 @@ export type Peringatan = {
   pesan: string;
 };
 
+// Urutan keparahan, dipakai untuk mengetahui kondisi yang memburuk
+export const TINGKAT: Record<Peringatan["tingkat"], number> = { aman: 0, pantau: 1, bersiap: 2, tergenang: 3 };
+
 // Menentukan peringatan untuk satu jalan, dari laporan terverifikasi dan status RW.
 export function hitungPeringatan(jalan: AreaGenang, semua: AreaGenang[], genangan: Genangan[], status: StatusBanjir): Peringatan {
   const nama = jalan.nama.replace(/^Jl\. /, "");
@@ -49,7 +52,23 @@ export function hitungPeringatan(jalan: AreaGenang, semua: AreaGenang[], genanga
   }
 
   if (STATUS[status].level >= 2) {
-    return { tingkat: "pantau", judul: `${nama} belum terdampak`, pesan: `${jalan.rw ?? "Wilayahmu"} berstatus ${STATUS[status].label}. Tetap pantau halaman ini dan informasi dari RT/RW.` };
+    return {
+      tingkat: "pantau",
+      judul: `${nama} belum terdampak`,
+      pesan: `${jalan.rw ?? "Wilayahmu"} berstatus ${STATUS[status].label}. Tetap pantau halaman ini dan informasi dari RT/RW.`,
+    };
+  }
+
+  // 5. RW ini aman, tetapi area lain di wilayah layanan sudah tergenang
+  if (tergenang.size > 0) {
+    const daftar = new Intl.ListFormat("id", { type: "conjunction" }).format(
+      [...tergenang].map((a) => String(a).replace(/^Jl\. /, "")).sort((a, b) => a.localeCompare(b, "id")),
+    );
+    return {
+      tingkat: "pantau",
+      judul: `${nama} belum terdampak`,
+      pesan: `${daftar} di RW sebelah sudah tergenang. Belum ada laporan terverifikasi di ${jalan.rw ?? "wilayahmu"}, tetapi mulailah bersiap dan pantau halaman ini.`,
+    };
   }
 
   return { tingkat: "aman", judul: `${nama} aman`, pesan: "Belum ada genangan terverifikasi di sekitar jalanmu." };

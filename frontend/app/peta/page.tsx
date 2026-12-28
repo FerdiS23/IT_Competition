@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Peta Banjir · SiagaGenang" };
 export default function Halaman() {
   return (
     <>
-      <PageHeader judul="Peta Banjir" deskripsi="Perumahan BTN Kodam III: lorong yang kena air duluan, titik genangan, dan posko." />
+      <PageHeader judul="Peta Banjir" deskripsi="BTN Kodam III dan Perumahan Buka Mata: area yang kena air duluan, titik genangan, dan posko." />
       <div className="space-y-5 sm:space-y-6">
         <PeringatanJalan />
         <PetaRingkas lengkap />

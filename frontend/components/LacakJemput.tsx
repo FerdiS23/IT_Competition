@@ -105,7 +105,10 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
         </span>
         <h2 className="mt-4 text-lg font-bold text-slate-900">Kode {kode} tidak ditemukan</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">{galat.pesan}</p>
-        <Link href="/jemput" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800">
+        <Link
+          href="/jemput"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+        >
           <ArrowLeft className="h-4 w-4" /> Kembali ke Jemput Evakuasi
         </Link>
       </div>
@@ -152,7 +155,9 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               {galat.pesan}{" "}
-              <button type="button" onClick={muat} className="underline">Coba lagi</button>
+              <button type="button" onClick={muat} className="underline">
+                Coba lagi
+              </button>
             </span>
           </div>
         )}
@@ -163,9 +168,7 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
             <section className={`rounded-2xl border p-4 sm:p-5 ${pesan.warna}`} aria-live="polite">
               <p className="text-base font-bold">{pesan.judul}</p>
               <p className="mt-1 text-sm leading-relaxed opacity-90">{pesan.isi}</p>
-              {data.status === "diterima" && (
-                <p className="mt-2 text-sm font-semibold">Sambil menunggu, kamu juga bisa menghubungi 112 atau BPBD Makassar.</p>
-              )}
+              {data.status === "diterima" && <p className="mt-2 text-sm font-semibold">Sambil menunggu, kamu juga bisa menghubungi 112 atau BPBD Makassar.</p>}
             </section>
 
             {/* Tahapan */}
@@ -192,7 +195,10 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
                     return (
                       <li key={t.status} className="relative flex flex-col items-center text-center">
                         {i > 0 && (
-                          <span className={`absolute right-1/2 top-5 h-1 w-full -translate-y-1/2 ${i <= urutan ? "bg-emerald-500" : "bg-slate-200"}`} aria-hidden />
+                          <span
+                            className={`absolute right-1/2 top-5 h-1 w-full -translate-y-1/2 ${i <= urutan ? "bg-emerald-500" : "bg-slate-200"}`}
+                            aria-hidden
+                          />
                         )}
                         <span
                           className={`relative grid h-10 w-10 place-items-center rounded-full border-2 ${
@@ -222,10 +228,9 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
               </ul>
 
               {terakhir && (
-                <p className="mt-5 flex items-center gap-1.5 text-xs text-slate-500">
+                <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-600">
                   <Clock className="h-3.5 w-3.5" />
-                  Diperbarui otomatis tiap 20 detik · terakhir{" "}
-                  {terakhir.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                  Diperbarui otomatis tiap 20 detik · terakhir {terakhir.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                 </p>
               )}
             </section>
@@ -237,39 +242,22 @@ export default function LacakJemput({ kode, baru }: { kode: string; baru: boolea
         {data && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <h2 className="text-sm font-bold text-slate-900">Rincian permintaan</h2>
-            <dl className="mt-3 space-y-2.5 text-sm">
-              <div className="flex gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-                <div>
-                  <dt className="text-xs text-slate-500">Alamat / patokan</dt>
-                  <dd className="font-medium text-slate-900">{data.alamatPatokan}</dd>
-                </div>
-              </div>
-              <div className="flex gap-2.5">
-                <Users className="h-4 w-4 shrink-0 text-slate-500" />
-                <div>
-                  <dt className="text-xs text-slate-500">Jumlah orang</dt>
-                  <dd className="font-medium text-slate-900">{data.jumlahOrang} orang</dd>
-                </div>
-              </div>
-              <div className="flex gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-slate-500" />
-                <div>
-                  <dt className="text-xs text-slate-500">Dikirim</dt>
-                  <dd className="font-medium text-slate-900">{data.dibuat}</dd>
-                </div>
-              </div>
-              {data.posko && (
-                <div className="flex gap-2.5">
-                  <House className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <div>
-                    <dt className="text-xs text-slate-500">Posko tujuan</dt>
-                    <dd className="font-medium text-slate-900">{data.posko.nama}</dd>
-                    {data.posko.alamat && <dd className="text-xs text-slate-500">{data.posko.alamat}</dd>}
-                  </div>
-                </div>
-              )}
-            </dl>
+            <ul className="mt-3 space-y-3 text-base">
+              {[
+                { ikon: MapPin, label: "Alamat atau patokan", isi: data.alamatPatokan },
+                { ikon: Users, label: "Jumlah orang", isi: `${data.jumlahOrang} orang` },
+                { ikon: Clock, label: "Dikirim", isi: data.dibuat },
+                ...(data.posko ? [{ ikon: House, label: "Posko tujuan", isi: [data.posko.nama, data.posko.alamat].filter(Boolean).join(", ") }] : []),
+              ].map(({ ikon: Ikon, label, isi }) => (
+                <li key={label} className="flex gap-3">
+                  <Ikon className="mt-0.5 h-6 w-6 shrink-0 text-blue-700" />
+                  <span>
+                    <span className="block text-sm text-slate-600">{label}</span>
+                    <span className="block font-semibold text-slate-900">{isi}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

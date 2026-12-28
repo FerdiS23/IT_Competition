@@ -12,6 +12,7 @@ use App\Support\Format;
 use App\Support\Siaga;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 
 class LaporanController extends Controller
@@ -61,15 +62,33 @@ class LaporanController extends Controller
 
         return response()->json([
             'id' => $laporan->id,
+            'kunci' => $laporan->kunciLacak(),
             'pesan' => 'Terima kasih, laporanmu akan diverifikasi oleh Ketua RT.',
         ], 201);
     }
 
+    // Publik: pelapor melihat perkembangan laporannya memakai kunci dari store()
+    public function lacak(Request $request, Laporan $laporan): JsonResponse
+    {
+        if (! hash_equals($laporan->kunciLacak(), (string) $request->query('kunci'))) {
+            return response()->json(['message' => 'Laporan tidak ditemukan.'], 404);
+        }
+
+        return response()->json(Format::laporanSaya($laporan));
+    }
+
     // Publik: warga lain mengonfirmasi laporan ("benar, di sini juga")
-    public function konfirmasi(Laporan $laporan): JsonResponse
+    public function konfirmasi(Request $request, Laporan $laporan): JsonResponse
     {
         if ($laporan->status !== 'terverifikasi' || ! $laporan->masihAktif()) {
             return response()->json(['message' => 'Laporan ini sudah tidak aktif.'], 409);
+        }
+
+        // Satu perangkat satu konfirmasi. Tanpa kode perangkat, dikenali dari alamat jaringannya.
+        $perangkat = $request->validate(['perangkat' => ['nullable', 'string', 'max:64']])['perangkat'] ?? $request->ip();
+
+        if (! Cache::add("konfirmasi:{$laporan->id}:".sha1($perangkat), true, now()->addDay())) {
+            return response()->json(['message' => 'Kamu sudah mengonfirmasi laporan ini.'], 409);
         }
 
         $laporan->increment('jumlah_konfirmasi');

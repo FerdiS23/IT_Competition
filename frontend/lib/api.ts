@@ -61,7 +61,19 @@ export type StatusJemput = {
   riwayat: { status: string; label: string; catatan: string | null; waktu: string }[];
 };
 
-export type LaporanTerkirim = { id: number; pesan: string };
+export type LaporanTerkirim = { id: number; kunci: string; pesan: string };
+
+export type StatusLaporanSaya = "menunggu" | "terverifikasi" | "ditolak" | "diteruskan" | "selesai";
+
+export type LaporanSaya = {
+  id: number;
+  jenis: "genangan" | "saluran";
+  lokasi: string;
+  status: StatusLaporanSaya;
+  statusLabel: string;
+  alasanTolak: string | null;
+  waktu: string;
+};
 
 // ---------- Pilihan formulir (sama dengan nilai di backend) ----------
 

@@ -34,6 +34,7 @@ Route::middleware(ForceJsonResponse::class)->group(function () {
     Route::get('/area-genang', [AreaGenangController::class, 'index']);
     Route::get('/posko', [PublikController::class, 'posko']);
     Route::get('/laporan', [PublikController::class, 'laporan']);
+    Route::get('/laporan/{laporan}/lacak', [LaporanController::class, 'lacak']);
     Route::get('/jemput/{kode}', [JemputController::class, 'lacak']);
 
     // Batas per menit untuk tiap perangkat, mencegah spam dan tebak kata sandi.

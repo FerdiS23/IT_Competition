@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LifeBuoy } from "@/components/ikon";
 import PageHeader from "@/components/PageHeader";
 import FormLapor from "@/components/FormLapor";
+import LaporanSaya from "@/components/LaporanSaya";
 
 export const metadata: Metadata = { title: "Lapor Genangan · SiagaGenang" };
 
@@ -21,7 +22,10 @@ export default function Halaman() {
       />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        <FormLapor />
+        <div className="min-w-0 space-y-5">
+          <LaporanSaya />
+          <FormLapor />
+        </div>
 
         <aside className="space-y-5 lg:sticky lg:top-6">
           <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">

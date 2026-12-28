@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Baby, FirstAid, IbuHamil, Lansia, LifeBuoy, LoaderCircle, Minus, Plus, Send, TriangleAlert, Wheelchair } from "@/components/ikon";
+import { Baby, FirstAid, IbuHamil, Lansia, LifeBuoy, LoaderCircle, Minus, PhoneCall, Plus, Send, TriangleAlert, Wheelchair } from "@/components/ikon";
 import LokasiField from "./LokasiField";
-import PilihJalan from "./PilihJalan";
+import PilihWilayah, { WILAYAH_KOSONG, type NilaiWilayah } from "./PilihWilayah";
 import { Bagian, PesanGalat, PilihKetinggian, UnggahFoto, kelasInput } from "./FormBagian";
-import { useAreaGenang, useWilayah } from "./useAmbil";
 import { api, ApiError, KETINGGIAN, KONDISI, type JemputTerkirim } from "@/lib/api";
-import { fotoTerlaluBesar, galatDariServer, nomorHpSesuai, PESAN_BELUM_LENGKAP, PESAN_FOTO_BESAR, susunKiriman } from "@/lib/formulir";
+import { fotoTerlaluBesar, galatDariServer, nomorHpSesuai, PESAN_BELUM_LENGKAP, PESAN_FOTO_BESAR, susunKiriman, tujuKeGalat } from "@/lib/formulir";
 import type { Koordinat } from "@/lib/peta";
+import { baca, KUNCI, tulis, usePelapor } from "@/lib/simpanan";
 
 type Galat = Partial<Record<"nama" | "hp" | "alamat" | "jumlah" | "ketinggian" | "foto", string>>;
 
@@ -27,31 +27,24 @@ const IKON_KONDISI = { lansia: Lansia, bayi_balita: Baby, ibu_hamil: IbuHamil, d
 
 export default function FormJemput() {
   const router = useRouter();
-  const { daftar: wilayah, gagal: wilayahGagal } = useWilayah();
 
   const [posisi, setPosisi] = useState<Koordinat | null>(null);
   const [alamat, setAlamat] = useState("");
-  const [rwId, setRwId] = useState("");
-  const [rtId, setRtId] = useState("");
-  const { daftar: area } = useAreaGenang();
-  const [areaId, setAreaId] = useState("");
+  const [wilayah, setWilayah] = useState<NilaiWilayah>(WILAYAH_KOSONG);
   const [untukOrangLain, setUntukOrangLain] = useState(false);
   const [jumlah, setJumlah] = useState(1);
   const [kondisi, setKondisi] = useState<string[]>([]);
   const [ketinggian, setKetinggian] = useState("");
-  const [nama, setNama] = useState("");
-  const [hp, setHp] = useState("");
+  const { nama, hp, setNama, setHp, ingat } = usePelapor();
   const [foto, setFoto] = useState<File | null>(null);
 
-  const [galat, setGalat] = useState<Galat>({});
+  const [galatServer, setGalatServer] = useState<Galat>({});
   const [pesanKirim, setPesanKirim] = useState<string | null>(null);
+  const [putus, setPutus] = useState(false); // permintaan tidak sampai karena tidak ada sambungan
   const [mengirim, setMengirim] = useState(false);
   const [dicoba, setDicoba] = useState(false);
 
-  const daftarRt = wilayah.find((w) => String(w.id) === rwId)?.rt ?? [];
-
-  const ubahKondisi = (id: string) =>
-    setKondisi((k) => (k.includes(id) ? k.filter((x) => x !== id) : [...k, id]));
+  const ubahKondisi = (id: string) => setKondisi((k) => (k.includes(id) ? k.filter((x) => x !== id) : [...k, id]));
 
   const periksa = (): Galat => {
     const g: Galat = {};
@@ -64,23 +57,18 @@ export default function FormJemput() {
     return g;
   };
 
-  // Setelah tombol kirim pernah ditekan, pesan error diperbarui setiap isian berubah
-  useEffect(() => {
-    if (!dicoba) return;
-    const g = periksa();
-    setGalat(g);
-    if (Object.keys(g).length === 0) setPesanKirim(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [alamat, jumlah, ketinggian, nama, hp, foto]);
+  // Setelah tombol kirim pernah ditekan, pesan galat selalu mengikuti isian terbaru
+  const galatIsian = dicoba ? periksa() : {};
+  const galat: Galat = { ...galatServer, ...galatIsian };
+  const pesan = Object.keys(galatIsian).length > 0 ? PESAN_BELUM_LENGKAP : pesanKirim;
 
   const kirim = async (e: React.FormEvent) => {
     e.preventDefault();
     setDicoba(true);
     setPesanKirim(null);
-    const g = periksa();
-    setGalat(g);
-    if (Object.keys(g).length > 0) {
-      setPesanKirim(PESAN_BELUM_LENGKAP);
+    setGalatServer({});
+    if (Object.keys(periksa()).length > 0) {
+      tujuKeGalat();
       return;
     }
 
@@ -92,8 +80,8 @@ export default function FormJemput() {
         alamat_patokan: alamat,
         jumlah_orang: String(jumlah),
         ketinggian_air: ketinggian,
-        rt_id: rtId,
-        area_id: areaId,
+        rt_id: wilayah.rtId,
+        area_id: wilayah.areaId,
         foto,
       },
       posisi,
@@ -101,12 +89,16 @@ export default function FormJemput() {
     kondisi.forEach((k) => data.append("kondisi[]", k));
 
     setMengirim(true);
+    setPutus(false);
     try {
       const hasil = await api<JemputTerkirim>("/jemput", { method: "POST", body: data });
+      ingat();
+      tulis(KUNCI.jemput, [hasil.kode, ...(baca<string[]>(KUNCI.jemput) ?? [])].slice(0, 3));
       router.push(`/jemput/${hasil.kode}?baru=1`);
     } catch (err) {
-      setGalat(galatDariServer(err, ISIAN_SERVER) ?? {});
+      setGalatServer(galatDariServer(err, ISIAN_SERVER) ?? {});
       setPesanKirim(err instanceof ApiError ? err.message : "Terjadi kesalahan. Coba lagi.");
+      setPutus(err instanceof ApiError && err.status === 0);
       setMengirim(false);
     }
   };
@@ -114,7 +106,7 @@ export default function FormJemput() {
   return (
     <form onSubmit={kirim} noValidate className="space-y-5">
       <Bagian nomor={1} judul="Di mana lokasinya?">
-        <LokasiField posisi={posisi} onChange={setPosisi} />
+        <LokasiField posisi={posisi} onChange={setPosisi} jalan={wilayah.jalan} />
 
         <label htmlFor="alamat" className="mt-4 block text-sm font-semibold text-slate-800">
           Alamat atau patokan <span className="text-red-600">*</span>
@@ -130,39 +122,14 @@ export default function FormJemput() {
         />
         <PesanGalat id="galat-alamat" pesan={galat.alamat} />
 
-        {area.length > 0 && (
-          <div className="mt-3">
-            <label htmlFor="area" className="block text-sm font-semibold text-slate-800">
-              Nama jalan <span className="font-normal text-slate-500">(tidak wajib)</span>
-            </label>
-            <div className="mt-1.5">
-              <PilihJalan id="area" daftar={area} terpilih={area.find((a) => String(a.id) === areaId) ?? null} onChange={(a) => setAreaId(a ? String(a.id) : "")} placeholder="Pilih jalan tempat penjemputan" judul="Pilih jalan tempat penjemputan" catatanKaki="Tidak ada di daftar? Lewati saja." />
-            </div>
-          </div>
-        )}
-
-        {!wilayahGagal && wilayah.length > 0 && (
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="rw" className="block text-sm font-semibold text-slate-800">RW</label>
-              <select id="rw" value={rwId} onChange={(e) => { setRwId(e.target.value); setRtId(""); }} className={`${kelasInput} mt-1.5`}>
-                <option value="">Pilih RW</option>
-                {wilayah.map((w) => (
-                  <option key={w.id} value={w.id}>{w.nama}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="rt" className="block text-sm font-semibold text-slate-800">RT</label>
-              <select id="rt" value={rtId} onChange={(e) => setRtId(e.target.value)} disabled={!rwId} className={`${kelasInput} mt-1.5 disabled:bg-slate-50`}>
-                <option value="">Pilih RT</option>
-                {daftarRt.map((r) => (
-                  <option key={r.id} value={r.id}>{r.nama}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        )}
+        <div className="mt-3">
+          <PilihWilayah
+            nilai={wilayah}
+            onChange={setWilayah}
+            judulJalan="Pilih jalan tempat penjemputan"
+            bantuan="Lorong yang kena air duluan dijemput lebih dulu."
+          />
+        </div>
       </Bagian>
 
       <Bagian nomor={2} judul="Siapa yang perlu dijemput?">
@@ -178,9 +145,7 @@ export default function FormJemput() {
               aria-checked={untukOrangLain === o.nilai}
               onClick={() => setUntukOrangLain(o.nilai)}
               className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
-                untukOrangLain === o.nilai
-                  ? "border-blue-600 bg-blue-50 text-blue-700"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                untukOrangLain === o.nilai ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"
               }`}
             >
               {o.label}
@@ -188,25 +153,41 @@ export default function FormJemput() {
           ))}
         </div>
         {untukOrangLain && (
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-sm text-slate-600">
             Isi data kontakmu di bagian 4. Tim akan menghubungimu untuk memastikan kondisi orang yang perlu dijemput.
           </p>
         )}
 
-        <p className="mt-5 text-sm font-semibold text-slate-800">Jumlah orang yang terjebak <span className="text-red-600">*</span></p>
+        <p className="mt-5 text-sm font-semibold text-slate-800">
+          Jumlah orang yang terjebak <span className="text-red-600">*</span>
+        </p>
         <div className="mt-1.5 flex items-center gap-3">
-          <button type="button" onClick={() => setJumlah((j) => Math.max(1, j - 1))} aria-label="Kurangi jumlah orang" className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <button
+            type="button"
+            onClick={() => setJumlah((j) => Math.max(1, j - 1))}
+            aria-label="Kurangi jumlah orang"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+          >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="min-w-[3ch] text-center text-2xl font-extrabold text-slate-900" aria-live="polite">{jumlah}</span>
-          <button type="button" onClick={() => setJumlah((j) => Math.min(50, j + 1))} aria-label="Tambah jumlah orang" className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <span className="min-w-[3ch] text-center text-2xl font-extrabold text-slate-900" aria-live="polite">
+            {jumlah}
+          </span>
+          <button
+            type="button"
+            onClick={() => setJumlah((j) => Math.min(50, j + 1))}
+            aria-label="Tambah jumlah orang"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+          >
             <Plus className="h-4 w-4" />
           </button>
           <span className="text-sm text-slate-500">orang</span>
         </div>
         <PesanGalat id="galat-jumlah" pesan={galat.jumlah} />
 
-        <p className="mt-4 text-sm font-semibold text-slate-800">Ada kondisi khusus? <span className="font-normal text-slate-500">(boleh lebih dari satu)</span></p>
+        <p className="mt-4 text-sm font-semibold text-slate-800">
+          Ada kondisi khusus? <span className="font-normal text-slate-500">(boleh lebih dari satu)</span>
+        </p>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {KONDISI.map((k) => {
             const dipilih = kondisi.includes(k.id);
@@ -227,7 +208,7 @@ export default function FormJemput() {
             );
           })}
         </div>
-        <p className="mt-2 text-xs text-slate-500">Kondisi khusus membuat permintaanmu diprioritaskan oleh tim evakuasi.</p>
+        <p className="mt-2 text-sm text-slate-600">Kondisi khusus membuat permintaanmu diprioritaskan oleh tim evakuasi.</p>
       </Bagian>
 
       <Bagian nomor={3} judul="Setinggi apa airnya?">
@@ -241,14 +222,31 @@ export default function FormJemput() {
             <label htmlFor="nama" className="block text-sm font-semibold text-slate-800">
               Nama pelapor <span className="text-red-600">*</span>
             </label>
-            <input id="nama" value={nama} onChange={(e) => setNama(e.target.value)} autoComplete="name" aria-describedby="galat-nama" className={`${kelasInput} mt-1.5`} />
+            <input
+              id="nama"
+              value={nama}
+              onChange={(e) => setNama(e.target.value)}
+              autoComplete="name"
+              aria-describedby="galat-nama"
+              className={`${kelasInput} mt-1.5`}
+            />
             <PesanGalat id="galat-nama" pesan={galat.nama} />
           </div>
           <div>
             <label htmlFor="hp" className="block text-sm font-semibold text-slate-800">
               Nomor HP <span className="text-red-600">*</span>
             </label>
-            <input id="hp" type="tel" inputMode="tel" value={hp} onChange={(e) => setHp(e.target.value)} autoComplete="tel" placeholder="08xxxxxxxxxx" aria-describedby="galat-hp" className={`${kelasInput} mt-1.5`} />
+            <input
+              id="hp"
+              type="tel"
+              inputMode="tel"
+              value={hp}
+              onChange={(e) => setHp(e.target.value)}
+              autoComplete="tel"
+              placeholder="08xxxxxxxxxx"
+              aria-describedby="galat-hp"
+              className={`${kelasInput} mt-1.5`}
+            />
             <PesanGalat id="galat-hp" pesan={galat.hp} />
           </div>
         </div>
@@ -259,15 +257,29 @@ export default function FormJemput() {
         <UnggahFoto foto={foto} onChange={setFoto} idGalat="galat-foto" />
         <PesanGalat id="galat-foto" pesan={galat.foto} />
 
-        <p className="mt-2 text-xs text-slate-500">Nomor HP hanya dilihat oleh tim evakuasi, Ketua RT/RW, dan kelurahan.</p>
+        <p className="mt-2 text-sm text-slate-600">Nomor HP hanya dilihat oleh tim evakuasi, Ketua RT/RW, dan kelurahan.</p>
       </Bagian>
 
-      {pesanKirim && (
+      {putus ? (
+        <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-950" role="alert">
+          <p className="text-base font-bold">Permintaanmu BELUM terkirim karena tidak ada sambungan.</p>
+          <p className="mt-1 text-sm">
+            Telepon 112 sekarang. Panggilan telepon tidak butuh internet. Isianmu masih ada di halaman ini, jadi kamu bisa menekan kirim lagi setelah
+            tersambung.
+          </p>
+          <a
+            href="tel:112"
+            className="mt-3 flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-red-600 text-lg font-bold text-white hover:bg-red-700"
+          >
+            <PhoneCall className="h-6 w-6" /> Telepon 112
+          </a>
+        </div>
+      ) : pesan ? (
         <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
-          {pesanKirim}
+          {pesan}
         </div>
-      )}
+      ) : null}
 
       <button
         type="submit"

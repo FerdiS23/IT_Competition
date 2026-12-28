@@ -13,7 +13,9 @@ export default function ZonaGenangCard({ mendatar = false }: { mendatar?: boolea
   return (
     <section className="h-full rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <h2 className="text-xl font-bold text-slate-900">Urutan air datang</h2>
-      <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-slate-600">Air tidak masuk serentak. Urutan ini dari pengalaman warga dan laporan yang sudah diverifikasi.</p>
+      <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-slate-600">
+        Air tidak masuk serentak. Urutan ini dari pengalaman warga dan laporan yang sudah diverifikasi.
+      </p>
 
       <ol className={`mt-5 grid gap-6 ${mendatar ? "md:grid-cols-3" : ""}`}>
         {[1, 2, 3].map((z) => {
@@ -31,14 +33,16 @@ export default function ZonaGenangCard({ mendatar = false }: { mendatar?: boolea
                       {tergenang.has(a.nama) && <span className="ml-2 rounded bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-red-800">Tergenang</span>}
                     </li>
                   ))}
-                  {isi.length === 0 && <li className="text-sm text-slate-600">Belum ada lorong tercatat</li>}
+                  {isi.length === 0 && <li className="text-sm text-slate-600">Belum ada area tercatat</li>}
                 </ul>
               </div>
             </li>
           );
         })}
       </ol>
-      <p className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-600">Kalau air di rumahmu sudah naik, jangan menunggu urutan. Segera minta jemput.</p>
+      <p className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-600">
+        Kalau air di rumahmu sudah naik, jangan menunggu urutan. Segera minta jemput.
+      </p>
     </section>
   );
 }

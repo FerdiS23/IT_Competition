@@ -1,16 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  Droplets,
-  Check,
-  Tent,
-  X,
-  MapPin,
-} from "@/components/ikon";
+import { Droplets, Check, Tent, X, MapPin } from "@/components/ikon";
 import { HEX_ZONA } from "@/lib/zona";
 import type { Genangan } from "@/lib/data";
 import { useDataPublik } from "./DataPublik";
@@ -19,15 +12,11 @@ import TombolKonfirmasi from "./TombolKonfirmasi";
 // Leaflet membaca `window` saat diimpor, jadi peta hanya dirender di browser
 const PetaOSM = dynamic(() => import("./PetaOSM"), {
   ssr: false,
-  loading: () => (
-    <div className="grid h-[320px] place-items-center text-xs text-slate-500 sm:h-[380px]">
-      Memuat peta...
-    </div>
-  ),
+  loading: () => <div className="grid h-[320px] place-items-center text-sm text-slate-600 sm:h-[380px]">Memuat peta...</div>,
 });
 
 const LAPISAN = [
-  { id: "zona", label: "Zona lorong" },
+  { id: "zona", label: "Zona" },
   { id: "genangan", label: "Genangan" },
   { id: "posko", label: "Posko" },
 ] as const;
@@ -52,20 +41,14 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
   const { AREA, GENANGAN } = useDataPublik();
   const lorongTergenang = new Set(GENANGAN.map((g) => g.area).filter(Boolean)).size;
 
-  const pilihDetail = (
-    judul: string,
-    keterangan: string,
-    status?: string,
-    warna?: string,
-    genangan?: Genangan
-  ) => {
+  const pilihDetail = (judul: string, keterangan: string, status?: string, warna?: string, genangan?: Genangan) => {
     setDetail({ judul, keterangan, status, warna, genangan });
   };
 
   return (
     <section className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-900">BTN Kodam III sekarang</h2>
+        <h2 className="text-xl font-bold text-slate-900">Kodam III dan Buka Mata sekarang</h2>
         {!lengkap && (
           <Link href="/peta" className="shrink-0 text-sm font-semibold text-blue-700 underline-offset-4 hover:underline">
             Peta lengkap
@@ -73,10 +56,11 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
         )}
       </div>
       <p className="mt-1 text-sm text-slate-600">
-        {lorongTergenang > 0 ? `${lorongTergenang} dari ${AREA.length} lorong yang tercatat sedang tergenang.` : "Belum ada lorong yang dilaporkan tergenang."} Ketuk lorong atau titik untuk rinciannya.
+        {lorongTergenang > 0 ? `${lorongTergenang} dari ${AREA.length} area yang tercatat sedang tergenang.` : "Belum ada area yang dilaporkan tergenang."}{" "}
+        Ketuk lorong, perumahan, atau titik untuk rinciannya.
       </p>
 
-      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Tampilkan di peta">
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Tampilkan di peta">
         {LAPISAN.map(({ id, label }) => (
           <button
             key={id}
@@ -86,22 +70,20 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
               setAktif((a) => ({ ...a, [id]: !a[id] }));
               setDetail(null);
             }}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-1.5 text-[0.8125rem] sm:gap-2 sm:px-3.5 sm:text-sm font-semibold transition-colors ${
               aktif[id] ? "border-navy-900 bg-white text-slate-900" : "border-slate-300 bg-white text-slate-600"
             }`}
           >
-            <span className={`grid h-4 w-4 place-items-center rounded ${aktif[id] ? "bg-navy-900 text-white" : "border border-slate-400"}`}>{aktif[id] && <Check className="h-3 w-3" />}</span>
+            <span className={`grid h-4 w-4 place-items-center rounded ${aktif[id] ? "bg-navy-900 text-white" : "border border-slate-400"}`}>
+              {aktif[id] && <Check className="h-3 w-3" />}
+            </span>
             {label}
           </button>
         ))}
       </div>
 
       <div className="relative mt-3 overflow-hidden rounded-xl border border-slate-200 bg-[#edf4fa]">
-        <PetaOSM
-          aktif={aktif}
-          onPilih={pilihDetail}
-          tinggi={lengkap ? "h-[380px] sm:h-[600px]" : "h-[340px] sm:h-[440px]"}
-        />
+        <PetaOSM aktif={aktif} onPilih={pilihDetail} tinggi={lengkap ? "h-[380px] sm:h-[600px]" : "h-[340px] sm:h-[440px]"} />
       </div>
 
       {detail && (
@@ -117,9 +99,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-bold text-slate-900">
-                {detail.judul}
-              </p>
+              <p className="text-sm font-bold text-slate-900">{detail.judul}</p>
               {detail.status && (
                 <span
                   className="rounded-full px-2 py-0.5 text-xs font-semibold"
@@ -132,9 +112,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
                 </span>
               )}
             </div>
-            <p className="mt-1 text-sm leading-relaxed text-slate-700">
-              {detail.keterangan}
-            </p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">{detail.keterangan}</p>
             {detail.genangan && <TombolKonfirmasi key={detail.genangan.id} genangan={detail.genangan} />}
           </div>
           <button
@@ -159,13 +137,15 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
             <span className="h-1.5 w-5 rounded-full" style={{ backgroundColor: k.garis }} /> {k.label}
           </li>
         ))}
-        <li className="inline-flex items-center gap-2"><Droplets isi className="h-5 w-5 text-red-600" /> Genangan</li>
-        <li className="inline-flex items-center gap-2"><Tent isi className="h-5 w-5 text-brand-500" /> Posko</li>
+        <li className="inline-flex items-center gap-2">
+          <Droplets isi className="h-5 w-5 text-red-600" /> Genangan
+        </li>
+        <li className="inline-flex items-center gap-2">
+          <Tent isi className="h-5 w-5 text-brand-500" /> Posko
+        </li>
       </ul>
 
-      {lengkap && (
-        <p className="mt-3 text-sm text-slate-600">Garis tepi perumahan adalah perkiraan. Peta dasar © kontributor OpenStreetMap.</p>
-      )}
+      {lengkap && <p className="mt-3 text-sm text-slate-600">Garis tepi perumahan adalah perkiraan. Peta dasar © kontributor OpenStreetMap.</p>}
     </section>
   );
 }

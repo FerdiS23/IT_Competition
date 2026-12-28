@@ -44,6 +44,12 @@ class Laporan extends Model
         return $this->kedaluwarsa_at === null || $this->kedaluwarsa_at->isFuture();
     }
 
+    // Kunci rahasia supaya hanya pelapor yang bisa melihat perkembangan laporannya, tanpa login
+    public function kunciLacak(): string
+    {
+        return substr(hash_hmac('sha256', "laporan-{$this->id}", config('app.key')), 0, 24);
+    }
+
     // RW lokasi genangan. Area lebih tepat daripada RT pelapor, jadi didahulukan.
     public function rwId(): ?int
     {

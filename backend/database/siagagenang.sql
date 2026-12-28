@@ -29,17 +29,18 @@ CREATE TABLE `area_genang` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `area_genang_rw_id_nama_unique` (`rw_id`,`nama`),
   CONSTRAINT `area_genang_rw_id_foreign` FOREIGN KEY (`rw_id`) REFERENCES `rws` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `area_genang` WRITE;
 /*!40000 ALTER TABLE `area_genang` DISABLE KEYS */;
 INSERT INTO `area_genang` VALUES
-(1,6,'Jl. Kotipa XIV',1,'Kena air duluan menurut warga','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,6,'Jl. Kotipa XVI',1,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,6,'Jl. Kotipa XIII',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,6,'Jl. Kotipa XV',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(5,6,'Jl. Kotipa XII',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,6,'Jl. Kotipa XIV',1,'Kena air duluan menurut warga','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,6,'Jl. Kotipa XVI',1,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,6,'Jl. Kotipa XIII',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,6,'Jl. Kotipa XV',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,6,'Jl. Kotipa XII',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(6,7,'Perumahan Buka Mata',2,'Sementara, perlu dipastikan ke RT/RW','2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `area_genang` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `cache`;
@@ -150,21 +151,22 @@ CREATE TABLE `kebutuhan_posko` (
   PRIMARY KEY (`id`),
   KEY `kebutuhan_posko_posko_id_foreign` (`posko_id`),
   CONSTRAINT `kebutuhan_posko_posko_id_foreign` FOREIGN KEY (`posko_id`) REFERENCES `posko` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `kebutuhan_posko` WRITE;
 /*!40000 ALTER TABLE `kebutuhan_posko` DISABLE KEYS */;
 INSERT INTO `kebutuhan_posko` VALUES
-(1,1,'Selimut','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,1,'Air bersih','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,1,'Beras','cukup','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,2,'Popok bayi','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(5,2,'Susu balita','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(6,2,'Air mineral','berlebih','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(7,3,'Makanan siap saji','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(8,3,'Tikar','cukup','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(9,4,'Obat-obatan','dibutuhkan','2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,1,'Selimut','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,1,'Air bersih','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,1,'Beras','cukup','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,2,'Popok bayi','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,2,'Susu balita','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(6,2,'Air mineral','berlebih','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(7,3,'Makanan siap saji','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(8,3,'Tikar','cukup','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(9,4,'Obat-obatan','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(10,5,'Tikar','dibutuhkan','2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `kebutuhan_posko` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `kejadian_banjir`;
@@ -191,13 +193,13 @@ CREATE TABLE `kejadian_banjir` (
 LOCK TABLES `kejadian_banjir` WRITE;
 /*!40000 ALTER TABLE `kejadian_banjir` DISABLE KEYS */;
 INSERT INTO `kejadian_banjir` VALUES
-(1,6,'2024-12-20',1.20,35,56,14,'[\"luapan_sungai\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,5,'2026-01-10',1.00,28,40,9,'[\"luapan_sungai\",\"saluran_tersumbat\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,6,'2026-01-10',1.50,60,120,22,'[\"luapan_sungai\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,4,'2026-01-10',0.60,12,0,0,'[\"saluran_tersumbat\",\"sampah\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(5,5,'2026-02-25',1.30,45,133,18,'[\"luapan_sungai\",\"resapan_tertutup\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(6,6,'2026-02-25',1.50,70,232,31,'[\"luapan_sungai\",\"sampah\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(7,2,'2026-02-25',0.50,15,0,0,'[\"saluran_tersumbat\"]','Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,6,'2024-12-20',1.20,35,56,14,'[\"luapan_sungai\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,5,'2026-01-10',1.00,28,40,9,'[\"luapan_sungai\",\"saluran_tersumbat\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,6,'2026-01-10',1.50,60,120,22,'[\"luapan_sungai\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,4,'2026-01-10',0.60,12,0,0,'[\"saluran_tersumbat\",\"sampah\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,5,'2026-02-25',1.30,45,133,18,'[\"luapan_sungai\",\"resapan_tertutup\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(6,6,'2026-02-25',1.50,70,232,31,'[\"luapan_sungai\",\"sampah\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(7,2,'2026-02-25',0.50,15,0,0,'[\"saluran_tersumbat\"]','Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `kejadian_banjir` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `laporan`;
@@ -224,9 +226,9 @@ CREATE TABLE `laporan` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `laporan_status_index` (`status`),
   KEY `laporan_rt_id_foreign` (`rt_id`),
   KEY `laporan_diverifikasi_oleh_foreign` (`diverifikasi_oleh`),
+  KEY `laporan_status_index` (`status`),
   KEY `laporan_area_id_foreign` (`area_id`),
   CONSTRAINT `laporan_area_id_foreign` FOREIGN KEY (`area_id`) REFERENCES `area_genang` (`id`) ON DELETE SET NULL,
   CONSTRAINT `laporan_diverifikasi_oleh_foreign` FOREIGN KEY (`diverifikasi_oleh`) REFERENCES `users` (`id`) ON DELETE SET NULL,
@@ -237,55 +239,55 @@ CREATE TABLE `laporan` (
 LOCK TABLES `laporan` WRITE;
 /*!40000 ALTER TABLE `laporan` DISABLE KEYS */;
 INSERT INTO `laporan` VALUES
-(1,'genangan','luapan_sungai',16,1,-5.1339500,119.5276500,'lutut','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,5,5,NULL,'2026-12-27 09:28:27','2026-12-27 09:28:27'),
-(2,'genangan','luapan_sungai',16,1,-5.1335000,119.5278600,'mata_kaki','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,3,5,NULL,'2026-12-27 09:43:27','2026-12-27 09:43:27'),
-(3,'genangan','luapan_sungai',16,2,-5.1338000,119.5280600,'lutut','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,4,5,NULL,'2026-12-27 09:53:27','2026-12-27 09:53:27'),
-(4,'genangan','luapan_sungai',16,3,-5.1326200,119.5279400,'mata_kaki','Air mulai masuk ke jalan (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 10:51:27','2026-12-27 11:03:29'),
-(5,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 17:03:27','2025-03-17 11:03:27','2025-03-17 11:03:27'),
-(6,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 17:15:27','2025-03-17 11:15:27','2025-03-17 11:15:27'),
-(7,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 17:38:27','2025-03-17 11:38:27','2025-03-17 11:38:27'),
-(8,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 20:13:27','2025-03-17 14:13:27','2025-03-17 14:13:27'),
-(9,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 20:25:27','2025-03-17 14:25:27','2025-03-17 14:25:27'),
-(10,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 20:37:27','2025-03-17 14:37:27','2025-03-17 14:37:27'),
-(11,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 20:49:27','2025-03-17 14:49:27','2025-03-17 14:49:27'),
-(12,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 21:01:27','2025-03-17 15:01:27','2025-03-17 15:01:27'),
-(13,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 19:53:27','2025-03-17 13:53:27','2025-03-17 13:53:27'),
-(14,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-03-17 20:05:27','2025-03-17 14:05:27','2025-03-17 14:05:27'),
-(15,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 17:03:27','2025-11-12 11:03:27','2025-11-12 11:03:27'),
-(16,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 17:53:27','2025-11-12 11:53:27','2025-11-12 11:53:27'),
-(17,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 18:05:27','2025-11-12 12:05:27','2025-11-12 12:05:27'),
-(18,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 19:23:27','2025-11-12 13:23:27','2025-11-12 13:23:27'),
-(19,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 19:35:27','2025-11-12 13:35:27','2025-11-12 13:35:27'),
-(20,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 19:43:27','2025-11-12 13:43:27','2025-11-12 13:43:27'),
-(21,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 19:55:27','2025-11-12 13:55:27','2025-11-12 13:55:27'),
-(22,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 20:07:27','2025-11-12 14:07:27','2025-11-12 14:07:27'),
-(23,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 20:19:27','2025-11-12 14:19:27','2025-11-12 14:19:27'),
-(24,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 20:31:27','2025-11-12 14:31:27','2025-11-12 14:31:27'),
-(25,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 20:43:27','2025-11-12 14:43:27','2025-11-12 14:43:27'),
-(26,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2025-11-12 21:23:27','2025-11-12 15:23:27','2025-11-12 15:23:27'),
-(27,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 17:03:27','2026-01-11 11:03:27','2026-01-11 11:03:27'),
-(28,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 17:23:27','2026-01-11 11:23:27','2026-01-11 11:23:27'),
-(29,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 17:35:27','2026-01-11 11:35:27','2026-01-11 11:35:27'),
-(30,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 17:47:27','2026-01-11 11:47:27','2026-01-11 11:47:27'),
-(31,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 17:48:27','2026-01-11 11:48:27','2026-01-11 11:48:27'),
-(32,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 18:00:27','2026-01-11 12:00:27','2026-01-11 12:00:27'),
-(33,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 18:12:27','2026-01-11 12:12:27','2026-01-11 12:12:27'),
-(34,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 18:24:27','2026-01-11 12:24:27','2026-01-11 12:24:27'),
-(35,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 18:36:27','2026-01-11 12:36:27','2026-01-11 12:36:27'),
-(36,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 19:33:27','2026-01-11 13:33:27','2026-01-11 13:33:27'),
-(37,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 21:03:27','2026-01-11 15:03:27','2026-01-11 15:03:27'),
-(38,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-01-11 21:15:27','2026-01-11 15:15:27','2026-01-11 15:15:27'),
-(39,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 17:03:27','2026-02-25 11:03:27','2026-02-25 11:03:27'),
-(40,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 17:15:27','2026-02-25 11:15:27','2026-02-25 11:15:27'),
-(41,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 18:33:27','2026-02-25 12:33:27','2026-02-25 12:33:27'),
-(42,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:13:27','2026-02-25 13:13:27','2026-02-25 13:13:27'),
-(43,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:25:27','2026-02-25 13:25:27','2026-02-25 13:25:27'),
-(44,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:37:27','2026-02-25 13:37:27','2026-02-25 13:37:27'),
-(45,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:49:27','2026-02-25 13:49:27','2026-02-25 13:49:27'),
-(46,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:33:27','2026-02-25 13:33:27','2026-02-25 13:33:27'),
-(47,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,5,'2026-02-25 19:45:27','2026-02-25 13:45:27','2026-02-25 13:45:27'),
-(48,'saluran','sampah',4,NULL,-5.1318000,119.5215000,NULL,'Got depan masjid tertutup sampah plastik (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(49,'saluran','saluran_tersumbat',16,NULL,-5.1333000,119.5271800,NULL,'Saluran tersumbat lumpur dan ranting (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,'genangan','luapan_sungai',16,1,-5.1339500,119.5276500,'lutut','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,5,6,NULL,'2026-12-27 21:51:29','2026-12-27 21:51:29'),
+(2,'genangan','luapan_sungai',16,1,-5.1335000,119.5278600,'mata_kaki','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,3,6,NULL,'2026-12-27 22:06:29','2026-12-27 22:06:29'),
+(3,'genangan','luapan_sungai',16,2,-5.1338000,119.5280600,'lutut','Data simulasi',NULL,'Warga (simulasi)',NULL,'terverifikasi',NULL,4,6,NULL,'2026-12-27 22:16:29','2026-12-27 22:16:29'),
+(4,'genangan','luapan_sungai',16,3,-5.1326200,119.5279400,'mata_kaki','Air mulai masuk ke jalan (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 23:14:29','2026-12-27 23:26:31'),
+(5,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 05:26:29','2025-03-17 23:26:29','2025-03-17 23:26:29'),
+(6,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 05:38:29','2025-03-17 23:38:29','2025-03-17 23:38:29'),
+(7,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 06:01:29','2025-03-18 00:01:29','2025-03-18 00:01:29'),
+(8,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 08:36:29','2025-03-18 02:36:29','2025-03-18 02:36:29'),
+(9,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 08:48:29','2025-03-18 02:48:29','2025-03-18 02:48:29'),
+(10,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 09:00:29','2025-03-18 03:00:29','2025-03-18 03:00:29'),
+(11,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 09:12:29','2025-03-18 03:12:29','2025-03-18 03:12:29'),
+(12,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 09:24:29','2025-03-18 03:24:29','2025-03-18 03:24:29'),
+(13,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 08:16:29','2025-03-18 02:16:29','2025-03-18 02:16:29'),
+(14,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-03-18 08:28:29','2025-03-18 02:28:29','2025-03-18 02:28:29'),
+(15,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 05:26:29','2025-11-12 23:26:29','2025-11-12 23:26:29'),
+(16,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 06:16:29','2025-11-13 00:16:29','2025-11-13 00:16:29'),
+(17,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 06:28:29','2025-11-13 00:28:29','2025-11-13 00:28:29'),
+(18,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 07:46:29','2025-11-13 01:46:29','2025-11-13 01:46:29'),
+(19,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 07:58:29','2025-11-13 01:58:29','2025-11-13 01:58:29'),
+(20,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 08:06:29','2025-11-13 02:06:29','2025-11-13 02:06:29'),
+(21,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 08:18:29','2025-11-13 02:18:29','2025-11-13 02:18:29'),
+(22,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 08:30:29','2025-11-13 02:30:29','2025-11-13 02:30:29'),
+(23,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 08:42:29','2025-11-13 02:42:29','2025-11-13 02:42:29'),
+(24,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 08:54:29','2025-11-13 02:54:29','2025-11-13 02:54:29'),
+(25,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 09:06:29','2025-11-13 03:06:29','2025-11-13 03:06:29'),
+(26,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2025-11-13 09:46:29','2025-11-13 03:46:29','2025-11-13 03:46:29'),
+(27,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 05:26:29','2026-01-11 23:26:29','2026-01-11 23:26:29'),
+(28,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 05:46:29','2026-01-11 23:46:29','2026-01-11 23:46:29'),
+(29,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 05:58:29','2026-01-11 23:58:29','2026-01-11 23:58:29'),
+(30,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:10:29','2026-01-12 00:10:29','2026-01-12 00:10:29'),
+(31,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:11:29','2026-01-12 00:11:29','2026-01-12 00:11:29'),
+(32,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:23:29','2026-01-12 00:23:29','2026-01-12 00:23:29'),
+(33,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:35:29','2026-01-12 00:35:29','2026-01-12 00:35:29'),
+(34,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:47:29','2026-01-12 00:47:29','2026-01-12 00:47:29'),
+(35,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 06:59:29','2026-01-12 00:59:29','2026-01-12 00:59:29'),
+(36,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 07:56:29','2026-01-12 01:56:29','2026-01-12 01:56:29'),
+(37,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 09:26:29','2026-01-12 03:26:29','2026-01-12 03:26:29'),
+(38,'genangan','luapan_sungai',16,5,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-01-12 09:38:29','2026-01-12 03:38:29','2026-01-12 03:38:29'),
+(39,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 05:26:29','2026-02-25 23:26:29','2026-02-25 23:26:29'),
+(40,'genangan','luapan_sungai',16,1,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 05:38:29','2026-02-25 23:38:29','2026-02-25 23:38:29'),
+(41,'genangan','luapan_sungai',16,2,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 06:56:29','2026-02-26 00:56:29','2026-02-26 00:56:29'),
+(42,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 07:36:29','2026-02-26 01:36:29','2026-02-26 01:36:29'),
+(43,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 07:48:29','2026-02-26 01:48:29','2026-02-26 01:48:29'),
+(44,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 08:00:29','2026-02-26 02:00:29','2026-02-26 02:00:29'),
+(45,'genangan','luapan_sungai',16,3,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 08:12:29','2026-02-26 02:12:29','2026-02-26 02:12:29'),
+(46,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 07:56:29','2026-02-26 01:56:29','2026-02-26 01:56:29'),
+(47,'genangan','luapan_sungai',16,4,NULL,NULL,'lutut','Riwayat simulasi',NULL,'Warga (simulasi)',NULL,'selesai',NULL,0,6,'2026-02-26 08:08:29','2026-02-26 02:08:29','2026-02-26 02:08:29'),
+(48,'saluran','sampah',4,NULL,-5.1318000,119.5215000,NULL,'Got depan masjid tertutup sampah plastik (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(49,'saluran','saluran_tersumbat',16,NULL,-5.1333000,119.5271800,NULL,'Saluran tersumbat lumpur dan ranting (simulasi)',NULL,'Warga (simulasi)',NULL,'menunggu',NULL,0,NULL,NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `laporan` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `migrations`;
@@ -342,16 +344,16 @@ CREATE TABLE `notifikasi` (
 LOCK TABLES `notifikasi` WRITE;
 /*!40000 ALTER TABLE `notifikasi` DISABLE KEYS */;
 INSERT INTO `notifikasi` VALUES
-(1,6,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,6,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,7,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,7,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(5,1,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(6,1,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(7,5,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(8,2,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(9,1,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(10,6,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,7,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,7,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,8,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,8,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,1,'Permintaan jemput baru JMP-DEMO3','2 orang di Jl. Kotipa XIII dekat warung biru (Zona 2). Air selutut.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(6,1,'Permintaan jemput baru JMP-DEMO1','4 orang di Jl. Kotipa XIV, rumah cat hijau dekat masjid (Zona 1). Air sepinggang.','jemput','/evakuasi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(7,6,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(8,2,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(9,1,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(10,7,'RW 06 berstatus Siaga','Warga RW 06 diminta bersiap mengungsi. Cek dan dahulukan warga rentan. Dahulukan area yang kena air duluan: Jl. Kotipa XIV, Jl. Kotipa XVI, Jl. Kotipa XIII, Jl. Kotipa XV dan Jl. Kotipa XII.','peringatan','/laporan',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `notifikasi` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `password_reset_tokens`;
@@ -399,11 +401,11 @@ CREATE TABLE `permintaan_jemput` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `permintaan_jemput_kode_lacak_unique` (`kode_lacak`),
-  KEY `permintaan_jemput_status_index` (`status`),
   KEY `permintaan_jemput_warga_rentan_id_foreign` (`warga_rentan_id`),
   KEY `permintaan_jemput_rt_id_foreign` (`rt_id`),
   KEY `permintaan_jemput_tim_id_foreign` (`tim_id`),
   KEY `permintaan_jemput_posko_id_foreign` (`posko_id`),
+  KEY `permintaan_jemput_status_index` (`status`),
   KEY `permintaan_jemput_area_id_foreign` (`area_id`),
   CONSTRAINT `permintaan_jemput_area_id_foreign` FOREIGN KEY (`area_id`) REFERENCES `area_genang` (`id`) ON DELETE SET NULL,
   CONSTRAINT `permintaan_jemput_posko_id_foreign` FOREIGN KEY (`posko_id`) REFERENCES `posko` (`id`) ON DELETE SET NULL,
@@ -416,17 +418,17 @@ CREATE TABLE `permintaan_jemput` (
 LOCK TABLES `permintaan_jemput` WRITE;
 /*!40000 ALTER TABLE `permintaan_jemput` DISABLE KEYS */;
 INSERT INTO `permintaan_jemput` VALUES
-(1,'JMP-DEMO1','warga',NULL,16,1,'Nurul','081311110001',0,-5.1338500,119.5277000,'Jl. Kotipa XIV, rumah cat hijau dekat masjid',4,'[\"lansia\",\"bayi_balita\"]','pinggang',NULL,'diterima',16,0,NULL,NULL,NULL,'2026-12-27 10:43:27','2026-12-27 10:43:27'),
-(2,'JMP-DEMO2','cek_rentan',6,17,2,'Keluarga Ibu Nurhayati','081300000005',1,-5.1340000,119.5279700,'Jl. Kotipa XVI No. 9',3,'[\"lansia\",\"disabilitas\"]','pinggang',NULL,'menuju_lokasi',15,1,7,NULL,NULL,'2026-12-27 10:28:27','2026-12-27 10:28:27'),
-(3,'JMP-DEMO3','warga',NULL,16,3,'Andi (tetangga)','081311110003',1,-5.1327500,119.5278800,'Jl. Kotipa XIII dekat warung biru',2,'[\"ibu_hamil\"]','lutut',NULL,'diterima',8,0,NULL,NULL,NULL,'2026-12-27 10:53:27','2026-12-27 10:53:27'),
-(4,'JMP-S0001','warga',NULL,13,NULL,'Warga 1 (simulasi)','081322220000',0,NULL,NULL,'Alamat simulasi 1',6,'[\"lansia\"]','dada',NULL,'berhasil_dievakuasi',17,1,6,1,'2026-12-27 06:48:27','2026-12-27 06:03:27','2026-12-27 06:48:27'),
-(5,'JMP-S0002','warga',NULL,17,NULL,'Warga 2 (simulasi)','081322220001',0,NULL,NULL,'Alamat simulasi 2',5,'[]','pinggang',NULL,'berhasil_dievakuasi',8,1,6,2,'2026-12-27 07:18:27','2026-12-27 06:33:27','2026-12-27 07:18:27'),
-(6,'JMP-S0003','warga',NULL,15,NULL,'Warga 3 (simulasi)','081322220002',0,NULL,NULL,'Alamat simulasi 3',4,'[\"lansia\"]','pinggang',NULL,'berhasil_dievakuasi',10,1,6,3,'2026-12-27 07:48:27','2026-12-27 07:03:27','2026-12-27 07:48:27'),
-(7,'JMP-S0004','warga',NULL,16,NULL,'Warga 4 (simulasi)','081322220003',0,NULL,NULL,'Alamat simulasi 4',7,'[]','dada',NULL,'berhasil_dievakuasi',15,1,6,1,'2026-12-27 08:18:27','2026-12-27 07:33:27','2026-12-27 08:18:27'),
-(8,'JMP-S0005','warga',NULL,14,NULL,'Warga 5 (simulasi)','081322220004',0,NULL,NULL,'Alamat simulasi 5',3,'[\"lansia\"]','pinggang',NULL,'berhasil_dievakuasi',9,1,6,2,'2026-12-27 08:48:27','2026-12-27 08:03:27','2026-12-27 08:48:27'),
-(9,'JMP-S0006','warga',NULL,18,NULL,'Warga 6 (simulasi)','081322220005',0,NULL,NULL,'Alamat simulasi 6',5,'[]','pinggang',NULL,'berhasil_dievakuasi',8,1,6,3,'2026-12-27 09:18:27','2026-12-27 08:33:27','2026-12-27 09:18:27'),
-(10,'JMP-S0007','warga',NULL,13,NULL,'Warga 7 (simulasi)','081322220006',0,NULL,NULL,'Alamat simulasi 7',4,'[\"lansia\"]','dada',NULL,'berhasil_dievakuasi',15,1,6,4,'2026-12-27 09:48:27','2026-12-27 09:03:27','2026-12-27 09:48:27'),
-(11,'JMP-S0008','warga',NULL,17,NULL,'Warga 8 (simulasi)','081322220007',0,NULL,NULL,'Alamat simulasi 8',4,'[]','pinggang',NULL,'berhasil_dievakuasi',7,1,6,1,'2026-12-27 10:18:27','2026-12-27 09:33:27','2026-12-27 10:18:27');
+(1,'JMP-DEMO1','warga',NULL,16,1,'Nurul','081311110001',0,-5.1338500,119.5277000,'Jl. Kotipa XIV, rumah cat hijau dekat masjid',4,'[\"lansia\",\"bayi_balita\"]','pinggang',NULL,'diterima',16,0,NULL,NULL,NULL,'2026-12-27 23:06:29','2026-12-27 23:06:29'),
+(2,'JMP-DEMO2','cek_rentan',6,17,2,'Keluarga Ibu Nurhayati','081300000005',1,-5.1340000,119.5279700,'Jl. Kotipa XVI No. 9',3,'[\"lansia\",\"disabilitas\"]','pinggang',NULL,'menuju_lokasi',15,1,8,NULL,NULL,'2026-12-27 22:51:29','2026-12-27 22:51:29'),
+(3,'JMP-DEMO3','warga',NULL,16,3,'Andi (tetangga)','081311110003',1,-5.1327500,119.5278800,'Jl. Kotipa XIII dekat warung biru',2,'[\"ibu_hamil\"]','lutut',NULL,'diterima',8,0,NULL,NULL,NULL,'2026-12-27 23:16:29','2026-12-27 23:16:29'),
+(4,'JMP-S0001','warga',NULL,13,NULL,'Warga 1 (simulasi)','081322220000',0,NULL,NULL,'Alamat simulasi 1',6,'[\"lansia\"]','dada',NULL,'berhasil_dievakuasi',17,1,7,1,'2026-12-27 19:11:29','2026-12-27 18:26:29','2026-12-27 19:11:29'),
+(5,'JMP-S0002','warga',NULL,17,NULL,'Warga 2 (simulasi)','081322220001',0,NULL,NULL,'Alamat simulasi 2',5,'[]','pinggang',NULL,'berhasil_dievakuasi',8,1,7,2,'2026-12-27 19:41:29','2026-12-27 18:56:29','2026-12-27 19:41:29'),
+(6,'JMP-S0003','warga',NULL,15,NULL,'Warga 3 (simulasi)','081322220002',0,NULL,NULL,'Alamat simulasi 3',4,'[\"lansia\"]','pinggang',NULL,'berhasil_dievakuasi',10,1,7,3,'2026-12-27 20:11:29','2026-12-27 19:26:29','2026-12-27 20:11:29'),
+(7,'JMP-S0004','warga',NULL,16,NULL,'Warga 4 (simulasi)','081322220003',0,NULL,NULL,'Alamat simulasi 4',7,'[]','dada',NULL,'berhasil_dievakuasi',15,1,7,1,'2026-12-27 20:41:29','2026-12-27 19:56:29','2026-12-27 20:41:29'),
+(8,'JMP-S0005','warga',NULL,14,NULL,'Warga 5 (simulasi)','081322220004',0,NULL,NULL,'Alamat simulasi 5',3,'[\"lansia\"]','pinggang',NULL,'berhasil_dievakuasi',9,1,7,2,'2026-12-27 21:11:29','2026-12-27 20:26:29','2026-12-27 21:11:29'),
+(9,'JMP-S0006','warga',NULL,18,NULL,'Warga 6 (simulasi)','081322220005',0,NULL,NULL,'Alamat simulasi 6',5,'[]','pinggang',NULL,'berhasil_dievakuasi',8,1,7,3,'2026-12-27 21:41:29','2026-12-27 20:56:29','2026-12-27 21:41:29'),
+(10,'JMP-S0007','warga',NULL,13,NULL,'Warga 7 (simulasi)','081322220006',0,NULL,NULL,'Alamat simulasi 7',4,'[\"lansia\"]','dada',NULL,'berhasil_dievakuasi',15,1,7,4,'2026-12-27 22:11:29','2026-12-27 21:26:29','2026-12-27 22:11:29'),
+(11,'JMP-S0008','warga',NULL,17,NULL,'Warga 8 (simulasi)','081322220007',0,NULL,NULL,'Alamat simulasi 8',4,'[]','pinggang',NULL,'berhasil_dievakuasi',7,1,7,1,'2026-12-27 22:41:29','2026-12-27 21:56:29','2026-12-27 22:41:29');
 /*!40000 ALTER TABLE `permintaan_jemput` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `personal_access_tokens`;
@@ -477,16 +479,17 @@ CREATE TABLE `posko` (
   KEY `posko_pengelola_id_foreign` (`pengelola_id`),
   CONSTRAINT `posko_pengelola_id_foreign` FOREIGN KEY (`pengelola_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `posko_rw_id_foreign` FOREIGN KEY (`rw_id`) REFERENCES `rws` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `posko` WRITE;
 /*!40000 ALTER TABLE `posko` DISABLE KEYS */;
 INSERT INTO `posko` VALUES
-(1,'K1','Kantor Kelurahan Katimbang',4,'RW 04, Kel. Katimbang',NULL,NULL,120,62,'buka',8,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,'K2','Masjid Nurul Ikhlas',6,'RW 06, Kel. Katimbang',-5.1324200,119.5254100,100,92,'hampir-penuh',9,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,'K3','SDN Paccerakkang',NULL,NULL,NULL,NULL,150,48,'buka',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,'K4','Masjid Ar Rahman',NULL,NULL,-5.1287300,119.5234300,80,26,'buka',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,'K1','Kantor Kelurahan Katimbang',4,'RW 04, Kel. Katimbang',NULL,NULL,120,62,'buka',9,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,'K2','Masjid Nurul Ikhlas',6,'RW 06, Kel. Katimbang',-5.1324200,119.5254100,100,92,'hampir-penuh',10,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,'K3','SDN Paccerakkang',NULL,NULL,NULL,NULL,150,48,'buka',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,'K4','Masjid Ar Rahman',NULL,NULL,-5.1287300,119.5234300,80,26,'buka',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,'K5','Masjid Ar Ra\'mun',7,'RT 05 RW 04, Kel. Paccerakkang',NULL,NULL,80,18,'buka',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `posko` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `riwayat_status_jemput`;
@@ -511,34 +514,34 @@ CREATE TABLE `riwayat_status_jemput` (
 LOCK TABLES `riwayat_status_jemput` WRITE;
 /*!40000 ALTER TABLE `riwayat_status_jemput` DISABLE KEYS */;
 INSERT INTO `riwayat_status_jemput` VALUES
-(1,1,'diterima',NULL,NULL,'2026-12-27 10:43:27','2026-12-27 10:43:27'),
-(2,2,'diterima','Dibuat dari pengecekan warga rentan oleh RT',5,'2026-12-27 10:28:27','2026-12-27 10:28:27'),
-(3,2,'menuju_lokasi','Tim berangkat dengan perahu karet',7,'2026-12-27 10:36:27','2026-12-27 10:36:27'),
-(4,3,'diterima',NULL,NULL,'2026-12-27 10:53:27','2026-12-27 10:53:27'),
-(5,4,'diterima',NULL,NULL,'2026-12-27 06:03:27','2026-12-27 06:03:27'),
-(6,4,'menuju_lokasi',NULL,6,'2026-12-27 06:13:27','2026-12-27 06:13:27'),
-(7,4,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',6,'2026-12-27 06:48:27','2026-12-27 06:48:27'),
-(8,5,'diterima',NULL,NULL,'2026-12-27 06:33:27','2026-12-27 06:33:27'),
-(9,5,'menuju_lokasi',NULL,6,'2026-12-27 06:43:27','2026-12-27 06:43:27'),
-(10,5,'berhasil_dievakuasi','Dibawa ke Masjid Nurul Ikhlas',6,'2026-12-27 07:18:27','2026-12-27 07:18:27'),
-(11,6,'diterima',NULL,NULL,'2026-12-27 07:03:27','2026-12-27 07:03:27'),
-(12,6,'menuju_lokasi',NULL,6,'2026-12-27 07:13:27','2026-12-27 07:13:27'),
-(13,6,'berhasil_dievakuasi','Dibawa ke SDN Paccerakkang',6,'2026-12-27 07:48:27','2026-12-27 07:48:27'),
-(14,7,'diterima',NULL,NULL,'2026-12-27 07:33:27','2026-12-27 07:33:27'),
-(15,7,'menuju_lokasi',NULL,6,'2026-12-27 07:43:27','2026-12-27 07:43:27'),
-(16,7,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',6,'2026-12-27 08:18:27','2026-12-27 08:18:27'),
-(17,8,'diterima',NULL,NULL,'2026-12-27 08:03:27','2026-12-27 08:03:27'),
-(18,8,'menuju_lokasi',NULL,6,'2026-12-27 08:13:27','2026-12-27 08:13:27'),
-(19,8,'berhasil_dievakuasi','Dibawa ke Masjid Nurul Ikhlas',6,'2026-12-27 08:48:27','2026-12-27 08:48:27'),
-(20,9,'diterima',NULL,NULL,'2026-12-27 08:33:27','2026-12-27 08:33:27'),
-(21,9,'menuju_lokasi',NULL,6,'2026-12-27 08:43:27','2026-12-27 08:43:27'),
-(22,9,'berhasil_dievakuasi','Dibawa ke SDN Paccerakkang',6,'2026-12-27 09:18:27','2026-12-27 09:18:27'),
-(23,10,'diterima',NULL,NULL,'2026-12-27 09:03:27','2026-12-27 09:03:27'),
-(24,10,'menuju_lokasi',NULL,6,'2026-12-27 09:13:27','2026-12-27 09:13:27'),
-(25,10,'berhasil_dievakuasi','Dibawa ke Masjid Ar Rahman',6,'2026-12-27 09:48:27','2026-12-27 09:48:27'),
-(26,11,'diterima',NULL,NULL,'2026-12-27 09:33:27','2026-12-27 09:33:27'),
-(27,11,'menuju_lokasi',NULL,6,'2026-12-27 09:43:27','2026-12-27 09:43:27'),
-(28,11,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',6,'2026-12-27 10:18:27','2026-12-27 10:18:27');
+(1,1,'diterima',NULL,NULL,'2026-12-27 23:06:29','2026-12-27 23:06:29'),
+(2,2,'diterima','Dibuat dari pengecekan warga rentan oleh RT',6,'2026-12-27 22:51:29','2026-12-27 22:51:29'),
+(3,2,'menuju_lokasi','Tim berangkat dengan perahu karet',8,'2026-12-27 22:59:29','2026-12-27 22:59:29'),
+(4,3,'diterima',NULL,NULL,'2026-12-27 23:16:29','2026-12-27 23:16:29'),
+(5,4,'diterima',NULL,NULL,'2026-12-27 18:26:29','2026-12-27 18:26:29'),
+(6,4,'menuju_lokasi',NULL,7,'2026-12-27 18:36:29','2026-12-27 18:36:29'),
+(7,4,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',7,'2026-12-27 19:11:29','2026-12-27 19:11:29'),
+(8,5,'diterima',NULL,NULL,'2026-12-27 18:56:29','2026-12-27 18:56:29'),
+(9,5,'menuju_lokasi',NULL,7,'2026-12-27 19:06:29','2026-12-27 19:06:29'),
+(10,5,'berhasil_dievakuasi','Dibawa ke Masjid Nurul Ikhlas',7,'2026-12-27 19:41:29','2026-12-27 19:41:29'),
+(11,6,'diterima',NULL,NULL,'2026-12-27 19:26:29','2026-12-27 19:26:29'),
+(12,6,'menuju_lokasi',NULL,7,'2026-12-27 19:36:29','2026-12-27 19:36:29'),
+(13,6,'berhasil_dievakuasi','Dibawa ke SDN Paccerakkang',7,'2026-12-27 20:11:29','2026-12-27 20:11:29'),
+(14,7,'diterima',NULL,NULL,'2026-12-27 19:56:29','2026-12-27 19:56:29'),
+(15,7,'menuju_lokasi',NULL,7,'2026-12-27 20:06:29','2026-12-27 20:06:29'),
+(16,7,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',7,'2026-12-27 20:41:29','2026-12-27 20:41:29'),
+(17,8,'diterima',NULL,NULL,'2026-12-27 20:26:29','2026-12-27 20:26:29'),
+(18,8,'menuju_lokasi',NULL,7,'2026-12-27 20:36:29','2026-12-27 20:36:29'),
+(19,8,'berhasil_dievakuasi','Dibawa ke Masjid Nurul Ikhlas',7,'2026-12-27 21:11:29','2026-12-27 21:11:29'),
+(20,9,'diterima',NULL,NULL,'2026-12-27 20:56:29','2026-12-27 20:56:29'),
+(21,9,'menuju_lokasi',NULL,7,'2026-12-27 21:06:29','2026-12-27 21:06:29'),
+(22,9,'berhasil_dievakuasi','Dibawa ke SDN Paccerakkang',7,'2026-12-27 21:41:29','2026-12-27 21:41:29'),
+(23,10,'diterima',NULL,NULL,'2026-12-27 21:26:29','2026-12-27 21:26:29'),
+(24,10,'menuju_lokasi',NULL,7,'2026-12-27 21:36:29','2026-12-27 21:36:29'),
+(25,10,'berhasil_dievakuasi','Dibawa ke Masjid Ar Rahman',7,'2026-12-27 22:11:29','2026-12-27 22:11:29'),
+(26,11,'diterima',NULL,NULL,'2026-12-27 21:56:29','2026-12-27 21:56:29'),
+(27,11,'menuju_lokasi',NULL,7,'2026-12-27 22:06:29','2026-12-27 22:06:29'),
+(28,11,'berhasil_dievakuasi','Dibawa ke Kantor Kelurahan Katimbang',7,'2026-12-27 22:41:29','2026-12-27 22:41:29');
 /*!40000 ALTER TABLE `riwayat_status_jemput` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `rts`;
@@ -553,30 +556,33 @@ CREATE TABLE `rts` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `rts_rw_id_nama_unique` (`rw_id`,`nama`),
   CONSTRAINT `rts_rw_id_foreign` FOREIGN KEY (`rw_id`) REFERENCES `rws` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `rts` WRITE;
 /*!40000 ALTER TABLE `rts` DISABLE KEYS */;
 INSERT INTO `rts` VALUES
-(1,1,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(2,1,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(3,1,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(4,2,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(5,2,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(6,2,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(7,3,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(8,3,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(9,3,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(10,4,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(11,4,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(12,4,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(13,5,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(14,5,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(15,5,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(16,6,'RT 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(17,6,'RT 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(18,6,'RT 03','2026-12-27 11:03:27','2026-12-27 11:03:27');
+(1,1,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(2,1,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(3,1,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(4,2,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(5,2,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(6,2,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(7,3,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(8,3,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(9,3,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(10,4,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(11,4,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(12,4,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(13,5,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(14,5,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(15,5,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(16,6,'RT 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(17,6,'RT 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(18,6,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(19,7,'RT 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(20,7,'RT 04','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(21,7,'RT 05','2026-12-27 23:26:29','2026-12-27 23:26:29');
 /*!40000 ALTER TABLE `rts` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `rws`;
@@ -589,18 +595,19 @@ CREATE TABLE `rws` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `rws_nama_unique` (`nama`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `rws` WRITE;
 /*!40000 ALTER TABLE `rws` DISABLE KEYS */;
 INSERT INTO `rws` VALUES
-(1,'RW 01','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(2,'RW 02','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(3,'RW 03','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(4,'RW 04','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(5,'RW 05','2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(6,'RW 06','2026-12-27 11:03:27','2026-12-27 11:03:27');
+(1,'RW 01','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(2,'RW 02','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(3,'RW 03','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(4,'RW 04','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(5,'RW 05','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(6,'RW 06','2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(7,'RW 04 Paccerakkang','2026-12-27 23:26:29','2026-12-27 23:26:29');
 /*!40000 ALTER TABLE `rws` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `sessions`;
@@ -641,26 +648,27 @@ CREATE TABLE `users` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
-  KEY `users_role_index` (`role`),
   KEY `users_rw_id_foreign` (`rw_id`),
   KEY `users_rt_id_foreign` (`rt_id`),
+  KEY `users_role_index` (`role`),
   CONSTRAINT `users_rt_id_foreign` FOREIGN KEY (`rt_id`) REFERENCES `rts` (`id`) ON DELETE SET NULL,
   CONSTRAINT `users_rw_id_foreign` FOREIGN KEY (`rw_id`) REFERENCES `rws` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Admin Kelurahan Katimbang','admin@siagagenang.test','admin_kelurahan',NULL,NULL,NULL,NULL,'$2y$12$vujkOj.MQcW9hvPHqt2CfeB.RYE2RfPVRUTcH2ffSyDAvVOXbwKsG',NULL,'2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(2,'Ketua RT 01 / RW 06','rt01.rw06@siagagenang.test','ketua_rt','081200000601',6,16,NULL,'$2y$12$Weba6Ty4GVJ1Rsq6FOUhtOHXUg2CBYmICA49n8Th02PTt44.F6mqy',NULL,'2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(3,'Petugas RW 01','rw01@siagagenang.test','ketua_rw','081200000100',1,NULL,NULL,'$2y$12$dG274CxLa4qTj5Gx.5N.1eCzAmDh9m2RFXK2jzEsK2bctQrBX7S1K',NULL,'2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(4,'Petugas RW 05','rw05@siagagenang.test','ketua_rw','081200000500',5,NULL,NULL,'$2y$12$0jHQAylhetJHgdkVKPTFAu1QfdP1qla5KmiBeJbjNzXLYpy5DR39e',NULL,'2026-12-27 11:03:27','2026-12-27 11:03:27'),
-(5,'Petugas RW 06','rw06@siagagenang.test','ketua_rw','081200000600',6,NULL,NULL,'$2y$12$Q92XdAdhs7A9XObnmOR0Cu1.q/BODwE1wSxn1FGeqotY.85HmoYgq',NULL,'2026-12-27 11:03:28','2026-12-27 11:03:28'),
-(6,'Relawan Karang Taruna Katimbang','tim@siagagenang.test','tim_evakuasi','081200000900',NULL,NULL,NULL,'$2y$12$6uJ4ADKecUJtqeCETztNueMc24pONDOjMLgw6U1mqhHPputXtz2AK',NULL,'2026-12-27 11:03:28','2026-12-27 11:03:28'),
-(7,'Tim Relawan RW 06','tim2@siagagenang.test','tim_evakuasi','081200000901',6,NULL,NULL,'$2y$12$bpVoFeE2poa/3US8uNId1.9lqkl25qj4kArG1nBK8h.eR3KP9Xpm.',NULL,'2026-12-27 11:03:28','2026-12-27 11:03:28'),
-(8,'Pengelola Posko Kantor Kelurahan','posko.kelurahan@siagagenang.test','pengelola_posko',NULL,4,NULL,NULL,'$2y$12$9LpOodmr7CxKtDoSQh1DWesp9svRpGhfOrA2boQE9OI6OO/S7ljBa',NULL,'2026-12-27 11:03:28','2026-12-27 11:03:28'),
-(9,'Pengelola Posko Masjid Nurul Ikhlas','posko.nurulikhlas@siagagenang.test','pengelola_posko',NULL,6,NULL,NULL,'$2y$12$33JSq3iWll/LBg9rCE3ngePjoYVDG3DPUK/ekzZl8Y5xNYmifw/LK',NULL,'2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,'Admin Kelurahan Katimbang','admin@siagagenang.test','admin_kelurahan',NULL,NULL,NULL,NULL,'$2y$12$VKFtDlQd4KytLHgkgX6F8e1wR.0AUB7wqVrZtHiJAzaJ51myFjgGS',NULL,'2026-12-27 23:26:29','2026-12-27 23:26:29'),
+(2,'Ketua RT 01 / RW 06','rt01.rw06@siagagenang.test','ketua_rt','081200000601',6,16,NULL,'$2y$12$TPF3b2sr6XBRTg4rfwwehuc9o.ORvu5QgmVhaev.S5zdgVGN3V0HK',NULL,'2026-12-27 23:26:30','2026-12-27 23:26:30'),
+(3,'Petugas RW 01','rw01@siagagenang.test','ketua_rw','081200000100',1,NULL,NULL,'$2y$12$IQUpTzOOvMU7glSlPHSoFe6h3DTpPPuAaRRuQgje7QbGsGldi7JY6',NULL,'2026-12-27 23:26:30','2026-12-27 23:26:30'),
+(4,'Petugas RW 05','rw05@siagagenang.test','ketua_rw','081200000500',5,NULL,NULL,'$2y$12$wNQHS54HO7dC7qmm7r46ie0PBDO0WaugLxdcyH5g3TrHI60quJ296',NULL,'2026-12-27 23:26:30','2026-12-27 23:26:30'),
+(5,'Petugas RW 04 Paccerakkang','rw04.paccerakkang@siagagenang.test','ketua_rw','081200000400',7,NULL,NULL,'$2y$12$oQGRpGpNYoAU69WeT2FNKuFYRVsaHvgBhm4Y7EnhnRg7ksKJQ6YGG',NULL,'2026-12-27 23:26:30','2026-12-27 23:26:30'),
+(6,'Petugas RW 06','rw06@siagagenang.test','ketua_rw','081200000600',6,NULL,NULL,'$2y$12$ImT1yW8dIoksC7Ry.uxOMuIT5cxqlxDRwBT8YQXtJhXjphx3y9mzC',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(7,'Relawan Karang Taruna Katimbang','tim@siagagenang.test','tim_evakuasi','081200000900',NULL,NULL,NULL,'$2y$12$z7MykDfc2VKFMj7x7kz/nOu80rUBsfPFG94pU/xYFrDkBGv9nmyty',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(8,'Tim Relawan RW 06','tim2@siagagenang.test','tim_evakuasi','081200000901',6,NULL,NULL,'$2y$12$ZPhG/e/awAJWHZeA5XO2tuQ0spTz9rveyc/oYuOnRH44NtbNYmvfK',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(9,'Pengelola Posko Kantor Kelurahan','posko.kelurahan@siagagenang.test','pengelola_posko',NULL,4,NULL,NULL,'$2y$12$aM32y9ozv0TK/0X8rfqj2.xQyna.3h7z5ivc5FwTgZEq9rpxFY88y',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(10,'Pengelola Posko Masjid Nurul Ikhlas','posko.nurulikhlas@siagagenang.test','pengelola_posko',NULL,6,NULL,NULL,'$2y$12$UIRZbxUOZoURxvv3LnOvDO4s05yV2qdnAyFsPROWoMZjPmrFUoyPi',NULL,'2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `warga_rentan`;
@@ -696,14 +704,14 @@ CREATE TABLE `warga_rentan` (
 LOCK TABLES `warga_rentan` WRITE;
 /*!40000 ALTER TABLE `warga_rentan` DISABLE KEYS */;
 INSERT INTO `warga_rentan` VALUES
-(1,16,1,'Keluarga Bapak Rahman','Jl. Kotipa XIV No. 3',-5.1341000,119.5275700,'[\"lansia\"]',3,'081300000000','belum',NULL,NULL,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(2,16,1,'Keluarga Ibu Hasnah','Jl. Kotipa XIV No. 7',-5.1336000,119.5278100,'[\"bayi_balita\",\"ibu_hamil\"]',4,'081300000001','belum',NULL,NULL,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(3,16,3,'Keluarga Bapak Sulaiman','Jl. Kotipa XIII No. 12',-5.1328000,119.5278500,'[\"disabilitas\"]',2,'081300000002','sudah_mengungsi','2026-12-27 10:33:27',5,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(4,16,4,'Keluarga Ibu Ramlah','Jl. Kotipa XV No. 21',-5.1329000,119.5281400,'[\"lansia\",\"sakit\"]',2,'081300000003','belum',NULL,NULL,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(5,16,5,'Keluarga Bapak Amir','Jl. Kotipa XII No. 5',-5.1335000,119.5275100,'[\"bayi_balita\"]',5,'081300000004','aman','2026-12-27 10:33:27',5,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(6,17,2,'Keluarga Ibu Nurhayati','Jl. Kotipa XVI No. 9',-5.1340000,119.5279700,'[\"lansia\",\"disabilitas\"]',3,'081300000005','butuh_jemput','2026-12-27 10:33:27',5,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(7,15,NULL,'Keluarga Bapak Hamzah','Jl. Simulasi No. 14',-5.1471000,119.5191000,'[\"ibu_hamil\"]',3,'081300000006','sudah_mengungsi','2026-12-27 10:33:27',4,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29'),
-(8,11,NULL,'Keluarga Ibu Salmah','Jl. Simulasi No. 2',-5.1431000,119.5186000,'[\"lansia\"]',2,'081300000007','belum',NULL,NULL,'Data simulasi','2026-12-27 11:03:29','2026-12-27 11:03:29');
+(1,16,1,'Keluarga Bapak Rahman','Jl. Kotipa XIV No. 3',-5.1341000,119.5275700,'[\"lansia\"]',3,'081300000000','belum',NULL,NULL,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(2,16,1,'Keluarga Ibu Hasnah','Jl. Kotipa XIV No. 7',-5.1336000,119.5278100,'[\"bayi_balita\",\"ibu_hamil\"]',4,'081300000001','belum',NULL,NULL,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(3,16,3,'Keluarga Bapak Sulaiman','Jl. Kotipa XIII No. 12',-5.1328000,119.5278500,'[\"disabilitas\"]',2,'081300000002','sudah_mengungsi','2026-12-27 22:56:29',6,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(4,16,4,'Keluarga Ibu Ramlah','Jl. Kotipa XV No. 21',-5.1329000,119.5281400,'[\"lansia\",\"sakit\"]',2,'081300000003','belum',NULL,NULL,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(5,16,5,'Keluarga Bapak Amir','Jl. Kotipa XII No. 5',-5.1335000,119.5275100,'[\"bayi_balita\"]',5,'081300000004','aman','2026-12-27 22:56:29',6,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(6,17,2,'Keluarga Ibu Nurhayati','Jl. Kotipa XVI No. 9',-5.1340000,119.5279700,'[\"lansia\",\"disabilitas\"]',3,'081300000005','butuh_jemput','2026-12-27 22:56:29',6,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(7,15,NULL,'Keluarga Bapak Hamzah','Jl. Simulasi No. 14',-5.1471000,119.5191000,'[\"ibu_hamil\"]',3,'081300000006','sudah_mengungsi','2026-12-27 22:56:29',4,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31'),
+(8,11,NULL,'Keluarga Ibu Salmah','Jl. Simulasi No. 2',-5.1431000,119.5186000,'[\"lansia\"]',2,'081300000007','belum',NULL,NULL,'Data simulasi','2026-12-27 23:26:31','2026-12-27 23:26:31');
 /*!40000 ALTER TABLE `warga_rentan` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

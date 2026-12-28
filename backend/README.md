@@ -33,6 +33,7 @@ php artisan serve
 | Petugas RW 01 | rw01@siagagenang.test |
 | Petugas RW 05 | rw05@siagagenang.test |
 | Petugas RW 06 | rw06@siagagenang.test |
+| Petugas RW 04 Paccerakkang | rw04.paccerakkang@siagagenang.test |
 | Tim Evakuasi (Karang Taruna) | tim@siagagenang.test |
 | Tim Evakuasi RW 06 | tim2@siagagenang.test |
 | Pengelola Posko Kantor Kelurahan | posko.kelurahan@siagagenang.test |
@@ -73,8 +74,9 @@ Semua berawalan `/api`.
 | GET | `/laporan` | Laporan terverifikasi (untuk peta) |
 | POST | `/jemput` | Kirim permintaan jemput, membalas `kode` lacak |
 | GET | `/jemput/{kode}` | Lacak status penjemputan |
-| POST | `/laporan` | Kirim laporan genangan atau saluran |
-| POST | `/laporan/{id}/konfirmasi` | Warga lain mengonfirmasi laporan aktif. Memperpanjang masa berlaku 6 jam |
+| POST | `/laporan` | Kirim laporan genangan atau saluran. Mengembalikan `id` dan `kunci` untuk melacaknya |
+| GET | `/laporan/{id}/lacak?kunci=...` | Perkembangan laporan untuk pelapornya |
+| POST | `/laporan/{id}/konfirmasi` | Warga lain mengonfirmasi laporan aktif. Memperpanjang masa berlaku 6 jam. `perangkat`: satu perangkat satu konfirmasi |
 | POST | `/login` | Login petugas, membalas `token` |
 
 Jemput, laporan, dan konfirmasi masing-masing dibatasi 10 kiriman per menit, login 5 kali per menit. Hitungannya terpisah, jadi konfirmasi yang ramai tidak menghalangi permintaan jemput.

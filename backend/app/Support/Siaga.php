@@ -28,6 +28,15 @@ class Siaga
         'dibatalkan' => 'Dibatalkan',
     ];
 
+    // Status laporan dalam bahasa pelapor
+    public const STATUS_LAPORAN = [
+        'menunggu' => 'Menunggu diperiksa RT',
+        'terverifikasi' => 'Terverifikasi, tampil di peta',
+        'ditolak' => 'Tidak diterima',
+        'diteruskan' => 'Diteruskan ke kelurahan',
+        'selesai' => 'Selesai ditangani',
+    ];
+
     public const KETINGGIAN = [
         'mata_kaki' => 'Semata kaki',
         'lutut' => 'Selutut',

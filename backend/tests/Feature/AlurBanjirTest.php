@@ -59,6 +59,33 @@ class AlurBanjirTest extends TestCase
         $this->postJson("/api/laporan/{$lama->id}/konfirmasi")->assertStatus(409);
     }
 
+    public function test_satu_perangkat_hanya_bisa_mengonfirmasi_sekali(): void
+    {
+        $laporan = $this->buatLaporan(['status' => 'terverifikasi']);
+        $alamat = "/api/laporan/{$laporan->id}/konfirmasi";
+
+        $this->postJson($alamat, ['perangkat' => 'hp-a'])->assertOk();
+        $this->postJson($alamat, ['perangkat' => 'hp-a'])->assertStatus(409);
+        $this->postJson($alamat, ['perangkat' => 'hp-b'])->assertOk()->assertJson(['jumlahKonfirmasi' => 2]);
+    }
+
+    public function test_pelapor_bisa_melihat_perkembangan_laporannya(): void
+    {
+        $kiriman = $this->post('/api/laporan', [
+            'jenis' => 'genangan', 'rt_id' => $this->rt->id, 'ketinggian' => 'lutut',
+            'foto' => UploadedFile::fake()->create('banjir.jpg', 100, 'image/jpeg'),
+        ])->assertCreated()->json();
+        $alamat = "/api/laporan/{$kiriman['id']}/lacak";
+
+        $this->getJson("{$alamat}?kunci={$kiriman['kunci']}")->assertOk()->assertJson(['status' => 'menunggu']);
+        $this->getJson("{$alamat}?kunci=salah")->assertNotFound();
+
+        Sanctum::actingAs($this->petugas('ketua_rt'));
+        $this->patchJson("/api/laporan/{$kiriman['id']}/verifikasi", ['status' => 'ditolak', 'alasan' => 'Foto tidak jelas'])->assertOk();
+
+        $this->getJson("{$alamat}?kunci={$kiriman['kunci']}")->assertJson(['status' => 'ditolak', 'alasanTolak' => 'Foto tidak jelas']);
+    }
+
     public function test_warga_di_area_yang_kena_duluan_dijemput_lebih_dulu(): void
     {
         $isi = ['no_hp' => '0812', 'alamat_patokan' => 'Rumah hijau', 'jumlah_orang' => 2, 'ketinggian_air' => 'lutut'];

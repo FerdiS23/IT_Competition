@@ -113,7 +113,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const menu = menuUntuk(petugas.role);
   const menuIni = menuDariAlamat(pathname);
   const boleh = !menuIni || menuIni.peran.includes(petugas.role);
-  const wilayah = petugas.rt ? `${petugas.rt.nama} / ${petugas.rw?.nama ?? ""}` : petugas.rw ? petugas.rw.nama : "Kel. Katimbang";
+  const wilayah = petugas.rt ? `${petugas.rt.nama} / ${petugas.rw?.nama ?? ""}` : petugas.rw ? petugas.rw.nama : "Katimbang dan Paccerakkang";
 
   return (
     <Panel.Provider value={{ petugas, beriTahu }}>
@@ -123,9 +123,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <Link href={halamanAwal(petugas.role)} className="flex items-center gap-2.5 px-2">
             <Image src="/logo-ikon.png" alt="" width={416} height={372} className="h-11 w-auto" />
             <span className="leading-tight">
-              <span className="block text-lg font-extrabold">
-                SiagaGenang
-              </span>
+              <span className="block text-lg font-extrabold">SiagaGenang</span>
               <span className="block text-xs font-medium text-slate-300">Panel Petugas</span>
             </span>
           </Link>
@@ -134,9 +132,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             <Inisial nama={petugas.nama} />
             <span className="min-w-0">
               <span className="block text-sm font-bold leading-snug">{petugas.nama}</span>
-              <span className="mt-0.5 block text-xs leading-snug text-slate-300">
-                {wilayah}
-              </span>
+              <span className="mt-0.5 block text-xs leading-snug text-slate-300">{wilayah}</span>
             </span>
           </div>
 
@@ -185,7 +181,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                   <span className="block truncate text-xs text-slate-300">{petugas.roleLabel}</span>
                 </span>
               </div>
-              <button type="button" onClick={keluar} className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ring-1 ring-white/15">
+              <button
+                type="button"
+                onClick={keluar}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ring-1 ring-white/15"
+              >
                 <LogOut className="h-4 w-4" /> Keluar
               </button>
             </div>

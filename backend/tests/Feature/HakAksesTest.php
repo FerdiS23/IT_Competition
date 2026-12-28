@@ -62,8 +62,8 @@ class HakAksesTest extends TestCase
         $laporan = $this->buatLaporan(['status' => 'terverifikasi']);
         $admin = $this->petugas('admin_kelurahan');
 
-        foreach (range(1, 10) as $_) {
-            $this->postJson("/api/laporan/{$laporan->id}/konfirmasi")->assertOk();
+        foreach (range(1, 10) as $no) {
+            $this->postJson("/api/laporan/{$laporan->id}/konfirmasi", ['perangkat' => "hp-{$no}"])->assertOk();
         }
         $this->postJson("/api/laporan/{$laporan->id}/konfirmasi")->assertTooManyRequests();
 

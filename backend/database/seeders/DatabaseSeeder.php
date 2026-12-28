@@ -45,6 +45,13 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // Perumahan Buka Mata berada di Kelurahan Paccerakkang. Nama kelurahan disertakan
+        // supaya tidak tertukar dengan RW 04 Katimbang.
+        $rw['04P'] = Rw::create(['nama' => 'RW 04 Paccerakkang']);
+        foreach (['03', '04', '05'] as $noRt) {
+            $rt['04P'][$noRt] = Rt::create(['rw_id' => $rw['04P']->id, 'nama' => "RT {$noRt}"]);
+        }
+
         // ------------------------------------------------------------
         // 2. Akun demo (semua password: password)
         // ------------------------------------------------------------
@@ -62,6 +69,7 @@ class DatabaseSeeder extends Seeder
         $ketuaRt0601 = $buatUser('Ketua RT 01 / RW 06', 'rt01.rw06@siagagenang.test', 'ketua_rt', '06', '01', '081200000601');
         $ketuaRw01 = $buatUser('Petugas RW 01', 'rw01@siagagenang.test', 'ketua_rw', '01', null, '081200000100');
         $ketuaRw05 = $buatUser('Petugas RW 05', 'rw05@siagagenang.test', 'ketua_rw', '05', null, '081200000500');
+        $buatUser('Petugas RW 04 Paccerakkang', 'rw04.paccerakkang@siagagenang.test', 'ketua_rw', '04P', null, '081200000400');
         $ketuaRw06 = $buatUser('Petugas RW 06', 'rw06@siagagenang.test', 'ketua_rw', '06', null, '081200000600');
         $tim = $buatUser('Relawan Karang Taruna Katimbang', 'tim@siagagenang.test', 'tim_evakuasi', null, null, '081200000900');
         $tim2 = $buatUser('Tim Relawan RW 06', 'tim2@siagagenang.test', 'tim_evakuasi', '06', null, '081200000901');
@@ -85,6 +93,9 @@ class DatabaseSeeder extends Seeder
             $area[$no] = AreaGenang::create(['rw_id' => $rw['06']->id, 'nama' => "Jl. Kotipa {$no}", 'zona' => $zona, 'catatan' => $catatan]);
         }
 
+        // Berita 25/02/2026 mencatat 25 sampai 45 cm di RT 03 sampai 05. Urutan per lorong belum diketahui.
+        AreaGenang::create(['rw_id' => $rw['04P']->id, 'nama' => 'Perumahan Buka Mata', 'zona' => 2, 'catatan' => 'Sementara, perlu dipastikan ke RT/RW']);
+
         // ------------------------------------------------------------
         // 3. Posko pengungsian
         // ------------------------------------------------------------
@@ -95,10 +106,15 @@ class DatabaseSeeder extends Seeder
             ['K2', 'Masjid Nurul Ikhlas', '06', 100, 92, $pengelolaK2, [-5.13242, 119.52541], [['Popok bayi', 'dibutuhkan'], ['Susu balita', 'dibutuhkan'], ['Air mineral', 'berlebih']]],
             ['K3', 'SDN Paccerakkang', null, 150, 48, null, [null, null], [['Makanan siap saji', 'dibutuhkan'], ['Tikar', 'cukup']]],
             ['K4', 'Masjid Ar Rahman', null, 80, 26, null, [-5.12873, 119.52343], [['Obat-obatan', 'dibutuhkan']]],
+            ['K5', "Masjid Ar Ra'mun", '04P', 80, 18, null, [null, null], [['Tikar', 'dibutuhkan']]],
         ] as [$kode, $nama, $noRw, $kapasitas, $terisi, $pengelola, $d, $kebutuhan]) {
             $k = Posko::create([
                 'kode' => $kode, 'nama' => $nama, 'rw_id' => $noRw ? $rw[$noRw]->id : null,
-                'alamat' => $noRw ? "RW {$noRw}, Kel. Katimbang" : null,
+                'alamat' => match ($noRw) {
+                    null => null,
+                    '04P' => 'RT 05 RW 04, Kel. Paccerakkang',
+                    default => "RW {$noRw}, Kel. Katimbang",
+                },
                 'lat' => $d[0], 'lng' => $d[1],
                 'kapasitas' => $kapasitas, 'terisi' => $terisi, 'pengelola_id' => $pengelola?->id,
             ]);

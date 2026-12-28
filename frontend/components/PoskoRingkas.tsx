@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { Navigation } from "@/components/ikon";
 import { alamatArah, STATUS_POSKO } from "@/lib/posko";
-import { useDataPublik } from "./DataPublik";
+import { usePoskoTerdekat } from "./usePoskoTerdekat";
 
-// Daftar posko versi pendek untuk beranda, yang paling lega di atas
+// Daftar posko versi pendek untuk beranda
 export default function PoskoRingkas() {
-  const { POSKO } = useDataPublik();
-  const urut = [...POSKO].sort((a, b) => b.kapasitas - b.terisi - (a.kapasitas - a.terisi)).slice(0, 4);
+  const { daftar, asal } = usePoskoTerdekat();
+  const urut = daftar.slice(0, 4);
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-900">Posko yang masih muat</h2>
+        <h2 className="text-xl font-bold text-slate-900">{asal ? `Posko terdekat dari ${asal}` : "Posko yang masih muat"}</h2>
         <Link href="/posko" className="shrink-0 text-sm font-semibold text-blue-700 underline-offset-4 hover:underline">
           Semua posko
         </Link>
@@ -28,12 +28,19 @@ export default function PoskoRingkas() {
                 <span className="block text-base font-semibold text-slate-900">{p.nama}</span>
                 <span className={`mt-0.5 block text-sm ${sisa === 0 ? "font-semibold text-red-700" : "text-slate-600"}`}>
                   {sisa === 0 ? "Penuh" : `Sisa ${sisa} dari ${p.kapasitas} tempat`}
+                  {p.km !== null && <span className="font-semibold text-slate-900">, {p.km.toFixed(1).replace(".", ",")} km</span>}
                 </span>
                 <span className="mt-2 block h-1.5 max-w-[320px] overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
                   <span className={`block h-full ${s.bar}`} style={{ width: `${Math.min(100, (p.terisi / Math.max(1, p.kapasitas)) * 100)}%` }} />
                 </span>
               </span>
-              <a href={alamatArah(p)} target="_blank" rel="noopener noreferrer" aria-label={`Petunjuk arah ke ${p.nama}`} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50">
+              <a
+                href={alamatArah(p)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Petunjuk arah ke ${p.nama}`}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
+              >
                 <Navigation className="h-4 w-4" /> Arah
               </a>
             </li>

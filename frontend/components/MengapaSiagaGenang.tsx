@@ -18,6 +18,12 @@ const FAKTA = [
     sumber: "KabarMakassar, 24 Februari 2026",
     url: "https://www.kabarmakassar.com/news/banjir-di-katimbang-akses-jalan-ke-kodam-iii-tidak-bisa-dilalui",
   },
+  {
+    angka: "25 sampai 45 cm",
+    teks: "Tinggi air di Perumahan Bukka Mata, RT 03 sampai 05 RW 04 Paccerakkang, pada 25 Februari 2026.",
+    sumber: "Rakyat Sulsel, 25 Februari 2026",
+    url: "https://rakyatsulsel.fajar.co.id/2026/02/25/dua-kelurahan-di-biringkanaya-terdampak-banjir-parah-ratusan-warga-harus-mengungsi/",
+  },
 ];
 
 export default function MengapaSiagaGenang() {
@@ -25,9 +31,10 @@ export default function MengapaSiagaGenang() {
     <section className="py-4">
       <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Mengapa SiagaGenang?</h2>
       <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-slate-700">
-        Air di Katimbang tidak datang serentak. SiagaGenang membantu RT/RW mencatat lorong yang kena air duluan dan warga yang paling rentan, supaya mereka dijemput lebih dulu.
+        Air di Katimbang dan Paccerakkang tidak datang serentak. SiagaGenang membantu RT/RW mencatat lorong yang kena air duluan dan warga yang paling rentan,
+        supaya mereka dijemput lebih dulu.
       </p>
-      <dl className="mt-7 grid gap-7 md:grid-cols-3 md:gap-8">
+      <dl className="mt-7 grid gap-7 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4">
         {FAKTA.map((f) => (
           <div key={f.angka} className="border-t-2 border-slate-900 pt-4">
             <dt className="text-2xl font-extrabold text-slate-900">{f.angka}</dt>
@@ -40,7 +47,7 @@ export default function MengapaSiagaGenang() {
           </div>
         ))}
       </dl>
-      <p className="mt-6 text-sm text-slate-600">Tiga fakta ini dari berita. Angka lain di situs ini adalah data simulasi.</p>
+      <p className="mt-6 text-sm text-slate-600">Empat fakta ini dari berita. Angka lain di situs ini adalah data simulasi.</p>
     </section>
   );
 }

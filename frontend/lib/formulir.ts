@@ -36,3 +36,13 @@ export function galatDariServer<K extends string>(err: unknown, peta: Record<str
   }
   return hasil;
 }
+
+// Membawa warga ke isian pertama yang perlu diperbaiki, bukan hanya memberi pesan di bawah
+export function tujuKeGalat() {
+  requestAnimationFrame(() => {
+    const pesan = [...document.querySelectorAll<HTMLElement>("[id^=galat-]")].find((p) => p.textContent?.trim());
+    if (!pesan) return;
+    pesan.scrollIntoView({ block: "center" });
+    document.querySelector<HTMLElement>(`[aria-describedby="${pesan.id}"]:not([type=file]):not([role=radiogroup])`)?.focus({ preventScroll: true });
+  });
+}

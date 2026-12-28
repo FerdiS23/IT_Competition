@@ -19,7 +19,17 @@ const CONTOH = {
 const pecah = (teks: string) => teks.split(/(?<=\.)\s+/).filter(Boolean);
 
 // Warga menceritakan kondisi dengan kata-katanya sendiri, dibantu kalimat cepat yang tinggal ditekan
-export default function CeritaKondisi({ jenis, nilai, onChange, galat }: { jenis: "genangan" | "saluran"; nilai: string; onChange: (v: string) => void; galat?: string }) {
+export default function CeritaKondisi({
+  jenis,
+  nilai,
+  onChange,
+  galat,
+}: {
+  jenis: "genangan" | "saluran";
+  nilai: string;
+  onChange: (v: string) => void;
+  galat?: string;
+}) {
   const bagian = pecah(nilai);
 
   const alih = (kalimat: string) => {
@@ -50,7 +60,9 @@ export default function CeritaKondisi({ jenis, nilai, onChange, galat }: { jenis
       />
       <div className="flex justify-between gap-3">
         <PesanGalat id="galat-deskripsi" pesan={galat} />
-        <span className="mt-1.5 shrink-0 text-xs text-slate-500">{nilai.length}/{MAKS}</span>
+        <span className="mt-1.5 shrink-0 text-sm text-slate-600">
+          {nilai.length}/{MAKS}
+        </span>
       </div>
 
       <p className="mt-1 text-sm font-semibold text-slate-800">Tidak sempat mengetik? Tekan yang sesuai</p>
@@ -79,7 +91,10 @@ export default function CeritaKondisi({ jenis, nilai, onChange, galat }: { jenis
           <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             Ada yang terjebak? Jangan tunggu laporan ini diperiksa,{" "}
-            <Link href="/jemput" className="font-bold underline">minta jemput sekarang</Link>.
+            <Link href="/jemput" className="font-bold underline">
+              minta jemput sekarang
+            </Link>
+            .
           </span>
         </p>
       )}

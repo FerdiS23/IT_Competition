@@ -119,6 +119,22 @@ class Format
         return $data;
     }
 
+    // Perkembangan laporan untuk pelapornya sendiri
+    public static function laporanSaya(Laporan $l): array
+    {
+        $l->loadMissing(['rt.rw', 'area']);
+
+        return [
+            'id' => $l->id,
+            'jenis' => $l->jenis,
+            'lokasi' => $l->area?->nama ?? trim("{$l->rt?->nama} {$l->rt?->rw?->nama}"),
+            'status' => $l->status,
+            'statusLabel' => Siaga::STATUS_LAPORAN[$l->status] ?? $l->status,
+            'alasanTolak' => $l->alasan_tolak,
+            'waktu' => Siaga::waktu($l->created_at),
+        ];
+    }
+
     // Untuk halaman lacak publik: tanpa nomor HP
     public static function jemputPublik(PermintaanJemput $p): array
     {

@@ -7,19 +7,19 @@ import type { Koordinat } from "@/lib/peta";
 
 const PilihLokasi = dynamic(() => import("./PilihLokasi"), {
   ssr: false,
-  loading: () => (
-    <div className="grid h-[260px] place-items-center text-xs text-slate-500 sm:h-[300px]">Memuat peta...</div>
-  ),
+  loading: () => <div className="grid h-[260px] place-items-center text-sm text-slate-600 sm:h-[300px]">Memuat peta...</div>,
 });
 
 // Isian lokasi: tombol "Gunakan lokasi saya" (GPS) + peta untuk menandai titik
 export default function LokasiField({
   posisi,
   onChange,
+  jalan,
   catatanKosong = "Belum ada titik. Lokasi di peta tidak wajib, tapi sangat membantu tim.",
 }: {
   posisi: Koordinat | null;
   onChange: (p: Koordinat | null) => void;
+  jalan?: string;
   catatanKosong?: string;
 }) {
   const [mencari, setMencari] = useState(false);
@@ -41,7 +41,7 @@ export default function LokasiField({
         setPesanGps("Lokasi tidak bisa diambil. Izinkan akses lokasi di browser, atau tandai langsung di peta.");
         setMencari(false);
       },
-      { enableHighAccuracy: true, timeout: 10000 }
+      { enableHighAccuracy: true, timeout: 10000 },
     );
   };
 
@@ -57,7 +57,7 @@ export default function LokasiField({
           {mencari ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
           {mencari ? "Mencari lokasi..." : "Gunakan lokasi saya"}
         </button>
-        <span className="text-xs text-slate-500">atau ketuk peta untuk menandai titik</span>
+        <span className="text-sm text-slate-600">atau ketuk peta untuk menandai titik</span>
       </div>
 
       {pesanGps && (
@@ -67,7 +67,7 @@ export default function LokasiField({
       )}
 
       <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
-        <PilihLokasi posisi={posisi} onPilih={onChange} />
+        <PilihLokasi posisi={posisi} onPilih={onChange} jalan={jalan} />
       </div>
 
       {posisi ? (
@@ -86,7 +86,7 @@ export default function LokasiField({
           </button>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-slate-500">{catatanKosong}</p>
+        <p className="mt-2 text-sm text-slate-600">{catatanKosong}</p>
       )}
     </div>
   );

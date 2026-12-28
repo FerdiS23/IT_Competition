@@ -1,22 +1,25 @@
 "use client";
 
 // Data halaman warga: diambil dari API Laravel dan diperbarui tiap 60 detik.
-// Jika server belum tersambung, dipakai data contoh dari lib/data.ts dan
-// pengunjung diberi tahu lewat <CatatanSumber />.
+// Data terakhir disimpan di HP dan dipakai lagi saat internet mati. Data contoh dari
+// lib/data.ts hanya tampil jika HP ini belum pernah tersambung ke server.
+// Pengunjung selalu diberi tahu lewat <CatatanSumber />.
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { Info } from "@/components/ikon";
+import { Info, PhoneCall } from "@/components/ikon";
 import { api } from "@/lib/api";
 import * as contoh from "@/lib/data";
 import type { Genangan, Posko, RingkasanData, ZonaRW } from "@/lib/data";
 import { tengahLorong } from "@/lib/kodam";
+import { baca, KUNCI, tulis } from "@/lib/simpanan";
 import type { StatusBanjir } from "@/lib/status";
 import type { AreaGenang } from "@/lib/zona";
 
 type Data = {
-  sumber: "memuat" | "server" | "contoh";
+  sumber: "memuat" | "server" | "tersimpan" | "contoh";
   STATUS_UTAMA: StatusBanjir;
   DIPERBARUI: string;
+  disimpan?: number; // waktu data terakhir diterima dari server
   RINGKASAN: RingkasanData;
   SISA_KAPASITAS: number;
   PERINGATAN: { status: StatusBanjir; judul: string; pesan: string } | null;
@@ -53,8 +56,18 @@ type RingkasanApi = {
   permintaanJemputAktif: number;
   peringatan: { status: StatusBanjir; judul: string; pesan: string } | null;
 };
-type PoskoApi = Omit<Posko, "jarak" | "status" | "rw"> & { rw: string | null; status: Posko["status"] | "tutup" };
-type LaporanApi = { id: number; jumlahKonfirmasi: number; jenis: string; rw: string | null; area: string | null; ketinggianLabel: string | null; jam: string | null; lat: number | null; lng: number | null };
+type PoskoApi = Omit<Posko, "status" | "rw"> & { rw: string | null; status: Posko["status"] | "tutup" };
+type LaporanApi = {
+  id: number;
+  jumlahKonfirmasi: number;
+  jenis: string;
+  rw: string | null;
+  area: string | null;
+  ketinggianLabel: string | null;
+  jam: string | null;
+  lat: number | null;
+  lng: number | null;
+};
 
 async function ambilSemua(): Promise<Data> {
   const [r, zona, posko, laporan, area] = await Promise.all([
@@ -79,7 +92,7 @@ async function ambilSemua(): Promise<Data> {
     SISA_KAPASITAS: r.sisaKapasitas,
     PERINGATAN: r.peringatan,
     ZONA_RW: zona,
-    POSKO: posko.filter((p) => p.status !== "tutup").map((p) => ({ ...p, rw: p.rw ?? "RW belum diisi", status: p.status as Posko["status"], jarak: contoh.jarakDariKodam(p.lat, p.lng) })),
+    POSKO: posko.filter((p) => p.status !== "tutup").map((p) => ({ ...p, rw: p.rw ?? "RW belum diisi", status: p.status as Posko["status"] })),
     GENANGAN: laporan
       .filter((l) => l.jenis === "genangan")
       .map((l) => ({
@@ -102,14 +115,23 @@ export function DataPublikProvider({ children }: { children: React.ReactNode }) 
     let aktif = true;
     const muat = () =>
       ambilSemua()
-        .then((d) => aktif && setData(d))
-        // Data server terakhir tetap dipakai jika satu pembaruan gagal
-        .catch(() => aktif && setData((d) => (d.sumber === "server" ? d : { ...d, sumber: "contoh" })));
+        .then((d) => {
+          if (!aktif) return;
+          setData(d);
+          tulis(KUNCI.data, { ...d, disimpan: Date.now() });
+        })
+        .catch(() => {
+          if (!aktif) return;
+          const terakhir = baca<Data>(KUNCI.data);
+          setData(terakhir ? { ...terakhir, sumber: "tersimpan" } : { ...DATA_CONTOH, sumber: "contoh" });
+        });
     muat();
     const id = setInterval(muat, 60_000);
+    window.addEventListener("online", muat);
     return () => {
       aktif = false;
       clearInterval(id);
+      window.removeEventListener("online", muat);
     };
   }, []);
 
@@ -120,13 +142,25 @@ export function DataPublikProvider({ children }: { children: React.ReactNode }) 
   );
 }
 
+const tanggalJam = (waktu: number) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(waktu);
+
 export function CatatanSumber() {
-  const { sumber } = useDataPublik();
-  if (sumber !== "contoh") return null;
+  const { sumber, disimpan } = useDataPublik();
+  if (sumber !== "contoh" && sumber !== "tersimpan") return null;
   return (
-    <p className="mb-5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-      <Info className="mt-0.5 h-4 w-4 shrink-0" />
-      Server belum tersambung. Angka di halaman ini adalah data contoh, bukan kondisi sebenarnya.
-    </p>
+    <div
+      className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+      role="status"
+    >
+      <p className="flex min-w-0 flex-1 basis-60 items-start gap-2">
+        <Info className="mt-0.5 h-5 w-5 shrink-0" />
+        {sumber === "tersimpan"
+          ? `Tidak ada sambungan. Ini data terakhir${disimpan ? `, ${tanggalJam(disimpan)}` : ""}. Kondisi sekarang bisa sudah berubah.`
+          : "Server belum tersambung. Angka di halaman ini adalah data contoh, bukan kondisi sebenarnya."}
+      </p>
+      <a href="tel:112" className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white px-4 font-bold text-slate-900 ring-1 ring-amber-300">
+        <PhoneCall className="h-5 w-5" /> Telepon 112
+      </a>
+    </div>
   );
 }

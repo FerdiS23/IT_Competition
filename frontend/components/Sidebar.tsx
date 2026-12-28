@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LifeBuoy, Map, Megaphone, Phone, PhoneCall, ShieldCheck, Tent } from "@/components/ikon";
 import Logo from "./Logo";
+import UkuranHuruf from "./UkuranHuruf";
 
 export const MENU = [
   { label: "Beranda", href: "/", icon: House },
@@ -23,7 +24,10 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-y-auto bg-navy-950 px-4 py-6 text-white lg:flex">
+    <aside
+      aria-label="Menu samping"
+      className="fixed inset-y-0 left-0 z-40 hidden w-[16.5rem] flex-col overflow-y-auto bg-navy-950 px-4 py-6 text-white lg:flex"
+    >
       <div className="px-1">
         <Logo />
       </div>
@@ -44,7 +48,7 @@ export default function Sidebar() {
               key={href}
               href={href}
               aria-current={aktif ? "page" : undefined}
-              className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[15px] transition-colors ${aktif ? "bg-white font-bold text-navy-950" : "font-medium text-slate-200 hover:bg-white/10 hover:text-white"}`}
+              className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[0.9375rem] transition-colors ${aktif ? "bg-white font-bold text-navy-950" : "font-medium text-slate-200 hover:bg-white/10 hover:text-white"}`}
             >
               <Icon isi={aktif} className={`h-6 w-6 shrink-0 ${aktif ? "text-brand-500" : "text-sky-200"}`} /> {label}
             </Link>
@@ -52,7 +56,11 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <a href="tel:112" className="mt-6 flex items-center gap-3 rounded-xl border border-white/20 px-4 py-3 transition-colors hover:bg-white/10">
+      <div className="mt-6 px-1">
+        <UkuranHuruf gelap />
+      </div>
+
+      <a href="tel:112" className="mt-4 flex items-center gap-3 rounded-xl border border-white/20 px-4 py-3 transition-colors hover:bg-white/10">
         <PhoneCall className="h-5 w-5 shrink-0" />
         <span>
           <span className="block text-base font-bold leading-tight">Darurat 112</span>
