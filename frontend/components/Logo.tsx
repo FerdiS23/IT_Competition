@@ -1,20 +1,14 @@
-import { Waves } from "lucide-react";
+import Image from "next/image";
 
 export default function Logo({ kecil = false }: { kecil?: boolean }) {
   return (
-    <a href="#" className="flex items-center gap-2.5" aria-label="SiagaGenang, ke beranda">
-      <span
-        className={`grid place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-lg shadow-sky-900/40 ${
-          kecil ? "h-9 w-9" : "h-10 w-10"
-        }`}
-      >
-        <Waves className={kecil ? "h-5 w-5" : "h-[22px] w-[22px]"} strokeWidth={2.4} />
-      </span>
+    <a href="/" className="flex items-center gap-2.5" aria-label="SiagaGenang, ke beranda">
+      <Image src="/logo-ikon.png" alt="" width={416} height={372} priority className={kecil ? "h-9 w-auto" : "h-11 w-auto"} />
       <span className="leading-tight">
         <span className={`block font-extrabold tracking-tight text-white ${kecil ? "text-lg" : "text-xl"}`}>
-          Siaga<span className="text-sky-300">Genang</span>
+          SiagaGenang
         </span>
-        {!kecil && <span className="block text-xs font-medium text-slate-400">Siaga banjir dari RT</span>}
+        {!kecil && <span className="block whitespace-nowrap text-[11px] font-medium text-slate-300">Siaga dari RT, selamat bersama</span>}
       </span>
     </a>
   );

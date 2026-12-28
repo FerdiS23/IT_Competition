@@ -1,93 +1,48 @@
 // ============================================================
 // DATA SIMULASI
-// Semua angka dan kondisi di file ini fiktif, hanya untuk demo.
-// Nanti diganti dengan data dari API Laravel (lihat README).
+// Semua angka dan kondisi di file ini fiktif. Hanya dipakai jika server
+// Laravel belum tersambung (lihat components/DataPublik.tsx).
 // ============================================================
 
-import type { StatusSungai } from "./status";
+import { POSISI_POSKO, type Koordinat } from "./peta";
+import type { StatusBanjir } from "./status";
+import type { AreaGenang } from "./zona";
 
 export const WILAYAH = {
   kelurahan: "Katimbang",
   kecamatan: "Biringkanaya",
   kota: "Makassar",
-  sungai: "Sungai Biring Je'ne",
 };
 
 export const DIPERBARUI = "17.00 WITA";
 
-export type Tren = "naik" | "stabil" | "turun";
+export const STATUS_UTAMA: StatusBanjir = "siaga";
 
-export type PosPantau = {
-  id: string;
-  nama: string;
-  lokasi: string;
-  tinggiMeter: number;
-  status: StatusSungai;
-  tren: Tren;
-  perubahan: string;
-  diperbarui: string;
-  petugas: string;
+export const PERINGATAN: { status: StatusBanjir; judul: string; pesan: string } | null = {
+  status: "siaga",
+  judul: "Kotipa XIV dan Kotipa XVI tergenang",
+  pesan: "Warga RW 06 diminta bersiap mengungsi. Dahulukan lansia, anak-anak, ibu hamil, dan penyandang disabilitas.",
 };
 
-// Batas status (meter) pada patok pos pantau
-export const BATAS = { waspada: 1.2, siaga: 1.8, awas: 2.4, maksimal: 3 };
+export type RingkasanData = {
+  genanganAktif: number;
+  rwTerdampak: number;
+  poskoBuka: number;
+  dievakuasi: number;
+  permintaanJemputAktif: number;
+};
 
-export const POS_PANTAU: PosPantau[] = [
-  {
-    id: "P2",
-    nama: "Pos 2 · Tengah",
-    lokasi: "Dekat RW 05",
-    tinggiMeter: 2.1,
-    status: "siaga",
-    tren: "naik",
-    perubahan: "Naik 20 cm/jam",
-    diperbarui: "16.58",
-    petugas: "Petugas RW 05",
-  },
-  {
-    id: "P3",
-    nama: "Pos 3 · Hilir",
-    lokasi: "Dekat RW 06",
-    tinggiMeter: 1.9,
-    status: "siaga",
-    tren: "naik",
-    perubahan: "Naik 10 cm/jam",
-    diperbarui: "17.00",
-    petugas: "Petugas RW 06",
-  },
-  {
-    id: "P1",
-    nama: "Pos 1 · Hulu",
-    lokasi: "Dekat RW 01",
-    tinggiMeter: 1.4,
-    status: "waspada",
-    tren: "stabil",
-    perubahan: "Stabil",
-    diperbarui: "16.55",
-    petugas: "Petugas RW 01",
-  },
-];
-
-export const STATUS_UTAMA: StatusSungai = "siaga";
-
-export const RINGKASAN = {
-  genanganAktif: 6,
-  rwTerdampak: 3,
+export const RINGKASAN: RingkasanData = {
+  genanganAktif: 3,
+  rwTerdampak: 1,
   poskoBuka: 4,
-  dievakuasiHariIni: 38,
+  dievakuasi: 38,
   permintaanJemputAktif: 3,
 };
 
-export type ZonaRW = { rw: string; status: StatusSungai };
+export type ZonaRW = { rw: string; status: StatusBanjir };
 
-export const ZONA_RW: ZonaRW[] = [
-  { rw: "RW 01", status: "normal" },
-  { rw: "RW 02", status: "waspada" },
-  { rw: "RW 03", status: "normal" },
-  { rw: "RW 04", status: "waspada" },
-  { rw: "RW 05", status: "siaga" },
-  { rw: "RW 06", status: "siaga" },
-];
+export const ZONA_RW: ZonaRW[] = ["01", "02", "03", "04", "05", "06"].map((no) => ({ rw: `RW ${no}`, status: no === "06" ? "siaga" : "normal" }));
 
 export type StatusPosko = "buka" | "hampir-penuh" | "penuh";
 
@@ -100,6 +55,8 @@ export type Posko = {
   terisi: number;
   kapasitas: number;
   kebutuhan: string[];
+  lat?: number | null;
+  lng?: number | null;
 };
 
 export const POSKO: Posko[] = [
@@ -116,7 +73,7 @@ export const POSKO: Posko[] = [
   {
     id: "K2",
     nama: "Masjid Nurul Ikhlas",
-    rw: "RW 05",
+    rw: "RW 06",
     jarak: "0,5 km",
     status: "hampir-penuh",
     terisi: 92,
@@ -125,8 +82,8 @@ export const POSKO: Posko[] = [
   },
   {
     id: "K3",
-    nama: "SD Paccerakkang",
-    rw: "RW 02",
+    nama: "SDN Paccerakkang",
+    rw: "RW belum diisi",
     jarak: "1,2 km",
     status: "buka",
     terisi: 48,
@@ -135,8 +92,8 @@ export const POSKO: Posko[] = [
   },
   {
     id: "K4",
-    nama: "Masjid Lailatul Qadar BTP Blok AF",
-    rw: "RW 03",
+    nama: "Masjid Ar Rahman",
+    rw: "RW belum diisi",
     jarak: "1,6 km",
     status: "buka",
     terisi: 26,
@@ -156,3 +113,37 @@ export const KONTAK: Kontak[] = [
   { nama: "BPBD Kota Makassar", keterangan: "Penanggulangan bencana", nomor: "(0411) xxx-xxxx" },
   { nama: "Kantor Kelurahan Katimbang", keterangan: "Koordinasi posko dan bantuan", nomor: "08xx-xxxx-xxxx" },
 ];
+
+// null jika nomornya masih contoh (memuat huruf x), supaya tidak ada tombol telepon yang salah sambung
+export function nomorTelepon(k: Kontak) {
+  return /x/i.test(k.nomor) ? null : k.nomor.replace(/[^0-9+]/g, "");
+}
+
+// Jarak garis lurus dari tengah perumahan Kodam III, contoh "0,8 km"
+export function jarakDariKodam(lat?: number | null, lng?: number | null) {
+  if (lat == null || lng == null) return "lokasi belum ditandai";
+  const dy = (lat + 5.1328) * 111.32;
+  const dx = (lng - 119.5272) * 110.87;
+  return `${Math.hypot(dx, dy).toFixed(1).replace(".", ",")} km dari Kotipa`;
+}
+POSKO.forEach((p) => {
+  const posisi = POSISI_POSKO[p.id];
+  p.jarak = jarakDariKodam(posisi?.[0], posisi?.[1]);
+});
+
+// Genangan terverifikasi. `area` memakai nama jalan yang sama dengan Zona Genang.
+export type Genangan = { area: string | null; rw: string; ketinggian: string; jam: string | null; posisi: Koordinat | null };
+
+export const GENANGAN: Genangan[] = [
+  { area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Selutut", jam: "15.25", posisi: [-5.13395, 119.52765] },
+  { area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Semata kaki", jam: "15.40", posisi: [-5.1335, 119.52786] },
+  { area: "Jl. Kotipa XVI", rw: "RW 06", ketinggian: "Selutut", jam: "15.50", posisi: [-5.1338, 119.52806] },
+];
+
+export const AREA: AreaGenang[] = [
+  ["XIV", 1],
+  ["XVI", 1],
+  ["XIII", 2],
+  ["XV", 2],
+  ["XII", 2],
+].map(([no, zona], i) => ({ id: -(i + 1), nama: `Jl. Kotipa ${no}`, rwId: 6, rw: "RW 06", zona: Number(zona), zonaLabel: null, catatan: null }));

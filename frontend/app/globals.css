@@ -16,9 +16,9 @@
 
   --color-brand-50: #FFF3EC;
   --color-brand-100: #FFE2D1;
-  --color-brand-500: #F2601F;
-  --color-brand-600: #DC4F12;
-  --color-brand-700: #B83F0D;
+  --color-brand-500: #CB450C;
+  --color-brand-600: #B83F0D;
+  --color-brand-700: #97330A;
 
   --color-background: #F4F7FB;
   --color-surface: #FFFFFF;
@@ -65,40 +65,28 @@ body {
 }
 
 .page-bg {
-  background:
-    radial-gradient(800px 420px at 100% 0%, rgba(29, 111, 216, 0.07), transparent 65%),
-    radial-gradient(700px 380px at 0% 50%, rgba(14, 165, 233, 0.035), transparent 65%),
-    #F4F7FB;
+  background: var(--background);
 }
 
-.sidebar-bg {
-  background-color: #0A2440;
-  color: #FFFFFF;
+/* Selama data server belum datang, angka contoh disamarkan agar tidak dikira kondisi nyata */
+[data-memuat="true"] .angka {
+  color: transparent !important;
+  background: #cbd5e1 !important;
+  border-radius: 6px;
 }
 
-.content-bg {
-  background-color: #F4F7FB;
+/* Panah pilihan yang seragam di semua browser */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.15rem;
+  padding-right: 2.5rem !important;
 }
 
-.surface-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 18px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
-}
-
-.emergency-button {
-  background-color: #F2601F;
-  color: #FFFFFF;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.emergency-button:hover {
-  background-color: #DC4F12;
-}
-
-.emergency-button:active {
-  transform: scale(0.98);
+dialog {
+  overscroll-behavior: contain;
 }
 
 .pulse-ring {
@@ -182,4 +170,17 @@ select:focus-visible {
     animation: none;
     opacity: 0.35;
   }
+}
+/* Nomor lorong di atas garis peta */
+.leaflet-tooltip.label-lorong {
+  border: 0;
+  border-radius: 6px;
+  padding: 1px 6px;
+  background: #0a2440;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+.leaflet-tooltip.label-lorong::before {
+  display: none;
 }

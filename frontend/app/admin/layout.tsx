@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import AdminShell from "@/components/admin/AdminShell";
+
+export const metadata: Metadata = {
+  title: "Panel Petugas · SiagaGenang",
+  robots: { index: false, follow: false },
+};
+
+export default function LayoutAdmin({ children }: { children: React.ReactNode }) {
+  return <AdminShell>{children}</AdminShell>;
+}

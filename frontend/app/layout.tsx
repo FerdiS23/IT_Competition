@@ -5,11 +5,12 @@ import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
+import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "SiagaGenang · Siaga Banjir Kelurahan Katimbang",
   description:
-    "Pantau status sungai, cari posko pengungsian, dan minta jemput evakuasi saat banjir di Kelurahan Katimbang, Makassar.",
+    "Cek apakah jalanmu tergenang, cari posko pengungsian, dan minta jemput evakuasi saat banjir di Kelurahan Katimbang, Makassar.",
 };
 
 export const viewport: Viewport = {
@@ -21,7 +22,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className="font-sans text-slate-900 antialiased">{children}</body>
+      <body className="font-sans text-slate-900 antialiased">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

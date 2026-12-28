@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Laporan;
+use App\Models\Rt;
+use App\Models\User;
+use App\Services\SiagaService;
+use App\Support\Akses;
+use App\Support\Format;
+use App\Support\Siaga;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class LaporanController extends Controller
+{
+    public function __construct(protected SiagaService $siaga)
+    {
+    }
+
+    // Publik: lapor genangan atau saluran tersumbat
+    public function store(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'jenis' => ['required', Rule::in(['genangan', 'saluran'])],
+            'rt_id' => ['required', 'integer', 'exists:rts,id'],
+            'area_id' => ['nullable', 'integer', 'exists:area_genang,id'],
+            'ketinggian' => ['required_if:jenis,genangan', 'nullable', Rule::in(array_keys(Siaga::KETINGGIAN))],
+            'penyebab' => ['nullable', Rule::in(array_keys(Siaga::PENYEBAB))],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
+            'deskripsi' => ['nullable', 'string', 'max:500'],
+            'nama_pelapor' => ['nullable', 'string', 'max:100'],
+            'no_hp' => ['nullable', 'string', 'max:20'],
+            // Foto wajib untuk genangan supaya petugas bisa memvalidasi dengan benar
+            'foto' => ['required_if:jenis,genangan', 'nullable', 'image', 'max:4096'],
+        ], ['foto.required_if' => 'Foto wajib dilampirkan untuk laporan genangan.']);
+
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('laporan', 'public');
+        }
+
+        // Laporan genangan otomatis kedaluwarsa 6 jam jika tidak diperbarui
+        $data['kedaluwarsa_at'] = $data['jenis'] === 'genangan' ? now()->addHours(6) : null;
+        $data['status'] = 'menunggu';
+
+        $laporan = Laporan::create($data);
+
+        $rt = Rt::find($laporan->rt_id);
+        $penerima = User::where(function ($q) use ($rt) {
+            $q->where(fn ($q2) => $q2->where('role', 'ketua_rt')->where('rt_id', $rt->id))
+                ->orWhere(fn ($q2) => $q2->where('role', 'ketua_rw')->where('rw_id', $rt->rw_id));
+        })->get();
+
+        $jenis = $laporan->jenis === 'genangan' ? 'genangan' : 'saluran tersumbat';
+        $this->siaga->kirimNotifikasi(
+            $penerima,
+            "Laporan {$jenis} baru",
+            "Ada laporan {$jenis} di {$rt->nama} yang perlu diverifikasi.",
+            'laporan',
+            '/laporan'
+        );
+
+        return response()->json([
+            'id' => $laporan->id,
+            'pesan' => 'Terima kasih, laporanmu akan diverifikasi oleh Ketua RT.',
+        ], 201);
+    }
+
+    // Publik: warga lain mengonfirmasi laporan ("benar, di sini juga")
+    public function konfirmasi(Laporan $laporan): JsonResponse
+    {
+        $laporan->increment('jumlah_konfirmasi');
+
+        if ($laporan->jenis === 'genangan') {
+            $laporan->update(['kedaluwarsa_at' => now()->addHours(6)]);
+        }
+
+        return response()->json(['jumlahKonfirmasi' => $laporan->fresh()->jumlah_konfirmasi]);
+    }
+
+    // Petugas: daftar laporan sesuai wilayahnya
+    public function indexPetugas(Request $request): JsonResponse
+    {
+        $ids = Akses::rtIds($request->user());
+
+        $data = Laporan::query()
+            ->with(['rt.rw', 'area'])
+            ->when($ids !== null, fn ($q) => $q->whereIn('rt_id', $ids))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', (string) $request->input('status')))
+            ->when($request->filled('jenis'), fn ($q) => $q->where('jenis', (string) $request->input('jenis')))
+            ->latest()
+            ->get()
+            ->map(fn ($l) => Format::laporan($l, true));
+
+        return response()->json($data);
+    }
+
+    public function verifikasi(Request $request, Laporan $laporan): JsonResponse
+    {
+        if (! Akses::bolehRt($request->user(), $laporan->rt_id)) {
+            return response()->json(['message' => 'Laporan ini berada di luar wilayah Anda.'], 403);
+        }
+
+        $data = $request->validate([
+            'status' => ['required', Rule::in(['terverifikasi', 'ditolak', 'diteruskan', 'selesai'])],
+            'alasan' => ['required_if:status,ditolak', 'nullable', 'string', 'max:150'],
+        ], ['alasan.required_if' => 'Pilih alasan penolakan.']);
+
+        $baruTerverifikasi = $data['status'] === 'terverifikasi' && $laporan->status !== 'terverifikasi';
+
+        $statusSebelum = $this->siaga->statusRw();
+
+        $laporan->update([
+            'status' => $data['status'],
+            'alasan_tolak' => $data['status'] === 'ditolak' ? $data['alasan'] : null,
+            'diverifikasi_oleh' => $request->user()->id,
+        ]);
+
+        // Laporan satu lorong menjadi peringatan bagi lorong berikutnya
+        if ($baruTerverifikasi && $laporan->jenis === 'genangan') {
+            $this->siaga->peringatkanStatusNaik($laporan, $statusSebelum);
+            $this->siaga->peringatkanAreaBerikutnya($laporan);
+        }
+
+        return response()->json(Format::laporan($laporan->fresh(['rt.rw', 'area']), true));
+    }
+}

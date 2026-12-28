@@ -1,97 +1,73 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Clock,
-  LifeBuoy,
-  MapPin,
-  MapPinned,
-} from "lucide-react";
-import { DIPERBARUI, WILAYAH } from "@/lib/data";
+import Image from "next/image";
+import Link from "next/link";
+import { LifeBuoy } from "lucide-react";
+import { WILAYAH } from "@/lib/data";
+import { STATUS, URUTAN_STATUS } from "@/lib/status";
+import { useDataPublik } from "./DataPublik";
+import PeringatanJalan from "./PeringatanJalan";
 
 function sapaan() {
-  const jam = Number(
-    new Intl.DateTimeFormat("id-ID", {
-      hour: "numeric",
-      hour12: false,
-      timeZone: "Asia/Makassar",
-    }).format(new Date())
-  );
-
+  const jam = Number(new Intl.DateTimeFormat("id-ID", { hour: "numeric", hour12: false, timeZone: "Asia/Makassar" }).format(new Date()));
   if (jam >= 4 && jam < 11) return "Selamat pagi";
   if (jam >= 11 && jam < 15) return "Selamat siang";
   if (jam >= 15 && jam < 18) return "Selamat sore";
   return "Selamat malam";
 }
 
+// Bagian pembuka beranda: kondisi saat ini, tindakan yang bisa diambil warga
 export default function TopBar() {
+  const { DIPERBARUI, PERINGATAN, STATUS_UTAMA } = useDataPublik();
   const [salam, setSalam] = useState("Selamat datang");
+  const status = STATUS[STATUS_UTAMA];
 
-  useEffect(() => {
-    setSalam(sapaan());
-  }, []);
+  useEffect(() => setSalam(sapaan()), []);
 
   return (
-    <section className="relative isolate min-h-[360px] overflow-hidden rounded-[26px] bg-[#082b4b] shadow-xl shadow-slate-900/10 sm:min-h-[390px] lg:min-h-[420px]">
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: "url('/hero-banjir.png')" }}
-      />
+    <section className="relative rounded-2xl bg-navy-950 text-white">
+      <div className="absolute inset-0 overflow-hidden rounded-2xl">
+        <Image src="/hero-banjir.png" alt="" fill priority sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover object-[50%_45%]" />
+        <div className="absolute inset-0 bg-navy-950/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-950 lg:from-10% lg:via-navy-950/75 lg:via-45% lg:to-navy-950/10" />
+      </div>
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06233e] via-[#0a3558]/95 to-[#0a3558]/35" />
+      <div className="relative grid grid-cols-[minmax(0,1fr)] gap-7 p-4 sm:p-8 lg:py-12 lg:grid-cols-[minmax(0,1fr)_430px] lg:items-center lg:gap-10">
+        <div>
+          <p className="text-base text-slate-200">
+            {salam}, warga {WILAYAH.kelurahan}.
+          </p>
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06233e]/65 via-transparent to-transparent" />
-
-      <div className="relative flex min-h-[360px] flex-col justify-between p-6 sm:min-h-[390px] sm:p-8 lg:min-h-[420px] lg:p-10">
-        <div className="max-w-[680px]">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-blue-50 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Layanan Siaga Banjir Warga
+          <div className="mt-5 flex items-center gap-3">
+            <span className={`angka rounded-lg px-3 py-1.5 text-base font-bold ${STATUS_UTAMA === "waspada" ? "bg-amber-400 text-slate-950" : STATUS_UTAMA === "siaga" ? "bg-orange-500 text-slate-950" : STATUS_UTAMA === "awas" ? "bg-red-600 text-white" : "bg-emerald-400 text-slate-950"}`}>
+              Status {status.label}
+            </span>
+            <span className="flex gap-1" role="img" aria-label={`Level ${status.level} dari 4`}>
+              {URUTAN_STATUS.map((s) => (
+                <span key={s} className={`h-2 w-6 rounded-sm ${STATUS[s].level <= status.level ? STATUS[s].bar : "bg-white/25"}`} />
+              ))}
+            </span>
           </div>
 
-          <h1 className="mt-6 max-w-[620px] text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            {salam}, Warga {WILAYAH.kelurahan}!
+          <h1 className="angka mt-4 max-w-[16ch] text-balance text-[32px] font-extrabold leading-[1.12] tracking-tight sm:text-[44px]" role="status">
+            {PERINGATAN?.judul ?? "Belum ada lorong yang tergenang"}
           </h1>
-
-          <p className="mt-4 max-w-[540px] text-sm leading-7 text-blue-50/90 sm:text-base">
-            Kenali kondisi banjir di lingkunganmu, temukan posko terdekat,
-            dan dapatkan bantuan evakuasi. Tetap waspada dan utamakan
-            keselamatan keluarga.
+          <p className="angka mt-3 max-w-[52ch] text-base leading-relaxed text-slate-100">
+            {PERINGATAN?.pesan ?? "Belum ada peringatan untuk warga. Tetap pantau informasi dari RT/RW."}
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#jemput"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-950/20 transition hover:bg-brand-600"
-            >
-              <LifeBuoy className="h-5 w-5" />
-              Minta Bantuan Evakuasi
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href="#peta"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-            >
-              <MapPinned className="h-5 w-5" />
-              Lihat Peta Banjir
-            </a>
+            <Link href="/jemput" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 text-base font-bold text-white transition-colors hover:bg-brand-600">
+              <LifeBuoy className="h-5 w-5" /> Minta jemput
+            </Link>
+            <Link href="/panduan" className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-white px-5 text-base font-bold text-navy-900 transition-colors hover:bg-slate-100">
+              Yang harus dilakukan
+            </Link>
           </div>
+          <p className="mt-5 text-sm text-slate-200">Dari laporan warga yang diverifikasi RT. Diperbarui {DIPERBARUI}.</p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/20 pt-5 text-xs font-medium text-blue-50/90 sm:text-sm">
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-sky-300" />
-            {WILAYAH.kelurahan}, {WILAYAH.kecamatan}
-          </span>
-
-          <span className="inline-flex items-center gap-2">
-            <Clock className="h-4 w-4 text-sky-300" />
-            Diperbarui {DIPERBARUI} WITA
-          </span>
-        </div>
+        <PeringatanJalan tegak />
       </div>
     </section>
   );

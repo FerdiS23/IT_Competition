@@ -1,49 +1,74 @@
-import { House, LifeBuoy, Map, Phone, Tent } from "lucide-react";
+"use client";
 
-const KIRI = [
-  { label: "Beranda", href: "#", ikon: House, aktif: true },
-  { label: "Peta", href: "#peta", ikon: Map },
-];
-const KANAN = [
-  { label: "Posko", href: "#posko", ikon: Tent },
-  { label: "Kontak", href: "#kontak", ikon: Phone },
-];
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronRight, House, LifeBuoy, Map, Megaphone, Menu, X, type LucideIcon } from "lucide-react";
+import { MENU, menuAktif } from "./Sidebar";
 
-function Item({ label, href, ikon: Ikon, aktif }: { label: string; href: string; ikon: typeof House; aktif?: boolean }) {
-  return (
-    <a
-      href={href}
-      aria-current={aktif ? "page" : undefined}
-      className={`flex flex-col items-center gap-1 py-2 text-[11px] font-semibold ${
-        aktif ? "text-navy-900" : "text-slate-500"
-      }`}
-    >
-      <Ikon className="h-5 w-5" />
-      {label}
-    </a>
-  );
-}
+const DI_BILAH = ["/", "/peta", "/lapor"];
+const kelasItem = (aktif: boolean) => `flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs ${aktif ? "font-bold text-blue-700" : "font-medium text-slate-700"}`;
 
+// Bilah bawah untuk HP. Menu selain tiga yang utama dibuka lewat tombol Lainnya.
 export default function MobileNav() {
+  const pathname = usePathname();
+  const lembar = useRef<HTMLDialogElement>(null);
+  const lainnya = MENU.filter((m) => !DI_BILAH.includes(m.href));
+
+  // Tutup lembar menu setelah berpindah halaman
+  useEffect(() => lembar.current?.close(), [pathname]);
+
+  const item = (label: string, href: string, Ikon: LucideIcon) => {
+    const aktif = menuAktif(pathname, href);
+    return (
+      <Link href={href} aria-current={aktif ? "page" : undefined} className={kelasItem(aktif)}>
+        <Ikon className="h-6 w-6" /> {label}
+      </Link>
+    );
+  };
+
   return (
-    <nav
-      aria-label="Menu bawah"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(6,26,46,0.12)] backdrop-blur lg:hidden"
-    >
-      <div className="mx-auto grid max-w-md grid-cols-5 items-end px-2">
-        {KIRI.map((i) => (
-          <Item key={i.label} {...i} />
-        ))}
-        <a href="#jemput" className="-mt-6 flex flex-col items-center gap-1 pb-2 text-[11px] font-bold text-brand-600">
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/40 ring-4 ring-white">
-            <LifeBuoy className="h-6 w-6" />
-          </span>
-          Jemput
-        </a>
-        {KANAN.map((i) => (
-          <Item key={i.label} {...i} />
-        ))}
-      </div>
-    </nav>
+    <>
+      <nav aria-label="Menu bawah" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-300 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <div className="mx-auto grid max-w-md grid-cols-5 px-1">
+          {item("Beranda", "/", House)}
+          {item("Peta", "/peta", Map)}
+          <Link href="/jemput" aria-current={menuAktif(pathname, "/jemput") ? "page" : undefined} className="m-1.5 flex flex-col items-center justify-center gap-0.5 rounded-xl bg-brand-500 text-xs font-bold text-white">
+            <LifeBuoy className="h-6 w-6" /> Jemput
+          </Link>
+          {item("Lapor", "/lapor", Megaphone)}
+          <button type="button" aria-haspopup="dialog" onClick={() => lembar.current?.showModal()} className={kelasItem(lainnya.some((m) => menuAktif(pathname, m.href)))}>
+            <Menu className="h-6 w-6" /> Lainnya
+          </button>
+        </div>
+      </nav>
+
+      <dialog
+        ref={lembar}
+        aria-label="Menu lainnya"
+        onClick={(e) => e.target === lembar.current && lembar.current?.close()}
+        className="mx-0 mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-white p-0 pb-[env(safe-area-inset-bottom)] backdrop:bg-slate-950/60 lg:hidden"
+      >
+        <div className="p-3">
+          <div className="flex items-center justify-between pl-3">
+            <p className="text-lg font-bold text-slate-900">Menu lainnya</p>
+            <button type="button" onClick={() => lembar.current?.close()} aria-label="Tutup menu" className="grid h-11 w-11 place-items-center rounded-lg text-slate-700">
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <ul className="mt-1">
+            {lainnya.map(({ label, href, icon: Ikon }) => (
+              <li key={href}>
+                <Link href={href} onClick={() => lembar.current?.close()} aria-current={menuAktif(pathname, href) ? "page" : undefined} className="flex min-h-[56px] items-center gap-4 rounded-lg px-3 text-base font-semibold text-slate-900 active:bg-slate-100">
+                  <Ikon className="h-5 w-5 text-slate-700" />
+                  <span className="flex-1">{label}</span>
+                  <ChevronRight className="h-5 w-5 text-slate-500" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
+    </>
   );
 }

@@ -1,23 +1,26 @@
-// Konfigurasi status ketinggian air sungai.
+// Status banjir wilayah, dihitung dari laporan genangan yang sudah diverifikasi.
+// Aturannya sama dengan Siaga::statusGenangan di backend.
 // Warna selalu disertai label teks, supaya tetap terbaca oleh pengguna buta warna.
 
-export type StatusSungai = "normal" | "waspada" | "siaga" | "awas";
+export type StatusBanjir = "normal" | "waspada" | "siaga" | "awas";
 
 type StatusInfo = {
   label: string;
   level: number;
   ringkas: string;
+  pemicu: string; // kapan status ini berlaku
   badge: string; // kelas Tailwind untuk badge
   dot: string; // kelas Tailwind untuk titik warna
   bar: string; // kelas Tailwind untuk isian bar
   hex: string; // warna untuk SVG peta
 };
 
-export const STATUS: Record<StatusSungai, StatusInfo> = {
+export const STATUS: Record<StatusBanjir, StatusInfo> = {
   normal: {
     label: "Normal",
     level: 1,
     ringkas: "Kondisi aman",
+    pemicu: "Belum ada genangan yang diverifikasi.",
     badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     dot: "bg-emerald-500",
     bar: "bg-emerald-500",
@@ -26,7 +29,8 @@ export const STATUS: Record<StatusSungai, StatusInfo> = {
   waspada: {
     label: "Waspada",
     level: 2,
-    ringkas: "Air sungai mulai naik",
+    ringkas: "Air mulai masuk",
+    pemicu: "Lorong yang kena duluan mulai tergenang semata kaki.",
     badge: "bg-amber-50 text-amber-700 ring-amber-200",
     dot: "bg-amber-400",
     bar: "bg-amber-400",
@@ -36,6 +40,7 @@ export const STATUS: Record<StatusSungai, StatusInfo> = {
     label: "Siaga",
     level: 3,
     ringkas: "Bersiap mengungsi",
+    pemicu: "Air selutut, atau lorong lain mulai ikut tergenang.",
     badge: "bg-orange-50 text-orange-700 ring-orange-200",
     dot: "bg-orange-500",
     bar: "bg-orange-500",
@@ -45,6 +50,7 @@ export const STATUS: Record<StatusSungai, StatusInfo> = {
     label: "Awas",
     level: 4,
     ringkas: "Segera mengungsi",
+    pemicu: "Air sepinggang atau lebih di salah satu lorong.",
     badge: "bg-red-50 text-red-700 ring-red-200",
     dot: "bg-red-600",
     bar: "bg-red-600",
@@ -52,8 +58,4 @@ export const STATUS: Record<StatusSungai, StatusInfo> = {
   },
 };
 
-export const URUTAN_STATUS: StatusSungai[] = ["normal", "waspada", "siaga", "awas"];
-
-export function formatDesimal(n: number) {
-  return n.toFixed(1).replace(".", ",");
-}
+export const URUTAN_STATUS: StatusBanjir[] = ["normal", "waspada", "siaga", "awas"];
