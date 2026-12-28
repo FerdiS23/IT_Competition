@@ -6,8 +6,8 @@
 import "leaflet/dist/leaflet.css";
 import { Fragment, useEffect } from "react";
 import L from "leaflet";
-import { Circle, MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
-import { BUKA_MATA, CAKUPAN, GARIS_KODAM, KOTIPA_RAYA, LORONG_KOTIPA, SUNGAI_KODAM } from "@/lib/kodam";
+import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { BUKA_MATA, GARIS_KAWASAN, KOTIPA_RAYA, LORONG_KOTIPA, SUNGAI_KODAM } from "@/lib/kodam";
 import { POSISI_POSKO, type Koordinat } from "@/lib/peta";
 import { HEX_ZONA, LABEL_ZONA, MULAI_ZONA } from "@/lib/zona";
 import type { Genangan } from "@/lib/data";
@@ -33,7 +33,10 @@ const LUAR: Koordinat[] = [
   [-5.0, 119.7],
   [-5.0, 119.3],
 ];
-const BATAS_TAMPIL = L.latLngBounds(CAKUPAN);
+const BATAS_TAMPIL = L.latLngBounds(GARIS_KAWASAN);
+
+// Ruang di tepi peta (piksel) supaya pin posko di utara dan label lorong di timur tidak terpotong
+const RUANG_TEPI: L.FitBoundsOptions = { paddingTopLeft: [14, 58], paddingBottomRight: [34, 14] };
 
 // Bentuk tenda dan tetes air dari Phosphor Icons (MIT), sama dengan components/ikon.tsx
 const TENDA =
@@ -60,7 +63,7 @@ function PasKanTampilan() {
   useEffect(() => {
     const paskan = () => {
       map.invalidateSize({ animate: false });
-      map.fitBounds(BATAS_TAMPIL, { padding: [14, 14], animate: false });
+      map.fitBounds(BATAS_TAMPIL, { ...RUANG_TEPI, animate: false });
     };
     const pengamat = new ResizeObserver(paskan);
     pengamat.observe(map.getContainer());
@@ -81,7 +84,7 @@ function keteranganArea(area?: AreaGenang, genangan?: Genangan) {
 }
 
 // Perumahan Buka Mata belum dirinci per lorong, jadi ditampilkan sebagai satu area
-function LingkarBukaMata({ onPilih }: { onPilih: Props["onPilih"] }) {
+function AreaBukaMata({ onPilih }: { onPilih: Props["onPilih"] }) {
   const { AREA, GENANGAN } = useDataPublik();
   const area = AREA.find((a) => a.nama === BUKA_MATA.nama);
   if (!area) return null;
@@ -89,10 +92,9 @@ function LingkarBukaMata({ onPilih }: { onPilih: Props["onPilih"] }) {
   const genangan = GENANGAN.find((g) => g.area === BUKA_MATA.nama);
   const warna = HEX_ZONA[area.zona];
   return (
-    <Circle
-      center={BUKA_MATA.pusat}
-      radius={BUKA_MATA.radius}
-      pathOptions={{ color: warna, weight: 3, dashArray: "8 6", fillColor: warna, fillOpacity: 0.2 }}
+    <Polygon
+      positions={BUKA_MATA.garis}
+      pathOptions={{ stroke: false, fillColor: warna, fillOpacity: 0.28 }}
       eventHandlers={{
         click: () =>
           onPilih(BUKA_MATA.nama, `${keteranganArea(area, genangan)} Batas di peta adalah perkiraan.`, genangan ? "Tergenang" : undefined, "#B91C1C"),
@@ -101,7 +103,7 @@ function LingkarBukaMata({ onPilih }: { onPilih: Props["onPilih"] }) {
       <Tooltip permanent direction="center" className="label-lorong">
         Buka Mata
       </Tooltip>
-    </Circle>
+    </Polygon>
   );
 }
 
@@ -113,7 +115,7 @@ export default function PetaOSM({ aktif, onPilih, tinggi = "h-[340px] sm:h-[420p
     <div className={`relative isolate z-0 w-full ${tinggi}`}>
       <MapContainer
         bounds={BATAS_TAMPIL}
-        boundsOptions={{ padding: [14, 14] }}
+        boundsOptions={RUANG_TEPI}
         maxBounds={BATAS_TAMPIL.pad(0.6)}
         maxBoundsViscosity={0.9}
         minZoom={14.5}
@@ -129,13 +131,8 @@ export default function PetaOSM({ aktif, onPilih, tinggi = "h-[340px] sm:h-[420p
         />
 
         <PasKanTampilan />
-        <Polygon positions={[LUAR, CAKUPAN]} pathOptions={{ stroke: false, fillColor: "#F4F7FB", fillOpacity: 0.62 }} interactive={false} />
-        <Polygon positions={CAKUPAN} pathOptions={{ color: "#0A2440", weight: 2.5, fillOpacity: 0 }} interactive={false} />
-        <Polygon
-          positions={GARIS_KODAM}
-          pathOptions={{ color: "#64748B", weight: 1.5, dashArray: "4 5", fillColor: "#fff", fillOpacity: 0.35 }}
-          interactive={false}
-        />
+        <Polygon positions={[LUAR, GARIS_KAWASAN]} pathOptions={{ stroke: false, fillColor: "#F4F7FB", fillOpacity: 0.62 }} interactive={false} />
+        <Polygon positions={GARIS_KAWASAN} pathOptions={{ color: "#0A2440", weight: 2.5, fillOpacity: 0 }} interactive={false} />
 
         <Polyline positions={SUNGAI_KODAM} pathOptions={{ color: "#0EA5E9", weight: 9, opacity: 0.75, lineCap: "round" }}>
           <Tooltip sticky>Sungai</Tooltip>
@@ -146,7 +143,7 @@ export default function PetaOSM({ aktif, onPilih, tinggi = "h-[340px] sm:h-[420p
             <Polyline positions={KOTIPA_RAYA} pathOptions={{ color: "#94A3B8", weight: 5 }}>
               <Tooltip sticky>Jl. Kotipa Raya</Tooltip>
             </Polyline>
-            <LingkarBukaMata onPilih={onPilih} />
+            <AreaBukaMata onPilih={onPilih} />
             {LORONG_KOTIPA.map((l) => {
               const area = AREA.find((a) => a.nama === l.nama);
               const genangan = GENANGAN.find((g) => g.area === l.nama);

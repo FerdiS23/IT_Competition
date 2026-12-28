@@ -6,8 +6,8 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect } from "react";
 import L from "leaflet";
-import { Circle, MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
-import { BUKA_MATA, CAKUPAN, GARIS_KODAM, KOTIPA_RAYA, LORONG_KOTIPA, tengahLorong } from "@/lib/kodam";
+import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { BUKA_MATA, GARIS_KAWASAN, KOTIPA_RAYA, LORONG_KOTIPA, tengahLorong } from "@/lib/kodam";
 import type { Koordinat } from "@/lib/peta";
 
 const ikonPin = L.divIcon({
@@ -46,7 +46,7 @@ export default function PilihLokasi({
   return (
     <div className="relative isolate z-0 h-[260px] w-full sm:h-[300px]">
       <MapContainer
-        {...(posisi ? { center: posisi, zoom: 17 } : { bounds: L.latLngBounds(CAKUPAN) })}
+        {...(posisi ? { center: posisi, zoom: 17 } : { bounds: L.latLngBounds(GARIS_KAWASAN) })}
         scrollWheelZoom={false}
         className="h-full w-full"
         aria-label="Peta untuk menandai lokasi"
@@ -56,18 +56,16 @@ export default function PilihLokasi({
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           maxZoom={19}
         />
-        <Polygon positions={CAKUPAN} pathOptions={{ color: "#0A2440", weight: 2, fillOpacity: 0 }} interactive={false} />
-        <Polygon positions={GARIS_KODAM} pathOptions={{ color: "#64748B", weight: 1, dashArray: "4 5", fillOpacity: 0.04 }} interactive={false} />
-        <Circle
-          center={BUKA_MATA.pusat}
-          radius={BUKA_MATA.radius}
-          pathOptions={{ color: jalan === BUKA_MATA.nama ? "#1D4ED8" : "#94A3B8", weight: 2, dashArray: "8 6", fillOpacity: 0.08 }}
+        <Polygon positions={GARIS_KAWASAN} pathOptions={{ color: "#0A2440", weight: 2, fillOpacity: 0 }} interactive={false} />
+        <Polygon
+          positions={BUKA_MATA.garis}
+          pathOptions={{ stroke: false, fillColor: jalan === BUKA_MATA.nama ? "#1D4ED8" : "#94A3B8", fillOpacity: 0.25 }}
           interactive={false}
         >
           <Tooltip permanent direction="center" className="label-lorong">
             Buka Mata
           </Tooltip>
-        </Circle>
+        </Polygon>
         <Polyline positions={KOTIPA_RAYA} pathOptions={{ color: "#94A3B8", weight: 5 }} interactive={false} />
         {LORONG_KOTIPA.map((l) => (
           <Polyline
