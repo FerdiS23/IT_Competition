@@ -1,4 +1,5 @@
-import { Camera } from "lucide-react";
+import GambarKetinggian from "./GambarKetinggian";
+import { Camera } from "@/components/ikon";
 
 // Potongan formulir yang dipakai bersama oleh Jemput Evakuasi dan Lapor Genangan
 
@@ -49,12 +50,10 @@ export function PilihKetinggian({
             aria-checked={dipilih}
             onClick={() => onChange(k.id)}
             className={`flex flex-col items-center gap-2 rounded-xl border px-2 py-3 text-sm font-semibold transition ${
-              dipilih ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"
+              dipilih ? "border-blue-600 bg-blue-50 text-blue-700 ring-1 ring-blue-600" : "border-slate-300 text-slate-700 hover:bg-slate-50"
             }`}
           >
-            <span className="flex h-10 w-6 items-end overflow-hidden rounded-md border border-slate-300 bg-white">
-              <span className="w-full bg-blue-500/80" style={{ height: `${k.tinggi * 20}%` }} />
-            </span>
+            <GambarKetinggian tinggi={k.tinggi} />
             {k.label}
           </button>
         );
@@ -79,7 +78,7 @@ export function UnggahFoto({
         htmlFor="foto"
         className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-50"
       >
-        <Camera className="h-5 w-5 shrink-0 text-slate-500" />
+        <Camera className="h-8 w-8 shrink-0 text-blue-700" />
         <span className="truncate">{foto ? foto.name : "Ambil atau pilih foto"}</span>
       </label>
       <input

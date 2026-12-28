@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Laporan;
-use App\Models\Rt;
 use App\Models\User;
-use App\Services\SiagaService;
+use App\Services\NotifikasiService;
+use App\Services\PeringatanService;
 use App\Support\Akses;
 use App\Support\Format;
 use App\Support\Siaga;
@@ -16,9 +16,10 @@ use Illuminate\Validation\Rule;
 
 class LaporanController extends Controller
 {
-    public function __construct(protected SiagaService $siaga)
-    {
-    }
+    public function __construct(
+        protected PeringatanService $peringatan,
+        protected NotifikasiService $notifikasi,
+    ) {}
 
     // Publik: lapor genangan atau saluran tersumbat
     public function store(Request $request): JsonResponse
@@ -42,21 +43,16 @@ class LaporanController extends Controller
             $data['foto'] = $request->file('foto')->store('laporan', 'public');
         }
 
-        // Laporan genangan otomatis kedaluwarsa 6 jam jika tidak diperbarui
-        $data['kedaluwarsa_at'] = $data['jenis'] === 'genangan' ? now()->addHours(6) : null;
+        $data['kedaluwarsa_at'] = $data['jenis'] === 'genangan' ? now()->addHours(Laporan::MASA_BERLAKU_JAM) : null;
         $data['status'] = 'menunggu';
 
         $laporan = Laporan::create($data);
 
-        $rt = Rt::find($laporan->rt_id);
-        $penerima = User::where(function ($q) use ($rt) {
-            $q->where(fn ($q2) => $q2->where('role', 'ketua_rt')->where('rt_id', $rt->id))
-                ->orWhere(fn ($q2) => $q2->where('role', 'ketua_rw')->where('rw_id', $rt->rw_id));
-        })->get();
+        $rt = $laporan->rt;
 
         $jenis = $laporan->jenis === 'genangan' ? 'genangan' : 'saluran tersumbat';
-        $this->siaga->kirimNotifikasi(
-            $penerima,
+        $this->notifikasi->kirim(
+            User::pengurusRt($rt)->get(),
             "Laporan {$jenis} baru",
             "Ada laporan {$jenis} di {$rt->nama} yang perlu diverifikasi.",
             'laporan',
@@ -72,10 +68,15 @@ class LaporanController extends Controller
     // Publik: warga lain mengonfirmasi laporan ("benar, di sini juga")
     public function konfirmasi(Laporan $laporan): JsonResponse
     {
+        if ($laporan->status !== 'terverifikasi' || ! $laporan->masihAktif()) {
+            return response()->json(['message' => 'Laporan ini sudah tidak aktif.'], 409);
+        }
+
         $laporan->increment('jumlah_konfirmasi');
 
-        if ($laporan->jenis === 'genangan') {
-            $laporan->update(['kedaluwarsa_at' => now()->addHours(6)]);
+        // Konfirmasi memperpanjang masa berlaku. Data demo tanpa kedaluwarsa dibiarkan.
+        if ($laporan->kedaluwarsa_at !== null) {
+            $laporan->update(['kedaluwarsa_at' => now()->addHours(Laporan::MASA_BERLAKU_JAM)]);
         }
 
         return response()->json(['jumlahKonfirmasi' => $laporan->fresh()->jumlah_konfirmasi]);
@@ -111,7 +112,7 @@ class LaporanController extends Controller
 
         $baruTerverifikasi = $data['status'] === 'terverifikasi' && $laporan->status !== 'terverifikasi';
 
-        $statusSebelum = $this->siaga->statusRw();
+        $statusSebelum = $this->peringatan->statusRw();
 
         $laporan->update([
             'status' => $data['status'],
@@ -121,8 +122,8 @@ class LaporanController extends Controller
 
         // Laporan satu lorong menjadi peringatan bagi lorong berikutnya
         if ($baruTerverifikasi && $laporan->jenis === 'genangan') {
-            $this->siaga->peringatkanStatusNaik($laporan, $statusSebelum);
-            $this->siaga->peringatkanAreaBerikutnya($laporan);
+            $this->peringatan->peringatkanStatusNaik($laporan, $statusSebelum);
+            $this->peringatan->peringatkanAreaBerikutnya($laporan);
         }
 
         return response()->json(Format::laporan($laporan->fresh(['rt.rw', 'area']), true));

@@ -3,6 +3,7 @@
 // ============================================================
 
 import { api, ApiError } from "./api";
+import type { StatusBanjir } from "./status";
 
 const KUNCI_TOKEN = "siagagenang_token";
 
@@ -70,8 +71,6 @@ export type Petugas = {
   rw: { id: number; nama: string } | null;
   rt: { id: number; nama: string } | null;
 };
-
-export type StatusBanjir = "normal" | "waspada" | "siaga" | "awas";
 
 export type StatusLaporan = "menunggu" | "terverifikasi" | "ditolak" | "diteruskan" | "selesai";
 
@@ -210,20 +209,6 @@ export type Notifikasi = {
 };
 
 // ---------- Label dan warna ----------
-
-export const LABEL_STATUS: Record<StatusBanjir, string> = {
-  normal: "Normal",
-  waspada: "Waspada",
-  siaga: "Siaga",
-  awas: "Awas",
-};
-
-export const WARNA_STATUS: Record<StatusBanjir, string> = {
-  normal: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  waspada: "bg-yellow-50 text-yellow-800 ring-yellow-200",
-  siaga: "bg-orange-50 text-orange-700 ring-orange-200",
-  awas: "bg-red-50 text-red-700 ring-red-200",
-};
 
 export const LABEL_LAPORAN: Record<StatusLaporan, string> = {
   menunggu: "Menunggu verifikasi",

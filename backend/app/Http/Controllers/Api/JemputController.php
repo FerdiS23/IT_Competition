@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\PermintaanJemput;
-use App\Services\SiagaService;
+use App\Services\EvakuasiService;
 use App\Support\Format;
 use App\Support\Siaga;
 use Illuminate\Http\JsonResponse;
@@ -13,9 +13,7 @@ use Illuminate\Validation\Rule;
 
 class JemputController extends Controller
 {
-    public function __construct(protected SiagaService $siaga)
-    {
-    }
+    public function __construct(protected EvakuasiService $evakuasi) {}
 
     // Publik: kirim permintaan jemput, tanpa login
     public function store(Request $request): JsonResponse
@@ -40,7 +38,7 @@ class JemputController extends Controller
             $data['foto'] = $request->file('foto')->store('jemput', 'public');
         }
 
-        $permintaan = $this->siaga->buatPermintaanJemput($data);
+        $permintaan = $this->evakuasi->buatPermintaanJemput($data);
 
         return response()->json([
             'kode' => $permintaan->kode_lacak,
@@ -67,7 +65,7 @@ class JemputController extends Controller
         $aktif = PermintaanJemput::aktif()
             ->with(['rt.rw', 'tim', 'posko', 'area'])
             ->get()
-            ->map(fn ($p) => Format::jemputTugas($p, $this->siaga->skorTotal($p)))
+            ->map(fn ($p) => Format::jemputTugas($p, $this->evakuasi->skorTotal($p)))
             ->sortByDesc('skor')
             ->values();
 
@@ -94,7 +92,7 @@ class JemputController extends Controller
             'catatan' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $hasil = $this->siaga->ubahStatusJemput(
+        $hasil = $this->evakuasi->ubahStatusJemput(
             $permintaanJemput,
             $data['status'],
             $request->user(),
@@ -102,6 +100,6 @@ class JemputController extends Controller
             $data['catatan'] ?? null,
         );
 
-        return response()->json(Format::jemputTugas($hasil, $this->siaga->skorTotal($hasil)));
+        return response()->json(Format::jemputTugas($hasil, $this->evakuasi->skorTotal($hasil)));
     }
 }

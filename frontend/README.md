@@ -1,81 +1,39 @@
-# SiagaGenang · Frontend (Next.js)
+# SiagaGenang: frontend
 
-Sistem siaga banjir berbasis RT/RW untuk peringatan dini dan evakuasi warga rentan.
-Studi kasus: Kelurahan Katimbang, Kecamatan Biringkanaya, Kota Makassar.
+Tampilan warga dan petugas SiagaGenang, dibuat dengan Next.js 16 (App Router), React 19, TypeScript, dan Tailwind CSS 4.
+Penjelasan proyek dan instalasi lengkap ada di [README utama](../README.md).
 
-Versi ini berisi **1 halaman: Beranda publik** (bisa dibuka tanpa login).
-
-## Teknologi
-
-- Next.js 16 (App Router) + React 19 + TypeScript
-- Tailwind CSS 4
-- Ikon: lucide-react
-- Font: Plus Jakarta Sans (paket @fontsource, tidak butuh internet saat build)
-
-## Cara menjalankan
+## Menjalankan
 
 ```bash
 npm install
-npm run dev
+npm run dev      # pengembangan, http://localhost:3000
+npm run build    # build produksi
+npm run start    # menjalankan hasil build
 ```
 
-Buka http://localhost:3000
+Alamat API bawaan adalah `http://localhost:8000/api`. Untuk mengubahnya, isi `NEXT_PUBLIC_API_URL` di `.env.local`.
 
-Build produksi:
+## Halaman
 
-```bash
-npm run build
-npm run start
-```
+| Alamat | Isi |
+|---|---|
+| `/` | Status sekarang, kondisi jalanku, peta, urutan lorong, posko |
+| `/peta` | Peta BTN Kodam III: zona lorong, genangan, posko |
+| `/lapor` | Lapor genangan atau saluran tersumbat |
+| `/jemput`, `/jemput/[kode]` | Minta jemput dan lacak statusnya |
+| `/posko`, `/panduan`, `/kontak` | Posko, panduan per status, kontak darurat |
+| `/admin` | Login petugas; menu mengikuti peran |
 
-## Struktur folder
+## Susunan kode
 
-```
-app/
-  layout.tsx          Font, metadata, bahasa halaman
-  page.tsx            Susunan halaman Beranda
-  globals.css         Warna tema, latar gradasi, animasi peta
-components/
-  Sidebar.tsx         Menu samping (laptop)
-  MobileHeader.tsx    Header atas (HP)
-  MobileNav.tsx       Menu bawah + tombol Jemput (HP)
-  TopBar.tsx          Sapaan + tombol Minta Jemput Evakuasi
-  AlertBanner.tsx     Peringatan status sungai
-  StatCards.tsx       4 kartu ringkasan
-  PosPantauCard.tsx   Daftar pos pantau sungai (dengan tab filter)
-  PetaRingkas.tsx     Peta skematik per RW (lapisan bisa diaktifkan/dimatikan)
-  Capabilities.tsx    4 fitur utama
-  PoskoTable.tsx      Tabel posko (laptop) / kartu posko (HP)
-  JemputCard.tsx      Ajakan minta jemput evakuasi
-  KontakCard.tsx      Kontak penting
-  PanduanSiaga.tsx    Panduan per status (Normal, Waspada, Siaga, Awas)
-  StatusBadge.tsx     Label status berwarna
-lib/
-  data.ts             DATA SIMULASI (diganti API Laravel nanti)
-  status.ts           Konfigurasi warna dan label status
-```
-
-## Sebelum dipublikasikan
-
-1. **Ganti nomor kontak** BPBD Kota Makassar dan Kantor Kelurahan Katimbang di `lib/data.ts`
-   dengan nomor resmi yang sudah diverifikasi. Nomor yang ada sekarang hanya contoh.
-2. Semua angka di `lib/data.ts` adalah **data simulasi**. Label "Data simulasi" di footer
-   jangan dihapus selama data belum berasal dari API.
-
-## Menyambungkan ke API Laravel (tahap berikutnya)
-
-1. Buat file `.env.local`:
-   ```
-   NEXT_PUBLIC_API_URL=http://localhost:8000/api
-   ```
-2. Ganti import data simulasi di setiap komponen dengan data dari API, misalnya
-   `GET /pos-pantau`, `GET /posko`, `GET /ringkasan`, `GET /zona-rw`.
-3. Bentuk JSON dari API disamakan dengan tipe data di `lib/data.ts`
-   (`PosPantau`, `Posko`, `ZonaRW`, `Kontak`) supaya komponen tidak perlu diubah.
-
-## Halaman berikutnya
-
-- Formulir Minta Jemput Evakuasi + halaman status penjemputan
-- Formulir Lapor Genangan
-- Peta Banjir lengkap (Leaflet + OpenStreetMap)
-- Login petugas dan dashboard RT/RW, tim evakuasi, posko, kelurahan
+- `components/DataPublik.tsx`: mengambil data warga dari API setiap 60 detik dan membagikannya ke semua komponen lewat `useDataPublik()`. Bila server mati, data contoh tampil bersama keterangan "Server belum tersambung".
+- `lib/peringatan.ts`: menentukan peringatan untuk satu jalan dari genangan aktif, zona, dan status RW.
+- `lib/api.ts` dan `lib/admin.ts`: pemanggil API untuk warga dan petugas (token Bearer), beserta tipe datanya.
+- `lib/formulir.ts`: aturan isian dan pengolahan kiriman yang dipakai bersama oleh formulir Lapor dan Jemput.
+- `lib/status.ts`: label dan warna status banjir, dipakai halaman warga dan petugas.
+- `lib/data.ts`: data contoh dan daftar kontak. Kontak yang nomornya masih memuat huruf "x" tidak ditampilkan.
+- `lib/kodam.ts`: garis lorong Kotipa dan sungai dari OpenStreetMap. Garis tepi perumahan adalah perkiraan.
+- `components/PetaOSM.tsx`: hanya dimuat di browser karena Leaflet membutuhkan `window`.
+- `components/ikon.tsx`: kumpulan ikon dua nada dari Phosphor Icons (MIT), ditambah dua ikon buatan sendiri.
+- `components/GambarKetinggian.tsx`: gambar tinggi air terhadap tubuh untuk formulir.

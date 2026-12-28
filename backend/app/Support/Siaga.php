@@ -69,6 +69,13 @@ class Siaga
     // Tambahan skor prioritas jemput per zona
     public const SKOR_ZONA = [1 => 6, 2 => 3, 3 => 0];
 
+    // Bobot lain dalam skor prioritas jemput
+    public const SKOR_PER_KONDISI = 3; // tiap kategori rentan
+
+    public const SKOR_AIR_DALAM = 5; // air sedada atau lebih
+
+    public const MENIT_PER_SKOR = 15; // +1 tiap 15 menit menunggu
+
     // Area yang tidak diketahui dianggap Zona 2 supaya warganya tidak tertinggal
     public const ZONA_BAWAAN = 2;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Navigation, Search } from "lucide-react";
+import { Navigation, Search } from "@/components/ikon";
 import type { Posko, StatusPosko } from "@/lib/data";
 import { alamatArah, STATUS_POSKO } from "@/lib/posko";
 import { useDataPublik } from "./DataPublik";

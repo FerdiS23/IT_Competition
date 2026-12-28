@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { RefreshCw } from "lucide-react";
-import { LABEL_STATUS, WARNA_STATUS, type DashboardKelurahan as Data } from "@/lib/admin";
+import { RefreshCw } from "@/components/ikon";
+import type { DashboardKelurahan as Data } from "@/lib/admin";
 import { useData } from "./useData";
 import { STATUS } from "@/lib/status";
 import { BarisStat, GagalMuat, JudulHalaman, Kartu, Lencana, Memuat, Stat, Tombol } from "./ui";
@@ -29,7 +29,7 @@ export default function DashboardKelurahan() {
         <div className="space-y-5">
           <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 pl-8">
             <span className={`absolute inset-y-0 left-0 w-3 ${STATUS[data.statusUtama].bar}`} aria-hidden="true" />
-            <h2 className="text-xl font-bold text-slate-900">Status banjir: {LABEL_STATUS[data.statusUtama]}</h2>
+            <h2 className="text-xl font-bold text-slate-900">Status banjir: {STATUS[data.statusUtama].label}</h2>
             <p className="mt-1 max-w-[70ch] text-sm leading-relaxed text-slate-700">
               {data.statusUtama === "normal"
                 ? "Belum ada genangan terverifikasi. Periksa laporan yang masih menunggu."
@@ -81,7 +81,7 @@ export default function DashboardKelurahan() {
                       <tr key={r.rw} className="border-b border-slate-50 last:border-0">
                         <td className="py-3.5 pr-3 font-semibold text-slate-900">{r.rw}</td>
                         <td className="py-3.5 pr-3">
-                          <Lencana warna={WARNA_STATUS[r.status]}>{LABEL_STATUS[r.status]}</Lencana>
+                          <Lencana warna={STATUS[r.status].badge}>{STATUS[r.status].label}</Lencana>
                         </td>
                         <td className="py-3.5 pr-3 text-right tabular-nums">{r.jumlahKejadian}</td>
                         <td className="py-3.5 pr-3 text-right tabular-nums">{r.rumahTerdampak}</td>

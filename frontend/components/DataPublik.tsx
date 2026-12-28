@@ -5,7 +5,7 @@
 // pengunjung diberi tahu lewat <CatatanSumber />.
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { Info } from "lucide-react";
+import { Info } from "@/components/ikon";
 import { api } from "@/lib/api";
 import * as contoh from "@/lib/data";
 import type { Genangan, Posko, RingkasanData, ZonaRW } from "@/lib/data";
@@ -54,7 +54,7 @@ type RingkasanApi = {
   peringatan: { status: StatusBanjir; judul: string; pesan: string } | null;
 };
 type PoskoApi = Omit<Posko, "jarak" | "status" | "rw"> & { rw: string | null; status: Posko["status"] | "tutup" };
-type LaporanApi = { jenis: string; rw: string | null; area: string | null; ketinggianLabel: string | null; jam: string | null; lat: number | null; lng: number | null };
+type LaporanApi = { id: number; jumlahKonfirmasi: number; jenis: string; rw: string | null; area: string | null; ketinggianLabel: string | null; jam: string | null; lat: number | null; lng: number | null };
 
 async function ambilSemua(): Promise<Data> {
   const [r, zona, posko, laporan, area] = await Promise.all([
@@ -83,6 +83,8 @@ async function ambilSemua(): Promise<Data> {
     GENANGAN: laporan
       .filter((l) => l.jenis === "genangan")
       .map((l) => ({
+        id: l.id,
+        konfirmasi: l.jumlahKonfirmasi,
         area: l.area,
         rw: l.rw ?? "-",
         ketinggian: l.ketinggianLabel ?? "-",

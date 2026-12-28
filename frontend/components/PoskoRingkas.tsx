@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Navigation } from "lucide-react";
+import { Navigation } from "@/components/ikon";
 import { alamatArah, STATUS_POSKO } from "@/lib/posko";
 import { useDataPublik } from "./DataPublik";
 

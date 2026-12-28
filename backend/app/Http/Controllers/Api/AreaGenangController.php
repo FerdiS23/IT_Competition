@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\AreaGenang;
 use App\Models\Laporan;
-use App\Services\SiagaService;
+use App\Services\EvakuasiService;
 use App\Support\AnalisisGenang;
 use App\Support\Format;
 use Illuminate\Http\JsonResponse;
@@ -15,9 +15,7 @@ use Illuminate\Validation\Rule;
 // Zona Genang: urutan area yang kena air duluan
 class AreaGenangController extends Controller
 {
-    public function __construct(protected SiagaService $siaga)
-    {
-    }
+    public function __construct(protected EvakuasiService $evakuasi) {}
 
     // Publik: dipakai di formulir jemput dan halaman peta
     public function index(): JsonResponse
@@ -80,7 +78,7 @@ class AreaGenangController extends Controller
         $areaGenang->update($data);
 
         // Zona berubah: skor permintaan yang masih aktif di area ini ikut diperbarui
-        $this->siaga->hitungUlangSkorArea($areaGenang);
+        $this->evakuasi->hitungUlangSkorArea($areaGenang);
 
         return response()->json(Format::area($areaGenang->fresh()));
     }

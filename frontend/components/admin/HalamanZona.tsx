@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, Droplets, Lightbulb, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Check, Droplets, Lightbulb, Plus, Trash2 } from "@/components/ikon";
 import type { Wilayah } from "@/lib/api";
 import { kirimJson, type AnalisisGenang } from "@/lib/admin";
 import { LABEL_ZONA, MULAI_ZONA, SKOR_ZONA, WARNA_ZONA, type AreaGenang } from "@/lib/zona";

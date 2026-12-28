@@ -7,30 +7,25 @@ use App\Models\Laporan;
 use App\Models\PermintaanJemput;
 use App\Models\Posko;
 use App\Models\Rw;
-use App\Services\SiagaService;
+use App\Services\PeringatanService;
 use App\Support\Format;
 use App\Support\Siaga;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 // Endpoint yang bisa dibuka tanpa login (untuk halaman publik)
 class PublikController extends Controller
 {
-    public function __construct(protected SiagaService $siaga)
-    {
-    }
+    public function __construct(protected PeringatanService $peringatan) {}
 
     // Data ringkasan dan peringatan di Beranda
     public function ringkasan(): JsonResponse
     {
-        $statusRw = $this->siaga->statusRw();
+        $statusRw = $this->peringatan->statusRw();
         $statusUtama = Siaga::tertinggi($statusRw);
 
-        $genangan = Laporan::aktif()
-            ->where('jenis', 'genangan')
-            ->where('status', 'terverifikasi')
-            ->with('area')
-            ->get();
+        $genangan = Laporan::genanganTerverifikasi()->with('area')->get();
 
         $poskoBuka = Posko::where('status', '!=', 'tutup')->get(['kapasitas', 'terisi']);
 
@@ -43,11 +38,12 @@ class PublikController extends Controller
             'sisaKapasitas' => $poskoBuka->sum(fn ($p) => max(0, $p->kapasitas - $p->terisi)),
             'dievakuasi' => (int) PermintaanJemput::where('status', 'berhasil_dievakuasi')->sum('jumlah_orang'),
             'permintaanJemputAktif' => PermintaanJemput::aktif()->count(),
-            'peringatan' => $this->peringatan($genangan, $statusRw, $statusUtama),
+            'peringatan' => $this->isiPeringatan($genangan, $statusRw, $statusUtama),
         ]);
     }
 
-    protected function peringatan($genangan, array $statusRw, string $statusUtama): ?array
+    // Judul dan pesan spanduk peringatan. null jika semua RW Normal.
+    protected function isiPeringatan(Collection $genangan, array $statusRw, string $statusUtama): ?array
     {
         if ($statusUtama === 'normal') {
             return null;
@@ -75,7 +71,7 @@ class PublikController extends Controller
 
     public function zonaRw(): JsonResponse
     {
-        $statusRw = $this->siaga->statusRw();
+        $statusRw = $this->peringatan->statusRw();
 
         return response()->json(
             Rw::orderBy('nama')->get()->map(fn ($rw) => ['rw' => $rw->nama, 'status' => $statusRw[$rw->id] ?? 'normal'])

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Inbox, LoaderCircle, TriangleAlert, X, type LucideIcon } from "lucide-react";
+import { Inbox, LoaderCircle, TriangleAlert, X, type Ikon as TipeIkon } from "@/components/ikon";
 
 // Komponen tampilan yang dipakai bersama di panel petugas
 
@@ -65,7 +65,7 @@ export function Tombol({
   children,
   className = "",
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { varian?: VarianTombol; memuat?: boolean; ikon?: LucideIcon }) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { varian?: VarianTombol; memuat?: boolean; ikon?: TipeIkon }) {
   return (
     <button
       type="button"
@@ -101,10 +101,10 @@ export function GagalMuat({ pesan, coba }: { pesan: string; coba?: () => void })
   );
 }
 
-export function Kosong({ judul, isi, ikon: Ikon = Inbox }: { judul: string; isi?: string; ikon?: LucideIcon }) {
+export function Kosong({ judul, isi, ikon: Ikon = Inbox }: { judul: string; isi?: string; ikon?: TipeIkon }) {
   return (
     <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-      <Ikon className="mx-auto h-8 w-8 text-slate-300" />
+      <Ikon className="mx-auto h-12 w-12 text-slate-500" />
       <p className="mt-3 text-sm font-semibold text-slate-700">{judul}</p>
       {isi && <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">{isi}</p>}
     </div>

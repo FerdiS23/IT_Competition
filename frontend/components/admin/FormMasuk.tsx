@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Eye, EyeOff, LoaderCircle, LogIn, TriangleAlert } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle, LogIn, TriangleAlert } from "@/components/ikon";
 import { api, ApiError } from "@/lib/api";
 import { simpanToken, type Petugas } from "@/lib/admin";
 

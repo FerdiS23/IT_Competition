@@ -1,4 +1,4 @@
-import { Droplets } from "lucide-react";
+import { Droplets } from "@/components/ikon";
 import { LABEL_ZONA, WARNA_ZONA } from "@/lib/zona";
 
 // Label "Zona 1 · Kena duluan" di kartu tugas evakuasi dan warga rentan

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, CircleCheck, Droplets, ImageIcon, MapPin, Phone, RefreshCw, Send, ThumbsUp, Trash2, X } from "lucide-react";
+import { Check, CircleCheck, Droplets, ImageIcon, MapPin, Phone, RefreshCw, Send, ThumbsUp, Trash2, X } from "@/components/ikon";
 import {
   kirimJson,
   LABEL_LAPORAN,
@@ -72,8 +72,8 @@ function KartuLaporan({ l, onUbah }: { l: LaporanPetugas; onUbah: (l: LaporanPet
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`grid h-8 w-8 place-items-center rounded-lg ${l.jenis === "genangan" ? "bg-blue-50 text-blue-600" : "bg-amber-50 text-amber-600"}`}>
-            <IkonJenis className="h-4 w-4" />
+          <span className={`grid h-8 w-8 place-items-center rounded-lg ${l.jenis === "genangan" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-700"}`}>
+            <IkonJenis className="h-5 w-5" />
           </span>
           <h3 className="text-sm font-bold text-slate-900">
             {l.jenis === "genangan" ? `Genangan ${l.ketinggianLabel?.toLowerCase() ?? ""}` : "Saluran tersumbat"}

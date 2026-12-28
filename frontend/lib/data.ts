@@ -132,12 +132,13 @@ POSKO.forEach((p) => {
 });
 
 // Genangan terverifikasi. `area` memakai nama jalan yang sama dengan Zona Genang.
-export type Genangan = { area: string | null; rw: string; ketinggian: string; jam: string | null; posisi: Koordinat | null };
+// id null = data contoh, belum ada di server
+export type Genangan = { id: number | null; konfirmasi: number; area: string | null; rw: string; ketinggian: string; jam: string | null; posisi: Koordinat | null };
 
 export const GENANGAN: Genangan[] = [
-  { area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Selutut", jam: "15.25", posisi: [-5.13395, 119.52765] },
-  { area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Semata kaki", jam: "15.40", posisi: [-5.1335, 119.52786] },
-  { area: "Jl. Kotipa XVI", rw: "RW 06", ketinggian: "Selutut", jam: "15.50", posisi: [-5.1338, 119.52806] },
+  { id: null, konfirmasi: 5, area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Selutut", jam: "15.25", posisi: [-5.13395, 119.52765] },
+  { id: null, konfirmasi: 3, area: "Jl. Kotipa XIV", rw: "RW 06", ketinggian: "Semata kaki", jam: "15.40", posisi: [-5.1335, 119.52786] },
+  { id: null, konfirmasi: 4, area: "Jl. Kotipa XVI", rw: "RW 06", ketinggian: "Selutut", jam: "15.50", posisi: [-5.1338, 119.52806] },
 ];
 
 export const AREA: AreaGenang[] = [

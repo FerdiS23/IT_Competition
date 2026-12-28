@@ -1,4 +1,4 @@
-import { PhoneCall } from "lucide-react";
+import { PhoneCall } from "@/components/ikon";
 import { KONTAK, nomorTelepon } from "@/lib/data";
 
 // Versi ringkas untuk kolom samping formulir. Hanya nomor yang sudah bisa dihubungi.

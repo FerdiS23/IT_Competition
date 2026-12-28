@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Save } from "lucide-react";
+import { Save } from "@/components/ikon";
 import LokasiField from "@/components/LokasiField";
 import type { Wilayah } from "@/lib/api";
 import { kirimJson, type Petugas, type PoskoData } from "@/lib/admin";

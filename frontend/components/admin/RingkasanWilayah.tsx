@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { CircleCheck, TriangleAlert } from "lucide-react";
-import { LABEL_STATUS, WARNA_CEK, type LaporanPetugas, type StatusBanjir, type WargaRentan } from "@/lib/admin";
+import { CircleCheck, TriangleAlert } from "@/components/ikon";
+import { WARNA_CEK, type LaporanPetugas, type WargaRentan } from "@/lib/admin";
+import { STATUS, type StatusBanjir } from "@/lib/status";
 import { usePanel } from "./AdminShell";
 import { useData } from "./useData";
 import { JudulHalaman, Kartu, Lencana, BarisStat, Memuat, Stat } from "./ui";
-
-const URUTAN = { normal: 0, waspada: 1, siaga: 2, awas: 3 } as const;
 
 export default function RingkasanWilayah() {
   const { petugas } = usePanel();
@@ -20,7 +19,7 @@ export default function RingkasanWilayah() {
   const butuhJemput = warga.data?.filter((w) => w.statusCek === "butuh_jemput") ?? [];
   const belumDicek = warga.data?.filter((w) => w.statusCek === "belum") ?? [];
   const status = zona.data?.find((z) => z.rw === petugas.rw?.nama)?.status ?? "normal";
-  const statusSiaga = URUTAN[status] >= URUTAN.siaga;
+  const statusSiaga = STATUS[status].level >= STATUS.siaga.level;
 
   if (laporan.memuat && warga.memuat && !laporan.data && !warga.data) return <Memuat />;
 
@@ -32,7 +31,7 @@ export default function RingkasanWilayah() {
         <div className="mb-5 flex items-start gap-3 rounded-2xl border border-orange-200 bg-orange-50 p-4 text-sm text-orange-900">
           <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" />
           <p>
-            <span className="font-bold">{petugas.rw?.nama ?? "Wilayahmu"} berstatus {LABEL_STATUS[status]}.</span> Cek kondisi warga rentan sekarang dan dahulukan lansia, bayi, ibu hamil, serta penyandang disabilitas.
+            <span className="font-bold">{petugas.rw?.nama ?? "Wilayahmu"} berstatus {STATUS[status].label}.</span> Cek kondisi warga rentan sekarang dan dahulukan lansia, bayi, ibu hamil, serta penyandang disabilitas.
           </p>
         </div>
       )}
@@ -41,7 +40,7 @@ export default function RingkasanWilayah() {
         <Stat label="Laporan menunggu" href="/admin/laporan" nilai={menunggu.length} keterangan="Perlu diverifikasi" sorot={menunggu.length > 0} />
         <Stat label="Warga rentan" href="/admin/warga-rentan" nilai={warga.data?.length ?? "-"} keterangan="Terdaftar di wilayahmu" />
         <Stat label="Belum dicek" href="/admin/warga-rentan" nilai={belumDicek.length} keterangan="Saat status Siaga/Awas" sorot={statusSiaga && belumDicek.length > 0} />
-        <Stat label="Status wilayah" href="/admin/laporan" nilai={LABEL_STATUS[status]} keterangan="Dari laporan terverifikasi" />
+        <Stat label="Status wilayah" href="/admin/laporan" nilai={STATUS[status].label} keterangan="Dari laporan terverifikasi" />
       </BarisStat>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">

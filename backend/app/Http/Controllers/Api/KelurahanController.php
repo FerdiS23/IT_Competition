@@ -11,7 +11,7 @@ use App\Models\Rt;
 use App\Models\Rw;
 use App\Models\User;
 use App\Models\WargaRentan;
-use App\Services\SiagaService;
+use App\Services\PeringatanService;
 use App\Support\Format;
 use App\Support\Siaga;
 use Illuminate\Http\JsonResponse;
@@ -21,9 +21,9 @@ use Illuminate\Validation\Rule;
 // Khusus admin kelurahan
 class KelurahanController extends Controller
 {
-    public function dashboard(SiagaService $siaga): JsonResponse
+    public function dashboard(PeringatanService $peringatan): JsonResponse
     {
-        $statusRw = $siaga->statusRw();
+        $statusRw = $peringatan->statusRw();
         $posko = Posko::all();
         $jemput = PermintaanJemput::selectRaw('status, COUNT(*) as jumlah')->groupBy('status')->pluck('jumlah', 'status');
 
@@ -52,7 +52,7 @@ class KelurahanController extends Controller
                 'berhasilDievakuasi' => (int) ($jemput['berhasil_dievakuasi'] ?? 0),
                 'dibatalkan' => (int) ($jemput['dibatalkan'] ?? 0),
             ],
-            'genanganAktif' => Laporan::aktif()->where('jenis', 'genangan')->where('status', 'terverifikasi')->count(),
+            'genanganAktif' => Laporan::genanganTerverifikasi()->count(),
             'laporanMenunggu' => Laporan::where('status', 'menunggu')->count(),
             'totalPengungsi' => (int) $posko->sum('terisi'),
             'sisaKapasitas' => (int) $posko->where('status', '!=', 'tutup')->sum(fn ($p) => $p->sisaKapasitas()),

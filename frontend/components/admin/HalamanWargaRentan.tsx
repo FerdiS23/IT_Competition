@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CircleCheck, HeartHandshake, LifeBuoy, Phone, Plus, RefreshCw, Tent, Trash2, Users } from "lucide-react";
+import { CircleCheck, HeartHandshake, LifeBuoy, Phone, Plus, RefreshCw, Tent, Trash2, Users } from "@/components/ikon";
 import { KETINGGIAN, KONDISI, type Wilayah } from "@/lib/api";
 import { kirimJson, nomorTelepon, WARNA_CEK, type StatusCek, type WargaRentan } from "@/lib/admin";
 import { usePanel } from "./AdminShell";

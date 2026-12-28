@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LifeBuoy, Map, Megaphone, Phone, PhoneCall, ShieldCheck, Tent } from "lucide-react";
+import { House, LifeBuoy, Map, Megaphone, Phone, PhoneCall, ShieldCheck, Tent } from "@/components/ikon";
 import Logo from "./Logo";
 
 export const MENU = [
@@ -33,7 +33,7 @@ export default function Sidebar() {
         aria-current={menuAktif(pathname, "/jemput") ? "page" : undefined}
         className="mt-8 flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-base font-bold text-white transition-colors hover:bg-brand-600"
       >
-        <LifeBuoy className="h-5 w-5" /> Minta jemput
+        <LifeBuoy isi className="h-6 w-6" /> Minta jemput
       </Link>
 
       <nav className="mt-5 flex-1 space-y-1" aria-label="Menu utama">
@@ -46,7 +46,7 @@ export default function Sidebar() {
               aria-current={aktif ? "page" : undefined}
               className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[15px] transition-colors ${aktif ? "bg-white font-bold text-navy-950" : "font-medium text-slate-200 hover:bg-white/10 hover:text-white"}`}
             >
-              <Icon className="h-5 w-5 shrink-0" /> {label}
+              <Icon isi={aktif} className={`h-6 w-6 shrink-0 ${aktif ? "text-brand-500" : "text-sky-200"}`} /> {label}
             </Link>
           );
         })}

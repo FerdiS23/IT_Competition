@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ClipboardList, Plus, RefreshCw } from "lucide-react";
+import { ClipboardList, Plus, RefreshCw } from "@/components/ikon";
 import { PENYEBAB, type Wilayah } from "@/lib/api";
 import { kirimJson, type Kejadian } from "@/lib/admin";
 import { usePanel } from "./AdminShell";

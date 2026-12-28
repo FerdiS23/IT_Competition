@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DoorClosed, DoorOpen, MapPin, MapPinOff, Minus, PackageOpen, Pencil, Plus, RefreshCw, Save, Tent, Trash2, UserRound } from "lucide-react";
+import { DoorClosed, DoorOpen, MapPin, MapPinOff, Minus, PackageOpen, Pencil, Plus, RefreshCw, Save, Tent, Trash2, UserRound } from "@/components/ikon";
 import { kirimJson, LABEL_POSKO, WARNA_POSKO, type PoskoData, type StatusPosko } from "@/lib/admin";
 import { usePanel } from "./AdminShell";
 import FormPosko from "./FormPosko";

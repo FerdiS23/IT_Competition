@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { LoaderCircle, LocateFixed, MapPin, X } from "lucide-react";
+import { LoaderCircle, LocateFixed, MapPin, X } from "@/components/ikon";
 import type { Koordinat } from "@/lib/peta";
 
 const PilihLokasi = dynamic(() => import("./PilihLokasi"), {

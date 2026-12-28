@@ -25,7 +25,7 @@ class AnalisisGenang
         $kejadian = [];
         $terakhir = null;
         foreach ($laporan as $l) {
-            if ($terakhir === null || $l['waktu'] - $terakhir > self::JEDA_KEJADIAN_JAM * 3600) {
+            if ($terakhir === null || self::JEDA_KEJADIAN_JAM * 3600 < $l['waktu'] - $terakhir) {
                 $kejadian[] = [];
             }
             $kejadian[count($kejadian) - 1][] = $l;

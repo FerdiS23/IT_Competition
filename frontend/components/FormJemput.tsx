@@ -2,26 +2,38 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LifeBuoy, LoaderCircle, Minus, Plus, Send, TriangleAlert } from "lucide-react";
+import { Baby, FirstAid, IbuHamil, Lansia, LifeBuoy, LoaderCircle, Minus, Plus, Send, TriangleAlert, Wheelchair } from "@/components/ikon";
 import LokasiField from "./LokasiField";
 import PilihJalan from "./PilihJalan";
 import { Bagian, PesanGalat, PilihKetinggian, UnggahFoto, kelasInput } from "./FormBagian";
-import { useWilayah } from "./useWilayah";
-import { useAreaGenang } from "./useAreaGenang";
+import { useAreaGenang, useWilayah } from "./useAmbil";
 import { api, ApiError, KETINGGIAN, KONDISI, type JemputTerkirim } from "@/lib/api";
+import { fotoTerlaluBesar, galatDariServer, nomorHpSesuai, PESAN_BELUM_LENGKAP, PESAN_FOTO_BESAR, susunKiriman } from "@/lib/formulir";
 import type { Koordinat } from "@/lib/peta";
 
 type Galat = Partial<Record<"nama" | "hp" | "alamat" | "jumlah" | "ketinggian" | "foto", string>>;
 
+// Nama isian di Laravel => nama isian di formulir ini
+const ISIAN_SERVER = {
+  nama_pelapor: "nama",
+  no_hp: "hp",
+  alamat_patokan: "alamat",
+  jumlah_orang: "jumlah",
+  ketinggian_air: "ketinggian",
+  foto: "foto",
+} as const;
+
+const IKON_KONDISI = { lansia: Lansia, bayi_balita: Baby, ibu_hamil: IbuHamil, disabilitas: Wheelchair, sakit: FirstAid };
+
 export default function FormJemput() {
   const router = useRouter();
-  const { wilayah, gagal: wilayahGagal } = useWilayah();
+  const { daftar: wilayah, gagal: wilayahGagal } = useWilayah();
 
   const [posisi, setPosisi] = useState<Koordinat | null>(null);
   const [alamat, setAlamat] = useState("");
   const [rwId, setRwId] = useState("");
   const [rtId, setRtId] = useState("");
-  const { area } = useAreaGenang();
+  const { daftar: area } = useAreaGenang();
   const [areaId, setAreaId] = useState("");
   const [untukOrangLain, setUntukOrangLain] = useState(false);
   const [jumlah, setJumlah] = useState(1);
@@ -47,8 +59,8 @@ export default function FormJemput() {
     if (jumlah < 1 || jumlah > 50) g.jumlah = "Jumlah orang antara 1 sampai 50.";
     if (!ketinggian) g.ketinggian = "Pilih perkiraan ketinggian air.";
     if (!nama.trim()) g.nama = "Tulis nama pelapor.";
-    if (!/^[0-9+\-\s]{8,20}$/.test(hp.trim())) g.hp = "Tulis nomor HP yang aktif (minimal 8 angka).";
-    if (foto && foto.size > 4 * 1024 * 1024) g.foto = "Ukuran foto maksimal 4 MB.";
+    if (!nomorHpSesuai(hp)) g.hp = "Tulis nomor HP yang aktif (minimal 8 angka).";
+    if (fotoTerlaluBesar(foto)) g.foto = PESAN_FOTO_BESAR;
     return g;
   };
 
@@ -68,47 +80,32 @@ export default function FormJemput() {
     const g = periksa();
     setGalat(g);
     if (Object.keys(g).length > 0) {
-      setPesanKirim("Masih ada isian yang perlu dilengkapi.");
+      setPesanKirim(PESAN_BELUM_LENGKAP);
       return;
     }
 
-    const data = new FormData();
-    data.append("nama_pelapor", nama.trim());
-    data.append("no_hp", hp.trim());
-    data.append("untuk_orang_lain", untukOrangLain ? "1" : "0");
-    data.append("alamat_patokan", alamat.trim());
-    data.append("jumlah_orang", String(jumlah));
-    data.append("ketinggian_air", ketinggian);
+    const data = susunKiriman(
+      {
+        nama_pelapor: nama,
+        no_hp: hp,
+        untuk_orang_lain: untukOrangLain ? "1" : "0",
+        alamat_patokan: alamat,
+        jumlah_orang: String(jumlah),
+        ketinggian_air: ketinggian,
+        rt_id: rtId,
+        area_id: areaId,
+        foto,
+      },
+      posisi,
+    );
     kondisi.forEach((k) => data.append("kondisi[]", k));
-    if (posisi) {
-      data.append("lat", String(posisi[0]));
-      data.append("lng", String(posisi[1]));
-    }
-    if (rtId) data.append("rt_id", rtId);
-    if (areaId) data.append("area_id", areaId);
-    if (foto) data.append("foto", foto);
 
     setMengirim(true);
     try {
       const hasil = await api<JemputTerkirim>("/jemput", { method: "POST", body: data });
       router.push(`/jemput/${hasil.kode}?baru=1`);
     } catch (err) {
-      if (err instanceof ApiError && err.errors) {
-        // Tampilkan pesan dari Laravel di bawah isian yang bersangkutan
-        const peta: Record<string, keyof Galat> = {
-          nama_pelapor: "nama",
-          no_hp: "hp",
-          alamat_patokan: "alamat",
-          jumlah_orang: "jumlah",
-          ketinggian_air: "ketinggian",
-          foto: "foto",
-        };
-        const dariServer: Galat = {};
-        for (const [kunci, pesan] of Object.entries(err.errors)) {
-          if (peta[kunci]) dariServer[peta[kunci]] = pesan[0];
-        }
-        setGalat(dariServer);
-      }
+      setGalat(galatDariServer(err, ISIAN_SERVER) ?? {});
       setPesanKirim(err instanceof ApiError ? err.message : "Terjadi kesalahan. Coba lagi.");
       setMengirim(false);
     }
@@ -210,19 +207,21 @@ export default function FormJemput() {
         <PesanGalat id="galat-jumlah" pesan={galat.jumlah} />
 
         <p className="mt-4 text-sm font-semibold text-slate-800">Ada kondisi khusus? <span className="font-normal text-slate-500">(boleh lebih dari satu)</span></p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {KONDISI.map((k) => {
             const dipilih = kondisi.includes(k.id);
+            const Ikon = IKON_KONDISI[k.id];
             return (
               <button
                 key={k.id}
                 type="button"
                 aria-pressed={dipilih}
                 onClick={() => ubahKondisi(k.id)}
-                className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition ${
-                  dipilih ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                className={`flex min-h-[56px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm font-semibold leading-tight transition ${
+                  dipilih ? "border-blue-600 bg-blue-50 text-blue-700 ring-1 ring-blue-600" : "border-slate-300 text-slate-700 hover:bg-slate-50"
                 }`}
               >
+                <Ikon className="h-8 w-8 shrink-0" />
                 {k.label}
               </button>
             );
@@ -275,7 +274,7 @@ export default function FormJemput() {
         disabled={mengirim}
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-4 text-lg font-bold text-white transition hover:bg-brand-600 disabled:opacity-70"
       >
-        {mengirim ? <LoaderCircle className="h-5 w-5 animate-spin" /> : <LifeBuoy className="h-5 w-5" />}
+        {mengirim ? <LoaderCircle className="h-5 w-5 animate-spin" /> : <LifeBuoy isi className="h-6 w-6" />}
         {mengirim ? "Mengirim permintaan..." : "Kirim Permintaan Jemput"}
         {!mengirim && <Send className="h-4 w-4" />}
       </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, ChevronDown, MapPin, Search, X } from "lucide-react";
+import { Check, ChevronDown, MapPin, Search, X } from "@/components/ikon";
 import { LABEL_ZONA, WARNA_ZONA, type AreaGenang } from "@/lib/zona";
 
 type Props = {

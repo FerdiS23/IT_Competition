@@ -7,11 +7,11 @@ import {
   Megaphone,
   Tent,
   UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+  type Ikon as TipeIkon,
+} from "@/components/ikon";
 import type { Peran } from "@/lib/admin";
 
-export type MenuAdmin = { label: string; href: string; ikon: LucideIcon; peran: Peran[] };
+export type MenuAdmin = { label: string; href: string; ikon: TipeIkon; peran: Peran[] };
 
 const RT_RW_ADMIN: Peran[] = ["ketua_rt", "ketua_rw", "admin_kelurahan"];
 

@@ -2,18 +2,21 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CircleCheck, LoaderCircle, MapPin, Megaphone, Send, Trash2, TriangleAlert, Waves } from "lucide-react";
+import { CircleCheck, LoaderCircle, MapPin, Megaphone, Send, Trash2, TriangleAlert, Waves } from "@/components/ikon";
 import CeritaKondisi from "./CeritaKondisi";
 import LokasiField from "./LokasiField";
 import PilihJalan from "./PilihJalan";
 import { Bagian, PesanGalat, PilihKetinggian, UnggahFoto, kelasInput } from "./FormBagian";
-import { useWilayah } from "./useWilayah";
-import { useAreaGenang } from "./useAreaGenang";
+import { useAreaGenang, useWilayah } from "./useAmbil";
 import { api, ApiError, KETINGGIAN, PENYEBAB, type LaporanTerkirim } from "@/lib/api";
+import { fotoTerlaluBesar, galatDariServer, nomorHpSesuai, PESAN_BELUM_LENGKAP, PESAN_FOTO_BESAR, susunKiriman } from "@/lib/formulir";
 import type { Koordinat } from "@/lib/peta";
 
 type Jenis = "genangan" | "saluran";
 type Galat = Partial<Record<"rt" | "ketinggian" | "deskripsi" | "foto" | "hp", string>>;
+
+// Nama isian di Laravel => nama isian di formulir ini
+const ISIAN_SERVER = { rt_id: "rt", ketinggian: "ketinggian", deskripsi: "deskripsi", foto: "foto", no_hp: "hp" } as const;
 
 const JENIS: { id: Jenis; judul: string; isi: string; ikon: typeof Waves }[] = [
   { id: "genangan", judul: "Genangan air", isi: "Air menggenang di jalan, lorong, atau rumah.", ikon: Waves },
@@ -21,12 +24,12 @@ const JENIS: { id: Jenis; judul: string; isi: string; ikon: typeof Waves }[] = [
 ];
 
 export default function FormLapor() {
-  const { wilayah, gagal: wilayahGagal } = useWilayah();
+  const { daftar: wilayah, gagal: wilayahGagal } = useWilayah();
 
   const [jenis, setJenis] = useState<Jenis>("genangan");
   const [rwId, setRwId] = useState("");
   const [rtId, setRtId] = useState("");
-  const { area } = useAreaGenang();
+  const { daftar: area } = useAreaGenang();
   const [areaId, setAreaId] = useState("");
   const [posisi, setPosisi] = useState<Koordinat | null>(null);
   const [ketinggian, setKetinggian] = useState("");
@@ -50,8 +53,8 @@ export default function FormLapor() {
     if (jenis === "genangan" && !ketinggian) g.ketinggian = "Pilih perkiraan ketinggian genangan.";
     if (deskripsi.length > 500) g.deskripsi = "Keterangan maksimal 500 karakter.";
     if (jenis === "genangan" && !foto) g.foto = "Lampirkan foto genangan supaya petugas bisa memvalidasi laporanmu.";
-    if (foto && foto.size > 4 * 1024 * 1024) g.foto = "Ukuran foto maksimal 4 MB.";
-    if (hp.trim() && !/^[0-9+\-\s]{8,20}$/.test(hp.trim())) g.hp = "Nomor HP belum sesuai (minimal 8 angka).";
+    if (fotoTerlaluBesar(foto)) g.foto = PESAN_FOTO_BESAR;
+    if (hp.trim() && !nomorHpSesuai(hp)) g.hp = "Nomor HP belum sesuai (minimal 8 angka).";
     return g;
   };
 
@@ -83,24 +86,24 @@ export default function FormLapor() {
     const g = periksa();
     setGalat(g);
     if (Object.keys(g).length > 0) {
-      setPesanKirim("Masih ada isian yang perlu dilengkapi.");
+      setPesanKirim(PESAN_BELUM_LENGKAP);
       return;
     }
 
-    const data = new FormData();
-    data.append("jenis", jenis);
-    data.append("rt_id", rtId);
-    if (areaId) data.append("area_id", areaId);
-    if (jenis === "genangan") data.append("ketinggian", ketinggian);
-    if (penyebab) data.append("penyebab", penyebab);
-    if (posisi) {
-      data.append("lat", String(posisi[0]));
-      data.append("lng", String(posisi[1]));
-    }
-    if (deskripsi.trim()) data.append("deskripsi", deskripsi.trim());
-    if (nama.trim()) data.append("nama_pelapor", nama.trim());
-    if (hp.trim()) data.append("no_hp", hp.trim());
-    if (foto) data.append("foto", foto);
+    const data = susunKiriman(
+      {
+        jenis,
+        rt_id: rtId,
+        area_id: areaId,
+        ketinggian: jenis === "genangan" ? ketinggian : "",
+        penyebab,
+        deskripsi,
+        nama_pelapor: nama,
+        no_hp: hp,
+        foto,
+      },
+      posisi,
+    );
 
     setMengirim(true);
     try {
@@ -108,14 +111,7 @@ export default function FormLapor() {
       setTerkirim(hasil.pesan);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      if (err instanceof ApiError && err.errors) {
-        const peta: Record<string, keyof Galat> = { rt_id: "rt", ketinggian: "ketinggian", deskripsi: "deskripsi", foto: "foto", no_hp: "hp" };
-        const dariServer: Galat = {};
-        for (const [kunci, pesan] of Object.entries(err.errors)) {
-          if (peta[kunci]) dariServer[peta[kunci]] = pesan[0];
-        }
-        setGalat(dariServer);
-      }
+      setGalat(galatDariServer(err, ISIAN_SERVER) ?? {});
       setPesanKirim(err instanceof ApiError ? err.message : "Terjadi kesalahan. Coba lagi.");
     } finally {
       setMengirim(false);
@@ -169,9 +165,7 @@ export default function FormLapor() {
                   dipilih ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600" : "border-slate-200 hover:bg-slate-50"
                 }`}
               >
-                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${dipilih ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-500"}`}>
-                  <Ikon className="h-5 w-5" />
-                </span>
+                <Ikon className={`h-10 w-10 shrink-0 ${dipilih ? "text-blue-700" : "text-slate-600"}`} />
                 <span>
                   <span className="block text-sm font-bold text-slate-900">{j.judul}</span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{j.isi}</span>

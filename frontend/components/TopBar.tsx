@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LifeBuoy } from "lucide-react";
+import { LifeBuoy } from "@/components/ikon";
 import { WILAYAH } from "@/lib/data";
 import { STATUS, URUTAN_STATUS } from "@/lib/status";
 import { useDataPublik } from "./DataPublik";
@@ -58,7 +58,7 @@ export default function TopBar() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/jemput" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 text-base font-bold text-white transition-colors hover:bg-brand-600">
-              <LifeBuoy className="h-5 w-5" /> Minta jemput
+              <LifeBuoy isi className="h-6 w-6" /> Minta jemput
             </Link>
             <Link href="/panduan" className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-white px-5 text-base font-bold text-navy-900 transition-colors hover:bg-slate-100">
               Yang harus dilakukan

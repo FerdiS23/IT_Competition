@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,6 +35,20 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Ketua RT setempat beserta ketua RW yang membawahinya
+    public function scopePengurusRt(Builder $query, Rt $rt): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->where(fn (Builder $k) => $k->where('role', 'ketua_rt')->where('rt_id', $rt->id))
+            ->orWhere(fn (Builder $k) => $k->where('role', 'ketua_rw')->where('rw_id', $rt->rw_id)));
+    }
+
+    // Semua ketua RT dan ketua RW di satu RW
+    public function scopePengurusRw(Builder $query, int $rwId): Builder
+    {
+        return $query->whereIn('role', ['ketua_rt', 'ketua_rw'])->where('rw_id', $rwId);
     }
 
     public function rw(): BelongsTo

@@ -1,23 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { AddressBook, Backpack, BatteryCharging, Broadcast, Broom, HeartHandshake, LifeBuoy, Lightning, Stairs, Tent, Waves, type Ikon } from "@/components/ikon";
 import { STATUS, URUTAN_STATUS, type StatusBanjir } from "@/lib/status";
 import { useDataPublik } from "./DataPublik";
 
-const PANDUAN: Record<StatusBanjir, string[]> = {
-  normal: ["Pantau informasi dari RT/RW", "Bersihkan saluran air di sekitar rumah", "Simpan nomor kontak penting"],
-  waspada: ["Siapkan tas siaga: dokumen, obat, senter, pakaian", "Isi daya HP dan power bank", "Pindahkan barang berharga ke tempat tinggi"],
-  siaga: ["Dahulukan lansia, anak, ibu hamil, dan penyandang disabilitas", "Matikan listrik dari MCB jika aman dilakukan", "Cek posko terdekat yang masih punya tempat"],
-  awas: ["Segera menuju posko terdekat", "Jika terjebak, minta jemput evakuasi", "Jauhi arus air dan kabel listrik"],
+const PANDUAN: Record<StatusBanjir, { ikon: Ikon; teks: string }[]> = {
+  normal: [{ ikon: Broadcast, teks: "Pantau informasi dari RT/RW" }, { ikon: Broom, teks: "Bersihkan saluran air di sekitar rumah" }, { ikon: AddressBook, teks: "Simpan nomor kontak penting" }],
+  waspada: [{ ikon: Backpack, teks: "Siapkan tas siaga: dokumen, obat, senter, pakaian" }, { ikon: BatteryCharging, teks: "Isi daya HP dan power bank" }, { ikon: Stairs, teks: "Pindahkan barang berharga ke tempat tinggi" }],
+  siaga: [{ ikon: HeartHandshake, teks: "Dahulukan lansia, anak, ibu hamil, dan penyandang disabilitas" }, { ikon: Lightning, teks: "Matikan listrik dari MCB jika aman dilakukan" }, { ikon: Tent, teks: "Cek posko terdekat yang masih punya tempat" }],
+  awas: [{ ikon: Tent, teks: "Segera menuju posko terdekat" }, { ikon: LifeBuoy, teks: "Jika terjebak, minta jemput evakuasi" }, { ikon: Waves, teks: "Jauhi arus air dan kabel listrik" }],
 };
 
 function Langkah({ status }: { status: StatusBanjir }) {
   return (
     <ul className="space-y-3">
-      {PANDUAN[status].map((t) => (
-        <li key={t} className="flex items-start gap-3 text-base leading-snug text-slate-800">
-          <Check className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" /> {t}
+      {PANDUAN[status].map(({ ikon: Gambar, teks }) => (
+        <li key={teks} className="flex items-center gap-3 text-base leading-snug text-slate-800">
+          <Gambar className="h-8 w-8 shrink-0 text-blue-700" /> {teks}
         </li>
       ))}
     </ul>

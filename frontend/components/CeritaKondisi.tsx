@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, LifeBuoy, Plus } from "lucide-react";
+import { Check, LifeBuoy, Plus } from "@/components/ikon";
 import { PesanGalat, kelasInput } from "./FormBagian";
 
 const MAKS = 500;

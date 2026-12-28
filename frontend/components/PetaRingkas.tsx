@@ -10,9 +10,11 @@ import {
   Tent,
   X,
   MapPin,
-} from "lucide-react";
+} from "@/components/ikon";
 import { HEX_ZONA } from "@/lib/zona";
+import type { Genangan } from "@/lib/data";
 import { useDataPublik } from "./DataPublik";
+import TombolKonfirmasi from "./TombolKonfirmasi";
 
 // Leaflet membaca `window` saat diimpor, jadi peta hanya dirender di browser
 const PetaOSM = dynamic(() => import("./PetaOSM"), {
@@ -44,6 +46,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
     keterangan: string;
     status?: string;
     warna?: string;
+    genangan?: Genangan;
   } | null>(null);
 
   const { AREA, GENANGAN } = useDataPublik();
@@ -53,9 +56,10 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
     judul: string,
     keterangan: string,
     status?: string,
-    warna?: string
+    warna?: string,
+    genangan?: Genangan
   ) => {
-    setDetail({ judul, keterangan, status, warna });
+    setDetail({ judul, keterangan, status, warna, genangan });
   };
 
   return (
@@ -86,7 +90,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
               aktif[id] ? "border-navy-900 bg-white text-slate-900" : "border-slate-300 bg-white text-slate-600"
             }`}
           >
-            <span className={`grid h-4 w-4 place-items-center rounded ${aktif[id] ? "bg-navy-900 text-white" : "border border-slate-400"}`}>{aktif[id] && <Check className="h-3 w-3" strokeWidth={3} />}</span>
+            <span className={`grid h-4 w-4 place-items-center rounded ${aktif[id] ? "bg-navy-900 text-white" : "border border-slate-400"}`}>{aktif[id] && <Check className="h-3 w-3" />}</span>
             {label}
           </button>
         ))}
@@ -113,7 +117,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-bold text-slate-900">
+              <p className="text-sm font-bold text-slate-900">
                 {detail.judul}
               </p>
               {detail.status && (
@@ -128,9 +132,10 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">
               {detail.keterangan}
             </p>
+            {detail.genangan && <TombolKonfirmasi key={detail.genangan.id} genangan={detail.genangan} />}
           </div>
           <button
             type="button"
@@ -154,8 +159,8 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
             <span className="h-1.5 w-5 rounded-full" style={{ backgroundColor: k.garis }} /> {k.label}
           </li>
         ))}
-        <li className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-red-600" /> Genangan</li>
-        <li className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-orange-500" /> Posko</li>
+        <li className="inline-flex items-center gap-2"><Droplets isi className="h-5 w-5 text-red-600" /> Genangan</li>
+        <li className="inline-flex items-center gap-2"><Tent isi className="h-5 w-5 text-brand-500" /> Posko</li>
       </ul>
 
       {lengkap && (

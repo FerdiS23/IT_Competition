@@ -12,6 +12,9 @@ class Laporan extends Model
 
     protected $guarded = ['id'];
 
+    // Laporan genangan otomatis kedaluwarsa jika tidak dikonfirmasi lagi
+    public const MASA_BERLAKU_JAM = 6;
+
     protected function casts(): array
     {
         return [
@@ -28,6 +31,23 @@ class Laporan extends Model
         return $query->where(function (Builder $q) {
             $q->whereNull('kedaluwarsa_at')->orWhere('kedaluwarsa_at', '>', now());
         });
+    }
+
+    // Genangan yang sudah diverifikasi dan masih berlaku: dasar status wilayah dan peringatan
+    public function scopeGenanganTerverifikasi(Builder $query): Builder
+    {
+        return $query->aktif()->where('jenis', 'genangan')->where('status', 'terverifikasi');
+    }
+
+    public function masihAktif(): bool
+    {
+        return $this->kedaluwarsa_at === null || $this->kedaluwarsa_at->isFuture();
+    }
+
+    // RW lokasi genangan. Area lebih tepat daripada RT pelapor, jadi didahulukan.
+    public function rwId(): ?int
+    {
+        return $this->area?->rw_id ?? $this->rt?->rw_id;
     }
 
     public function rt(): BelongsTo

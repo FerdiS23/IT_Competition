@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Megaphone } from "lucide-react";
+import { Megaphone } from "@/components/ikon";
 import TopBar from "@/components/TopBar";
 import StatCards from "@/components/StatCards";
 import PetaRingkas from "@/components/PetaRingkas";
@@ -28,7 +28,7 @@ export default function Beranda() {
             <h2 className="text-xl font-bold text-slate-900">Lorongmu tergenang?</h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">Kirim foto dan ceritakan kondisinya. Setelah diverifikasi RT, warga di lorong berikutnya ikut diperingatkan.</p>
             <Link href="/lapor" className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-navy-900 px-5 text-base font-bold text-white transition-colors hover:bg-navy-800">
-              <Megaphone className="h-5 w-5" /> Lapor genangan
+              <Megaphone isi className="h-6 w-6" /> Lapor genangan
             </Link>
           </section>
         </div>

@@ -12,7 +12,7 @@ use App\Models\Rt;
 use App\Models\Rw;
 use App\Models\User;
 use App\Models\WargaRentan;
-use App\Services\SiagaService;
+use App\Services\EvakuasiService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $siaga = app(SiagaService::class);
+        $layananEvakuasi = app(EvakuasiService::class);
         $sekarang = Carbon::now();
 
         // Koordinat di bawah berada di dalam batas Kelurahan Katimbang (OpenStreetMap)
@@ -205,10 +205,10 @@ class DatabaseSeeder extends Seeder
         // ------------------------------------------------------------
         // 6. Permintaan jemput evakuasi
         // ------------------------------------------------------------
-        $buatJemput = function (array $data, array $riwayat) use ($siaga) {
+        $buatJemput = function (array $data, array $riwayat) use ($layananEvakuasi) {
             $kondisi = $data['kondisi'] ?? [];
             $zona = isset($data['area_id']) ? AreaGenang::find($data['area_id'])?->zona : null;
-            $data['skor_dasar'] = $siaga->hitungSkorDasar($kondisi, $data['jumlah_orang'], $data['ketinggian_air'], $zona);
+            $data['skor_dasar'] = $layananEvakuasi->hitungSkorDasar($kondisi, $data['jumlah_orang'], $data['ketinggian_air'], $zona);
             $p = PermintaanJemput::create($data);
             foreach ($riwayat as [$status, $waktu, $userId, $catatan]) {
                 $p->riwayat()->create(['status' => $status, 'user_id' => $userId, 'catatan' => $catatan,

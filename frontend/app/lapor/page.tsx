@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LifeBuoy } from "lucide-react";
+import { LifeBuoy } from "@/components/ikon";
 import PageHeader from "@/components/PageHeader";
 import FormLapor from "@/components/FormLapor";
 
@@ -45,7 +45,7 @@ export default function Halaman() {
               Formulir ini untuk laporan lingkungan. Jika ada warga yang tidak bisa keluar rumah, gunakan Jemput Evakuasi agar tim langsung bergerak.
             </p>
             <Link href="/jemput" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-600">
-              <LifeBuoy className="h-4 w-4" /> Minta jemput
+              <LifeBuoy isi className="h-6 w-6" /> Minta jemput
             </Link>
           </section>
         </aside>

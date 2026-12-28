@@ -36,14 +36,13 @@ Route::middleware(ForceJsonResponse::class)->group(function () {
     Route::get('/laporan', [PublikController::class, 'laporan']);
     Route::get('/jemput/{kode}', [JemputController::class, 'lacak']);
 
-    // Dibatasi 10 kiriman per menit per perangkat untuk mencegah spam
-    Route::middleware('throttle:10,1')->group(function () {
-        Route::post('/jemput', [JemputController::class, 'store']);
-        Route::post('/laporan', [LaporanController::class, 'store']);
-        Route::post('/laporan/{laporan}/konfirmasi', [LaporanController::class, 'konfirmasi']);
-    });
-
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    // Batas per menit untuk tiap perangkat, mencegah spam dan tebak kata sandi.
+    // Nama di akhir memisahkan hitungannya: banyaknya konfirmasi tidak boleh
+    // menghalangi permintaan jemput atau login petugas.
+    Route::post('/jemput', [JemputController::class, 'store'])->middleware('throttle:10,1,jemput');
+    Route::post('/laporan', [LaporanController::class, 'store'])->middleware('throttle:10,1,laporan');
+    Route::post('/laporan/{laporan}/konfirmasi', [LaporanController::class, 'konfirmasi'])->middleware('throttle:10,1,konfirmasi');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login');
 
     // ---------------------------------------------------------------
     // Petugas (wajib login)
@@ -61,7 +60,6 @@ Route::middleware(ForceJsonResponse::class)->group(function () {
         Route::middleware(EnsureRole::class.':ketua_rt,ketua_rw,admin_kelurahan')->group(function () {
             Route::get('/rt/laporan', [LaporanController::class, 'indexPetugas']);
             Route::patch('/laporan/{laporan}/verifikasi', [LaporanController::class, 'verifikasi']);
-
 
             Route::get('/warga-rentan', [WargaRentanController::class, 'index']);
             Route::post('/warga-rentan', [WargaRentanController::class, 'store']);

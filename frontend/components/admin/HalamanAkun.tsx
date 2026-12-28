@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Plus, RefreshCw, Trash2, UsersRound } from "lucide-react";
+import { Phone, Plus, RefreshCw, Trash2, UsersRound } from "@/components/ikon";
 import type { Wilayah } from "@/lib/api";
 import { kirimJson, nomorTelepon, type Peran, type Petugas } from "@/lib/admin";
 import { usePanel } from "./AdminShell";

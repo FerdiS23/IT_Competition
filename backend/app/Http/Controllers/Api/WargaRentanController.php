@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\WargaRentan;
-use App\Services\SiagaService;
+use App\Services\EvakuasiService;
 use App\Support\Akses;
 use App\Support\Format;
 use App\Support\Siaga;
@@ -14,9 +14,7 @@ use Illuminate\Validation\Rule;
 
 class WargaRentanController extends Controller
 {
-    public function __construct(protected SiagaService $siaga)
-    {
-    }
+    public function __construct(protected EvakuasiService $evakuasi) {}
 
     protected function aturan(bool $wajib = true): array
     {
@@ -100,7 +98,7 @@ class WargaRentanController extends Controller
             'ketinggian_air' => ['nullable', Rule::in(array_keys(Siaga::KETINGGIAN))],
         ]);
 
-        [$warga, $permintaan] = $this->siaga->cekWargaRentan(
+        [$warga, $permintaan] = $this->evakuasi->cekWargaRentan(
             $wargaRentan,
             $data['status'],
             $request->user(),

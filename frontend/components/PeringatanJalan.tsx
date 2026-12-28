@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CircleCheck, Eye, LifeBuoy, Share2, Tent, TriangleAlert } from "lucide-react";
+import { CircleCheck, Eye, LifeBuoy, Tent, TriangleAlert, WhatsApp } from "@/components/ikon";
 import { hitungPeringatan } from "@/lib/peringatan";
 import { LABEL_ZONA } from "@/lib/zona";
 import { useDataPublik } from "./DataPublik";
 import PilihJalan from "./PilihJalan";
+import TombolKonfirmasi from "./TombolKonfirmasi";
 
 const KUNCI = "siagagenang_jalanku";
 
 const GAYA = {
-  tergenang: { kotak: "border-red-300 bg-red-50 text-red-900", ikon: TriangleAlert },
-  bersiap: { kotak: "border-orange-300 bg-orange-50 text-orange-900", ikon: TriangleAlert },
+  tergenang: { kotak: "border-red-300 bg-red-50 text-red-900", ikon: TriangleAlert, WhatsApp },
+  bersiap: { kotak: "border-orange-300 bg-orange-50 text-orange-900", ikon: TriangleAlert, WhatsApp },
   pantau: { kotak: "border-blue-200 bg-blue-50 text-blue-900", ikon: Eye },
   aman: { kotak: "border-emerald-200 bg-emerald-50 text-emerald-900", ikon: CircleCheck },
 };
@@ -41,6 +42,7 @@ export default function PeringatanJalan({ tegak = false }: { tegak?: boolean }) 
 
   const jalan = AREA.find((a) => a.nama === nama);
   const tergenang = new Set(GENANGAN.flatMap((g) => (g.area ? [g.area] : [])));
+  const genangan = GENANGAN.find((g) => g.area === jalan?.nama);
   const status = ZONA_RW.find((z) => z.rw === jalan?.rw)?.status ?? STATUS_UTAMA;
   const p = jalan ? hitungPeringatan(jalan, AREA, GENANGAN, status) : null;
   const gaya = p ? GAYA[p.tingkat] : null;
@@ -73,7 +75,7 @@ export default function PeringatanJalan({ tegak = false }: { tegak?: boolean }) 
             <div className="mt-4 flex flex-wrap gap-2">
               {p.tingkat === "tergenang" && (
                 <Link href="/jemput" className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700">
-                  <LifeBuoy className="h-4 w-4" /> Minta jemput
+                  <LifeBuoy isi className="h-6 w-6" /> Minta jemput
                 </Link>
               )}
               {(p.tingkat === "tergenang" || p.tingkat === "bersiap") && (
@@ -82,9 +84,10 @@ export default function PeringatanJalan({ tegak = false }: { tegak?: boolean }) 
                 </Link>
               )}
               <button type="button" onClick={bagikan} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 ring-1 ring-emerald-300 hover:bg-emerald-50">
-                <Share2 className="h-4 w-4" /> Bagikan ke WhatsApp
+                <WhatsApp className="h-5 w-5 text-emerald-600" /> Bagikan ke WhatsApp
               </button>
             </div>
+            {genangan && <TombolKonfirmasi key={genangan.id} genangan={genangan} />}
           </div>
         ) : null}
       </div>

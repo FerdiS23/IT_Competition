@@ -14,17 +14,17 @@ import {
   MapPin,
   RefreshCw,
   Tent,
-  Truck,
+  Boat,
   TriangleAlert,
   Users,
-} from "lucide-react";
+} from "@/components/ikon";
 import { api, ApiError, type StatusJemput } from "@/lib/api";
 
 const INTERVAL_PERBARUI = 20_000; // 20 detik
 
 const TAHAP = [
   { status: "diterima", label: "Diterima", ikon: Check },
-  { status: "menuju_lokasi", label: "Tim menuju lokasi", ikon: Truck },
+  { status: "menuju_lokasi", label: "Tim menuju lokasi", ikon: Boat },
   { status: "berhasil_dievakuasi", label: "Berhasil dievakuasi", ikon: Tent },
 ] as const;
 

@@ -34,6 +34,11 @@ class PermintaanJemput extends Model
         return $query->whereIn('status', self::STATUS_AKTIF);
     }
 
+    public function masihAktif(): bool
+    {
+        return in_array($this->status, self::STATUS_AKTIF, true);
+    }
+
     public function rt(): BelongsTo
     {
         return $this->belongsTo(Rt::class);
