@@ -15,11 +15,12 @@ Karya untuk IT Competition 2026, cabang Web Development, tema *Empowering Innova
 4. [Cara kerja](#cara-kerja)
 5. [Teknologi dan struktur](#teknologi-dan-struktur)
 6. [Instalasi lokal](#instalasi-lokal)
-7. [Akun demo](#akun-demo)
-8. [Skenario uji untuk juri](#skenario-uji-untuk-juri)
-9. [Pengujian](#pengujian)
-10. [Batasan dan pengembangan](#batasan-dan-pengembangan)
-11. [Sumber dan lisensi](#sumber-dan-lisensi)
+7. [Pemasangan di server](#pemasangan-di-server)
+8. [Akun demo](#akun-demo)
+9. [Skenario uji untuk juri](#skenario-uji-untuk-juri)
+10. [Pengujian](#pengujian)
+11. [Batasan dan pengembangan](#batasan-dan-pengembangan)
+12. [Sumber dan lisensi](#sumber-dan-lisensi)
 
 ## Masalah
 
@@ -205,6 +206,22 @@ NEXT_PUBLIC_API_URL=http://alamat-backend/api
 | `Unknown database 'siagagenang'` | Database belum dibuat |
 | Foto laporan tidak tampil | Jalankan `php artisan storage:link` |
 | Data demo ingin dikembalikan | `php artisan migrate:fresh --seed` (menghapus semua data) |
+
+## Pemasangan di server
+
+Skrip `deploy/pasang.sh` memasang aplikasi di VPS Ubuntu yang sudah memiliki Nginx, PHP-FPM 8.3 atau lebih baru, dan MariaDB/MySQL. Aman untuk server yang dipakai bersama, karena Node.js, pool PHP, database, dan layanannya terpisah.
+
+```bash
+sudo mkdir -p /var/www/siagagenang && sudo chown $USER /var/www/siagagenang
+git clone <alamat-repositori-ini> /var/www/siagagenang
+cd /var/www/siagagenang
+sudo bash deploy/pasang.sh alamat.domain.id
+sudo certbot --nginx -d alamat.domain.id --redirect
+```
+
+Satu domain melayani semuanya: `/api` dan `/storage` oleh Laravel, sisanya oleh Next.js. HTTPS wajib supaya lokasi GPS, notifikasi, dan mode tanpa internet berfungsi. Di server, sandi akun demo diganti dengan sandi acak yang tersimpan di `/root/siagagenang-akun.txt`.
+
+Untuk memperbarui, jalankan `git pull` lalu ulangi `sudo bash deploy/pasang.sh alamat.domain.id`. Data yang ada tidak dihapus.
 
 ## Akun demo
 
