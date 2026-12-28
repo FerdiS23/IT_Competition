@@ -57,7 +57,7 @@ export default function PetaRingkas({ lengkap = false }: { lengkap?: boolean }) 
       </div>
       <p className="mt-1 text-sm text-slate-600">
         {lorongTergenang > 0 ? `${lorongTergenang} dari ${AREA.length} area yang tercatat sedang tergenang.` : "Belum ada area yang dilaporkan tergenang."}{" "}
-        Ketuk lorong, perumahan, atau titik untuk rinciannya.
+        Ketuk lorong atau titik untuk rinciannya.
       </p>
 
       <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Tampilkan di peta">

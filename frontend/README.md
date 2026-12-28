@@ -36,7 +36,7 @@ Alamat API bawaan adalah `http://localhost:8000/api`. Untuk mengubahnya, isi `NE
 - `components/PemantauJalan.tsx`: mengirim notifikasi saat kondisi jalan pilihan memburuk, selama situs masih terbuka.
 - `public/sw.js` dan `app/manifest.ts`: situs bisa dipasang di layar utama dan halaman warga tetap terbuka tanpa internet. Hanya aktif pada `npm run start`, bukan `npm run dev`.
 - `lib/data.ts`: data contoh dan daftar kontak. Kontak yang nomornya masih memuat huruf "x" tidak ditampilkan.
-- `lib/kodam.ts`: garis luar dan bentuk Perumahan Buka Mata (keduanya perkiraan), serta garis lorong Kotipa dan sungai dari OpenStreetMap.
+- `lib/kodam.ts`: garis luar kawasan dan titik tengah Perumahan Buka Mata (keduanya perkiraan), serta garis lorong Kotipa dan sungai dari OpenStreetMap.
 - `lib/foto.ts`: memperkecil foto di HP sebelum dikirim.
 - `components/UkuranHuruf.tsx`: pilihan huruf biasa, besar, dan sangat besar.
 - `components/PetaOSM.tsx`: hanya dimuat di browser karena Leaflet membutuhkan `window`.

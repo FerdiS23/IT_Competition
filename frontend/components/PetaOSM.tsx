@@ -7,7 +7,7 @@ import "leaflet/dist/leaflet.css";
 import { Fragment, useEffect } from "react";
 import L from "leaflet";
 import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
-import { BUKA_MATA, GARIS_KAWASAN, KOTIPA_RAYA, LORONG_KOTIPA, SUNGAI_KODAM } from "@/lib/kodam";
+import { GARIS_KAWASAN, KOTIPA_RAYA, LORONG_KOTIPA, SUNGAI_KODAM } from "@/lib/kodam";
 import { POSISI_POSKO, type Koordinat } from "@/lib/peta";
 import { HEX_ZONA, LABEL_ZONA, MULAI_ZONA } from "@/lib/zona";
 import type { Genangan } from "@/lib/data";
@@ -83,30 +83,6 @@ function keteranganArea(area?: AreaGenang, genangan?: Genangan) {
   return genangan ? `${zona} Sedang tergenang, air ${genangan.ketinggian.toLowerCase()}.` : zona;
 }
 
-// Perumahan Buka Mata belum dirinci per lorong, jadi ditampilkan sebagai satu area
-function AreaBukaMata({ onPilih }: { onPilih: Props["onPilih"] }) {
-  const { AREA, GENANGAN } = useDataPublik();
-  const area = AREA.find((a) => a.nama === BUKA_MATA.nama);
-  if (!area) return null;
-
-  const genangan = GENANGAN.find((g) => g.area === BUKA_MATA.nama);
-  const warna = HEX_ZONA[area.zona];
-  return (
-    <Polygon
-      positions={BUKA_MATA.garis}
-      pathOptions={{ stroke: false, fillColor: warna, fillOpacity: 0.28 }}
-      eventHandlers={{
-        click: () =>
-          onPilih(BUKA_MATA.nama, `${keteranganArea(area, genangan)} Batas di peta adalah perkiraan.`, genangan ? "Tergenang" : undefined, "#B91C1C"),
-      }}
-    >
-      <Tooltip permanent direction="center" className="label-lorong">
-        Buka Mata
-      </Tooltip>
-    </Polygon>
-  );
-}
-
 export default function PetaOSM({ aktif, onPilih, tinggi = "h-[340px] sm:h-[420px]" }: Props) {
   const { AREA, GENANGAN, POSKO } = useDataPublik();
 
@@ -143,7 +119,6 @@ export default function PetaOSM({ aktif, onPilih, tinggi = "h-[340px] sm:h-[420p
             <Polyline positions={KOTIPA_RAYA} pathOptions={{ color: "#94A3B8", weight: 5 }}>
               <Tooltip sticky>Jl. Kotipa Raya</Tooltip>
             </Polyline>
-            <AreaBukaMata onPilih={onPilih} />
             {LORONG_KOTIPA.map((l) => {
               const area = AREA.find((a) => a.nama === l.nama);
               const genangan = GENANGAN.find((g) => g.area === l.nama);
