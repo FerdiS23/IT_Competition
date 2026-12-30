@@ -1,3 +1,5 @@
+<img src="frontend/public/logo-ikon.png" alt="Logo SiagaGenang" width="110">
+
 # SiagaGenang
 
 **Pemberdayaan RT/RW melalui sistem siaga banjir berbasis web untuk peringatan dini dan evakuasi warga rentan.**
@@ -7,20 +9,31 @@ Studi kasus: perumahan BTN Kodam III (Kelurahan Katimbang) dan Perumahan Buka Ma
 
 Karya untuk IT Competition 2026, cabang Web Development, tema *Empowering Innovation Through Technology*.
 
+| | |
+|---|---|
+| Situs | https://siagagenang.sovereigns.my.id |
+| Panel petugas | https://siagagenang.sovereigns.my.id/admin |
+| Akun percobaan | Email `admin@siagagenang.test`, kata sandi `siaga-ad14a027` ([akun peran lain](#akun-demo)) |
+| Tim | Harapan Masih Ada, Politeknik Negeri Ujung Pandang |
+| Anggota | Ferdi Seswanto, Qanita Khairunnisa, Muh Althaf Andriansyah |
+
+![Beranda SiagaGenang dengan status Siaga](docs/gambar/beranda.jpg)
+
 ## Daftar isi
 
 1. [Masalah](#masalah)
 2. [Solusi](#solusi)
-3. [Fitur menurut pengguna](#fitur-menurut-pengguna)
-4. [Cara kerja](#cara-kerja)
-5. [Teknologi dan struktur](#teknologi-dan-struktur)
-6. [Instalasi lokal](#instalasi-lokal)
-7. [Pemasangan di server](#pemasangan-di-server)
-8. [Akun demo](#akun-demo)
-9. [Skenario uji untuk juri](#skenario-uji-untuk-juri)
-10. [Pengujian](#pengujian)
-11. [Batasan dan pengembangan](#batasan-dan-pengembangan)
-12. [Sumber dan lisensi](#sumber-dan-lisensi)
+3. [Tampilan](#tampilan)
+4. [Fitur menurut pengguna](#fitur-menurut-pengguna)
+5. [Cara kerja](#cara-kerja)
+6. [Teknologi dan struktur](#teknologi-dan-struktur)
+7. [Instalasi lokal](#instalasi-lokal)
+8. [Pemasangan di server](#pemasangan-di-server)
+9. [Akun demo](#akun-demo)
+10. [Skenario uji untuk juri](#skenario-uji-untuk-juri)
+11. [Pengujian](#pengujian)
+12. [Batasan dan pengembangan](#batasan-dan-pengembangan)
+13. [Sumber dan lisensi](#sumber-dan-lisensi)
 
 ## Masalah
 
@@ -43,6 +56,42 @@ SiagaGenang mengubah pengalaman warga menjadi data yang bisa dipakai RT/RW.
 3. **Satu lorong memperingatkan lorong berikutnya.** Warga yang memilih jalannya melihat peringatan khusus jalan itu.
 4. **Warga dijemput menurut prioritas**, bukan menurut siapa yang paling dulu mengirim.
 5. **Pola dipelajari dari laporan.** Setelah cukup kejadian, sistem mengusulkan lorong mana yang kena duluan. Admin yang memutuskan.
+
+## Tampilan
+
+Data di semua gambar adalah simulasi.
+
+### Halaman warga
+
+| Peringatan untuk jalan sendiri | Peta banjir |
+|---|---|
+| ![Peringatan khusus Jl. Kotipa XIII](docs/gambar/jalan.jpg) | ![Peta zona lorong, genangan, dan posko](docs/gambar/peta.jpg) |
+| Kotipa XIII belum tergenang, tetapi warganya sudah diminta bersiap | Zona lorong, titik genangan terverifikasi, sungai, dan posko |
+
+| Status naik menjadi Awas | Posko pengungsian |
+|---|---|
+| ![Beranda dengan status Awas](docs/gambar/awas.jpg) | ![Daftar posko dan sisa tempat](docs/gambar/posko.jpg) |
+| Setelah laporan air sepinggang diverifikasi RT | Sisa tempat, kebutuhan, dan petunjuk arah |
+
+Di HP:
+
+| Lapor genangan | Laporanku | Minta jemput | Lacak jemput | Tanpa internet |
+|---|---|---|---|---|
+| ![Formulir lapor genangan](docs/gambar/lapor.jpg) | ![Hasil pemeriksaan laporan](docs/gambar/laporanku.jpg) | ![Formulir minta jemput](docs/gambar/jemput.jpg) | ![Status penjemputan](docs/gambar/lacak.jpg) | ![Halaman saat internet mati](docs/gambar/offline.jpg) |
+
+### Panel petugas
+
+| Verifikasi laporan (Ketua RT) | Tugas evakuasi (tim) |
+|---|---|
+| ![Laporan warga yang menunggu verifikasi](docs/gambar/verifikasi.jpg) | ![Daftar jemput urut prioritas](docs/gambar/tugas.jpg) |
+
+| Warga rentan (Ketua RT) | Zona genang (admin kelurahan) |
+|---|---|
+| ![Data warga rentan](docs/gambar/rentan.jpg) | ![Usulan zona dari laporan warga](docs/gambar/zona.jpg) |
+
+| Rekap kejadian (admin kelurahan) |
+|---|
+| ![Rekap kejadian dan penyebab banjir](docs/gambar/rekap.jpg) |
 
 ## Fitur menurut pengguna
 
@@ -131,6 +180,8 @@ backend/               API (Laravel)
   database/migrations, seeders    Struktur tabel dan data demo
   database/siagagenang.sql        Salinan database siap impor
   tests/                          Pengujian otomatis
+deploy/pasang.sh       Skrip pemasangan di server
+docs/gambar/           Gambar untuk README ini
 ```
 
 Tabel utama: `users`, `rws`, `rts`, `area_genang`, `laporan`, `permintaan_jemput`, `riwayat_status_jemput`, `warga_rentan`, `posko`, `kebutuhan_posko`, `kejadian_banjir`, `notifikasi`.
@@ -144,8 +195,8 @@ Daftar endpoint ada di [backend/README.md](backend/README.md).
 ### 1. Unduh kode
 
 ```bash
-git clone <alamat-repositori-ini>
-cd <nama-folder-hasil-clone>
+git clone https://github.com/FerdiS23/IT_Competition.git
+cd IT_Competition
 ```
 
 ### 2. Backend
@@ -213,32 +264,41 @@ Skrip `deploy/pasang.sh` memasang aplikasi di VPS Ubuntu yang sudah memiliki Ngi
 
 ```bash
 sudo mkdir -p /var/www/siagagenang && sudo chown $USER /var/www/siagagenang
-git clone <alamat-repositori-ini> /var/www/siagagenang
+git clone https://github.com/FerdiS23/IT_Competition.git /var/www/siagagenang
 cd /var/www/siagagenang
 sudo bash deploy/pasang.sh alamat.domain.id
 sudo certbot --nginx -d alamat.domain.id --redirect
 ```
 
-Satu domain melayani semuanya: `/api` dan `/storage` oleh Laravel, sisanya oleh Next.js. HTTPS wajib supaya lokasi GPS, notifikasi, dan mode tanpa internet berfungsi. Di server, sandi akun demo diganti dengan sandi acak yang tersimpan di `/root/siagagenang-akun.txt`.
+Satu domain melayani semuanya: `/api` dan `/storage` oleh Laravel, sisanya oleh Next.js. HTTPS wajib supaya lokasi GPS, notifikasi, dan mode tanpa internet berfungsi. Saat pemasangan pertama, sandi akun demo diganti dengan sandi acak yang tersimpan di `/root/siagagenang-akun.txt`.
 
 Untuk memperbarui, jalankan `git pull` lalu ulangi `sudo bash deploy/pasang.sh alamat.domain.id`. Data yang ada tidak dihapus.
 
 ## Akun demo
 
-Masuk lewat http://localhost:3000/admin. Password semua akun: `password`.
+Untuk mencoba semua menu petugas, masuk sebagai **admin kelurahan**: `admin@siagagenang.test` dengan kata sandi `siaga-ad14a027`. Akun peran lain memakai kata sandi yang sama.
+
+| Tempat | Alamat masuk | Kata sandi semua akun |
+|---|---|---|
+| Situs online | https://siagagenang.sovereigns.my.id/admin | `siaga-ad14a027` |
+| Instalasi lokal | http://localhost:3000/admin | `password` |
 
 | Peran | Email |
 |---|---|
-| Admin kelurahan | admin@siagagenang.test |
-| Ketua RT 01 / RW 06 | rt01.rw06@siagagenang.test |
-| Ketua RW 06 | rw06@siagagenang.test |
-| Ketua RW 04 Paccerakkang (Buka Mata) | rw04.paccerakkang@siagagenang.test |
-| Tim evakuasi | tim@siagagenang.test |
-| Pengelola posko | posko.kelurahan@siagagenang.test |
+| Admin kelurahan | `admin@siagagenang.test` |
+| Ketua RT 01 / RW 06 | `rt01.rw06@siagagenang.test` |
+| Ketua RW 06 | `rw06@siagagenang.test` |
+| Ketua RW 05 | `rw05@siagagenang.test` |
+| Ketua RW 01 | `rw01@siagagenang.test` |
+| Ketua RW 04 Paccerakkang (Buka Mata) | `rw04.paccerakkang@siagagenang.test` |
+| Tim evakuasi | `tim@siagagenang.test`, `tim2@siagagenang.test` |
+| Pengelola posko | `posko.nurulikhlas@siagagenang.test`, `posko.kelurahan@siagagenang.test` |
 
-Akun ini hanya untuk penilaian. Kode lacak contoh: `JMP-DEMO1`, `JMP-DEMO2`, `JMP-DEMO3`.
+Akun ini hanya untuk penilaian. Mohon tidak mengubah kata sandi atau menghapus data, karena situsnya dipakai bersama. Kode lacak contoh: `JMP-DEMO1`, `JMP-DEMO2`, `JMP-DEMO3`.
 
 ## Skenario uji untuk juri
+
+Bisa dicoba langsung di situs online atau di instalasi lokal.
 
 1. Buka beranda. Status **Siaga** karena Kotipa XIV dan XVI tergenang selutut.
 2. Pilih **Jl. Kotipa XIII** di "Bagaimana kondisi jalanku?". Peringatan bersiap muncul walaupun lorong itu belum tergenang.
@@ -246,7 +306,8 @@ Akun ini hanya untuk penilaian. Kode lacak contoh: `JMP-DEMO1`, `JMP-DEMO2`, `JM
 4. Di `/admin`, masuk sebagai Ketua RT 01 / RW 06 dan verifikasi laporan itu di **Laporan Warga**.
 5. Muat ulang beranda. Status naik menjadi **Awas**, dan di halaman Lapor Genangan bagian **Laporanku** berubah menjadi terverifikasi.
 6. Masuk sebagai admin kelurahan, buka **Zona Genang** untuk melihat usulan hasil analisis.
-7. Untuk mode tanpa internet, jalankan frontend dengan `npm run build` lalu `npm run start`, buka beranda, putuskan koneksi, dan muat ulang. Halaman tetap tampil dengan data terakhir.
+7. Untuk mode tanpa internet, buka beranda situs online di HP, muat ulang sekali, nyalakan mode pesawat, lalu muat ulang lagi. Halaman tetap tampil dengan data terakhir. Di lokal, jalankan dulu `npm run build` dan `npm run start`.
+8. Setelah selesai, buka **Laporan Warga**, tab **Terverifikasi**, lalu tekan **Tandai selesai** pada laporan percobaan supaya status kembali seperti semula.
 
 ## Pengujian
 
